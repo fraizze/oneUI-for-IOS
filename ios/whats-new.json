@@ -1,15 +1,15 @@
 {
-  "build": 21,
-  "version": "1.3 (21)",
-  "date": "2026-12-22",
+  "build": 22,
+  "version": "1.3 (22)",
+  "date": "2026-12-23",
   "entries": [
     {
       "id": "orbe-home",
       "symbol": "square.grid.2x2.fill",
       "title": { "en": "New home screen", "fr": "Nouvel écran d’accueil" },
       "text": {
-        "en": "Android opens on a home screen with pages, folders, widgets, a searchable list of apps and a reorganized Settings, in light or dark. Orbe is made from Andarium 1.3 (20).",
-        "fr": "Android s’ouvre sur un écran d’accueil avec des pages, des dossiers, des widgets, une liste d’applis avec recherche et des Paramètres réorganisés, en clair ou en sombre. Orbe est fait à partir d’Andarium 1.3 (20)."
+        "en": "Android opens on a home screen with pages, folders, widgets, a searchable list of apps and a reorganized Settings, in light or dark. oneUI for iOS is made from Andarium 1.3 (20).",
+        "fr": "Android s’ouvre sur un écran d’accueil avec des pages, des dossiers, des widgets, une liste d’applis avec recherche et des Paramètres réorganisés, en clair ou en sombre. oneUI for iOS est fait à partir d’Andarium 1.3 (20)."
       }
     },
     {

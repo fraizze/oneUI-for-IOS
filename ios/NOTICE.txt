@@ -1,5 +1,5 @@
-Orbe 1.0 - modified version of Andarium 1.3 (20)
-Changes made on 22 December 2026.
+oneUI for iOS 1.1 (formerly Orbe) - unofficial, modified version of Andarium 1.3 (20)
+Changes made in December 2026.
 
 Andarium and Kernarium are Copyright their authors (https://github.com/imxieyi/Kernarium) and licensed under
 the GNU General Public License, version 2 or (at your option) any later version. Their Android-tree code is
