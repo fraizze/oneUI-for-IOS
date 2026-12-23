@@ -33,7 +33,10 @@ jobs:
         run: python3 ios/build/report.py rules.log swift test --package-path ios/source/Andarium/AndariumCore --filter 'RefreshRate|StartPreset|StartFolder'
       - name: Test the rest of the core
         if: always()
-        run: python3 ios/build/report.py core.log swift test --package-path ios/source/Andarium/AndariumCore
+        run: python3 ios/build/report.py core.log swift test --package-path ios/source/Andarium/AndariumCore --skip SendFeedbackFilesTests
+      - name: Test the files of a report (it measures the memory in use, so nothing runs beside it)
+        if: always()
+        run: python3 ios/build/report.py files.log swift test --package-path ios/source/Andarium/AndariumCore --filter SendFeedbackFilesTests
 
   program:
     runs-on: xcode-27

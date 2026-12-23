@@ -19,7 +19,8 @@ with open(log, "w", encoding="utf-8") as out:
 code = process.wait()
 if code:
     wanted = re.compile(r"error:|\u2718|failed|BUILD FAILED|Error:", re.I)
-    found = list(dict.fromkeys(l for l in lines if wanted.search(l)))
+    noise = re.compile(r"^[\u25c7\u2714]| started\.$| passed after ")      # a passing test may be named "failed"
+    found = list(dict.fromkeys(l for l in lines if wanted.search(l) and not noise.search(l)))
     for title, part in (("errors", found[:120]), ("end of the log", lines[-40:])):
         text = "\n".join(part)
         for i in range(0, min(len(text), 14000), 3500):
