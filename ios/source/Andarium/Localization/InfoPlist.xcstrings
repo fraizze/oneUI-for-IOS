@@ -1,0 +1,286 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "CFBundleDisplayName" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Andarium"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Andarium"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Andarium"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Andarium"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Andarium"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Andarium"
+          }
+        }
+      }
+    },
+    "CFBundleName" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Andarium"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Andarium"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Andarium"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Andarium"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Andarium"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Andarium"
+          }
+        }
+      }
+    },
+    "NSBluetoothAlwaysUsageDescription" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Andarium uses Bluetooth only when you turn on Bluetooth LE, so that apps in the virtual machine can use it."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Andarium solo usa Bluetooth cuando activas Bluetooth LE, para que las apps de la máquina virtual puedan usarlo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Andarium n’utilise le Bluetooth que lorsque vous activez Bluetooth LE, pour que les apps de la machine virtuelle puissent s’en servir."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Andariumは、“Bluetooth LE”をオンにしたときだけBluetoothを使用し、仮想マシン内のアプリが使えるようにします。"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "只有在你开启“低功耗蓝牙”时，Andarium才会使用蓝牙，以供虚拟机中的应用使用。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "只有在你開啟「低功耗藍牙」時，Andarium才會使用藍牙，以供虛擬機器中的應用程式使用。"
+          }
+        }
+      }
+    },
+    "NSCameraUsageDescription" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Andarium uses the camera only when you turn on Camera, so that apps in the virtual machine can use it."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Andarium solo usa la cámara cuando activas Cámara, para que las apps de la máquina virtual puedan usarla."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Andarium n’utilise l’appareil photo que lorsque vous activez Appareil photo, pour que les apps de la machine virtuelle puissent s’en servir."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Andariumは、“カメラ”をオンにしたときだけカメラを使用し、仮想マシン内のアプリが使えるようにします。"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "只有在你开启“相机”时，Andarium才会使用相机，以供虚拟机中的应用使用。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "只有在你開啟「相機」時，Andarium才會使用相機，以供虛擬機器中的應用程式使用。"
+          }
+        }
+      }
+    },
+    "NSLocalNetworkUsageDescription" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apps running in Andarium use this to connect to devices on your local network. Internet access doesn't need it."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Las apps que se ejecutan en Andarium usan este permiso para conectarse a dispositivos de tu red local. El acceso a Internet no lo necesita."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les apps qui tournent dans Andarium s’en servent pour se connecter aux appareils de votre réseau local. L’accès à Internet n’en a pas besoin."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Andarium内で動作するアプリが、ローカルネットワーク上のデバイスに接続するために使用します。インターネットへのアクセスには必要ありません。"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在Andarium中运行的应用会使用此权限连接本地网络上的设备。访问互联网不需要此权限。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在Andarium中執行的應用程式會使用此權限連線到區域網路上的裝置。連線到網際網路不需要此權限。"
+          }
+        }
+      }
+    },
+    "NSLocationWhenInUseUsageDescription" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Andarium shares this device's location only when you turn on Location, so that apps in the virtual machine can use it."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Andarium solo comparte la ubicación de este dispositivo cuando activas Ubicación, para que las apps de la máquina virtual puedan usarla."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Andarium ne partage la position de cet appareil que lorsque vous activez Position, pour que les apps de la machine virtuelle puissent s’en servir."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Andariumは、“位置情報”をオンにしたときだけこのデバイスの位置情報を共有し、仮想マシン内のアプリが使えるようにします。"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "只有在你开启“位置”时，Andarium才会共享此设备的位置，以供虚拟机中的应用使用。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "只有在你開啟「位置」時，Andarium才會分享此裝置的位置，以供虛擬機器中的應用程式使用。"
+          }
+        }
+      }
+    },
+    "NSMicrophoneUsageDescription" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Andarium records from the microphone only when you turn on Microphone, so that apps in the virtual machine can use it."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Andarium solo graba con el micrófono cuando activas Micrófono, para que las apps de la máquina virtual puedan usarlo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Andarium n’enregistre avec le micro que lorsque vous activez Micro, pour que les apps de la machine virtuelle puissent s’en servir."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Andariumは、“マイク”をオンにしたときだけマイクから録音し、仮想マシン内のアプリが使えるようにします。"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "只有在你开启“麦克风”时，Andarium才会使用麦克风录音，以供虚拟机中的应用使用。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "只有在你開啟「麥克風」時，Andarium才會使用麥克風錄音，以供虛擬機器中的應用程式使用。"
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

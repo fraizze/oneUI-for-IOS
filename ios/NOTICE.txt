@@ -1,0 +1,22 @@
+Orbe 1.0 - modified version of Andarium 1.3 (20)
+Changes made on 22 December 2026.
+
+Andarium and Kernarium are Copyright their authors (https://github.com/imxieyi/Kernarium) and licensed under
+the GNU General Public License, version 2 or (at your option) any later version. Their Android-tree code is
+under the Apache License 2.0. This version is not published, reviewed or supported by them.
+
+What is different from the original app:
+- the "product" partition of the Android disk: a home screen, a settings hub, two quick settings tiles,
+  resource overlays (colours, shapes, text), a wallpaper and system properties, all original works made for
+  this version and licensed under the Apache License 2.0;
+- the app's name, identifier, build number and icon;
+- French texts, and the notes on this version under Info > What's New;
+- the addresses for updates and feedback were removed, because those of the original are not for this version.
+{PROGRAM}
+
+The program comes WITHOUT ANY WARRANTY. The licences are in the app under Info > Acknowledgements.
+The source code of the original is the tag "andarium-1.3" of the address above; the source of the changes
+comes with this file (folder "orbe"). If you pass this app on, pass the source on with it.
+
+The look of the home screen is inspired by current phone interfaces. It is not Samsung software, contains no
+Samsung component, and is not affiliated with or endorsed by Samsung. Android is a trademark of Google LLC.

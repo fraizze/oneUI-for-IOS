@@ -1,0 +1,7 @@
+# What must never leave this computer or does not belong in a repository
+keys/
+dist/
+__pycache__/
+.build/
+*.ipa
+*.img

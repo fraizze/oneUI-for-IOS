@@ -1,0 +1,60 @@
+{
+  "Localizable": {
+    "Refresh rate": {
+      "comment": "Heading over the refresh rates in the Display sheet, right below the screen area's choices. Applies at the next start.",
+      "fr": "Fréquence de rafraîchissement", "es": "Frecuencia de actualización", "ja": "リフレッシュレート", "zh-Hans": "刷新率", "zh-Hant": "更新頻率"
+    },
+    "30 Hz": {
+      "comment": "A refresh rate in the Display sheet. It also ends the words of Home's Display row while it is chosen. The unit is kept by every language.",
+      "fr": "30 Hz", "es": "30 Hz", "ja": "30 Hz", "zh-Hans": "30 Hz", "zh-Hant": "30 Hz"
+    },
+    "60 Hz": {
+      "comment": "A refresh rate in the Display sheet. It also ends the words of Home's Display row while it is chosen. The unit is kept by every language.",
+      "fr": "60 Hz", "es": "60 Hz", "ja": "60 Hz", "zh-Hans": "60 Hz", "zh-Hant": "60 Hz"
+    },
+    "Less heat, and the battery lasts longer.": {
+      "comment": "The line under 30 Hz in the Display sheet.",
+      "fr": "Moins de chaleur, et la batterie dure plus longtemps.", "es": "Menos calor y más duración de la batería.", "ja": "発熱を抑え、バッテリーが長持ちします。", "zh-Hans": "发热更少，电池更耐用。", "zh-Hant": "發熱更少，電池更耐用。"
+    },
+    "Smooth motion, for everyday use.": {
+      "comment": "The line under 60 Hz in the Display sheet.",
+      "fr": "Mouvements fluides, pour tous les jours.", "es": "Movimiento fluido para el día a día.", "ja": "普段使いに適した滑らかな表示。", "zh-Hans": "画面流畅，适合日常使用。", "zh-Hant": "畫面流暢，適合日常使用。"
+    },
+    "This screen shows at most 60 frames a second.": {
+      "comment": "The note under the refresh rates in the Display sheet, on a device whose screen has no higher rate.",
+      "fr": "Cet écran affiche au plus 60 images par seconde.", "es": "Esta pantalla muestra como máximo 60 fotogramas por segundo.", "ja": "この画面の表示は毎秒60フレームまでです。", "zh-Hans": "这块屏幕每秒最多显示60帧。", "zh-Hant": "這個螢幕每秒最多顯示60格。"
+    },
+    "Performance profile": {
+      "comment": "The header of Home's section with three ready-made sets of settings (Power saving, Balanced, Performance). Not the Profiles, which are separate virtual machines.",
+      "fr": "Profil de performances", "es": "Modo de rendimiento", "ja": "パフォーマンスプロファイル", "zh-Hans": "性能模式", "zh-Hant": "效能模式"
+    },
+    "Power saving": {
+      "comment": "The first of Home's performance profiles.",
+      "fr": "Économie d’énergie", "es": "Ahorro de energía", "ja": "省電力", "zh-Hans": "省电", "zh-Hant": "省電"
+    },
+    "Balanced": {
+      "comment": "The second of Home's performance profiles, what a new virtual machine starts with.",
+      "fr": "Équilibré", "es": "Equilibrado", "ja": "バランス", "zh-Hans": "均衡", "zh-Hant": "平衡"
+    },
+    "Short animations and Android’s battery saver.": {
+      "comment": "What the Power saving profile also sets inside Android, under its vCPUs, memory, resolution and refresh rate.",
+      "fr": "Animations courtes et économiseur de batterie d’Android.", "es": "Animaciones cortas y ahorro de batería de Android.", "ja": "短いアニメーションとAndroidのバッテリーセーバー。", "zh-Hans": "更短的动画，并开启Android的省电模式。", "zh-Hant": "更短的動畫，並開啟Android的省電模式。"
+    },
+    "The rate falls while nothing moves.": {
+      "comment": "What the Balanced profile also sets inside Android: the refresh rate is lowered while the picture is still.",
+      "fr": "La fréquence baisse quand rien ne bouge.", "es": "La frecuencia baja cuando nada se mueve.", "ja": "動きがないときはレートが下がります。", "zh-Hans": "画面静止时会降低刷新率。", "zh-Hant": "畫面靜止時會降低更新頻率。"
+    },
+    "The rate never falls, and animations are quicker.": {
+      "comment": "What the Performance profile also sets inside Android: the refresh rate is held, and animations take less time.",
+      "fr": "La fréquence ne baisse jamais, et les animations sont plus rapides.", "es": "La frecuencia no baja nunca y las animaciones son más rápidas.", "ja": "レートは下がらず、アニメーションも速くなります。", "zh-Hans": "刷新率从不降低，动画也更快。", "zh-Hant": "更新頻率從不降低，動畫也更快。"
+    },
+    "A profile sets the vCPUs, the memory, the resolution and the refresh rate of the next start. Your apps and files stay as they are.": {
+      "comment": "The note under Home's performance profiles.",
+      "fr": "Un profil règle les processeurs virtuels, la mémoire, la résolution et la fréquence du prochain démarrage. Vos apps et vos fichiers ne changent pas.", "es": "Un modo ajusta las vCPU, la memoria, la resolución y la frecuencia del próximo inicio. Tus apps y archivos no cambian.", "ja": "プロファイルは、次回起動時のvCPU、メモリ、解像度、リフレッシュレートを設定します。アプリとファイルは変わりません。", "zh-Hans": "模式会设定下次启动的vCPU、内存、分辨率和刷新率。你的App和文件保持不变。", "zh-Hant": "模式會設定下次啟動的vCPU、記憶體、解析度和更新頻率。你的App和檔案保持不變。"
+    },
+    "Your own settings: they are none of the three profiles.": {
+      "comment": "The note under Home's performance profiles while a setting was changed by hand, so that no profile is ticked.",
+      "fr": "Vos propres réglages : ils ne correspondent à aucun des trois profils.", "es": "Tus propios ajustes: no son ninguno de los tres modos.", "ja": "独自の設定です。3つのプロファイルのどれとも一致しません。", "zh-Hans": "这是你自己的设置，与三种模式都不相同。", "zh-Hant": "這是你自己的設定，與三種模式都不相同。"
+    }
+  }
+}

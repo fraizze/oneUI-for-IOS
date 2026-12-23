@@ -1,0 +1,2420 @@
+Changes made for Orbe to the sources of Andarium 1.3 (tag andarium-1.3), 22 December 2026. GPL-2.0-or-later.
+The translation catalogs (.xcstrings) are left out: they only gain French and the new texts of ios/fr/new-texts.json.
+
+diff --git a/Andarium/Andarium/Live/AppEntry.swift b/Andarium/Andarium/Live/AppEntry.swift
+--- a/Andarium/Andarium/Live/AppEntry.swift
++++ b/Andarium/Andarium/Live/AppEntry.swift
+@@ -1,4 +1,5 @@
+ // SPDX-License-Identifier: GPL-2.0-or-later
++// Modified for Orbe, 2026-12-22: restores the 30 Hz choice and the profile.
+ 
+ import AndariumCore
+ import Foundation
+@@ -356,6 +357,11 @@
+             stated: HighRefreshLaunch.stated(in: environment))
+         model.highRefreshOn = refresh.isOn
+         model.highRefreshDecidedByLaunch = !refresh.keepsChanges
++        // The 30 Hz choice and the profile are the person's last ones too; a
++        // harness's launch, which states neither, starts with none.
++        model.thirtyFramesOn = ThirtyFramesPreference().launch(automated: !refresh.keepsChanges)
++        model.pickedPreset = StartPresetPreference().launch(automated: !refresh.keepsChanges)
++        model.refreshRateDecidedByLaunch = !refresh.keepsChanges
+         // The translated libraries run wherever the build carries the
+         // translated-code framework (what Acknowledgements reads); only a
+         // harness launch keeps them out of its run (`ANDARIUM_AOT=0`).
+@@ -510,6 +516,7 @@
+         model.highRefreshOn = HighRefreshPreference().launch(
+             automated: true, stated: HighRefreshLaunch.stated(in: environment)).isOn
+         model.highRefreshDecidedByLaunch = true
++        model.refreshRateDecidedByLaunch = true
+         model.sideKeysIdleOpacity = SideKeysPreference().launch(automated: true).idleOpacity
+         model.sideKeysIdleOpacityDecidedByLaunch = true
+         // The side keys play their feedback here too: a launch that keeps the
+diff --git a/Andarium/Andarium/Live/LiveRuntime.swift b/Andarium/Andarium/Live/LiveRuntime.swift
+--- a/Andarium/Andarium/Live/LiveRuntime.swift
++++ b/Andarium/Andarium/Live/LiveRuntime.swift
+@@ -1,4 +1,5 @@
+ // SPDX-License-Identifier: GPL-2.0-or-later
++// Modified for Orbe, 2026-12-22: a start tells Android the refresh rate and the profile.
+ 
+ import AndariumCore
+ import Foundation
+@@ -1035,7 +1036,6 @@
+         UIApplication.shared.isIdleTimerDisabled = true
+ 
+         let dataDiskPath = storage.dataDiskPath
+-        let releasePath = storage.releaseDirectory.path
+         let dataGiB = storage.dataGiB(for: run.guest)
+         reachedBootCompleted = false
+         androidIsGoingDown = false
+@@ -1105,6 +1105,11 @@
+         // The person's safe start: the run's first boot asks Android for safe mode,
+         // and the runtime adds the argument to that boot alone.
+         let safeBoot = rootBoot && run.guest.root.startSafe
++        // The refresh rate and the profile go to Android with the release's own
++        // kernel words, from a folder made for this start.
++        let releasePath = Self.startRelease(
++            storage.releaseDirectory, telling: model?.startWords(asksForHighRefresh: asksForHighRefresh) ?? [],
++            root: rootBoot).path
+         let memoryMiB = UInt32(run.guest.memoryMiB)
+         runMemoryMiB = run.guest.memoryMiB
+         let processorCount = UInt32(run.guest.cores)
+@@ -1175,6 +1180,27 @@
+         worker.start()
+     }
+ 
++    /// The folder the runtime reads this start's release from: the bundle's
++    /// own, or one that adds `words` to its kernel command line
++    /// (`StartFolder`). A folder that cannot be made never fails a start:
++    /// Android then boots from the bundle's and keeps the rate and the profile
++    /// it had.
++    static func startRelease(_ release: URL, telling words: [String], root: Bool) -> URL {
++        guard !words.isEmpty,
++              let library = FileManager.default.urls(for: .libraryDirectory, in: .userDomainMask).first
++        else { return release }
++        do {
++            let folder = try StartFolder.make(
++                from: release, at: library.appendingPathComponent(StartFolder.name, isDirectory: true), adding: words,
++                root: root)
++            print("Andarium: start options \(words.joined(separator: " "))")
++            return folder
++        } catch {
++            print("Andarium: start options left out: \(error)")
++            return release
++        }
++    }
++
+     private nonisolated static func runGuest(
+         view: GuestMetalView, dataDiskPath: String, releasePath: String, dataGiB: UInt32, bootMode: UInt32,
+         width: UInt32, height: UInt32, dotsPerInch: UInt32, memoryMiB: UInt32,
+diff --git a/Andarium/Andarium/Live/PreferenceKeeper.swift b/Andarium/Andarium/Live/PreferenceKeeper.swift
+--- a/Andarium/Andarium/Live/PreferenceKeeper.swift
++++ b/Andarium/Andarium/Live/PreferenceKeeper.swift
+@@ -1,11 +1,12 @@
+ // SPDX-License-Identifier: GPL-2.0-or-later
++// Modified for Orbe, 2026-12-22: keeps the 30 Hz choice and the profile.
+ 
+ import AndariumCore
+ import Foundation
+ import Observation
+ 
+-/// Keeps what the person sets across launches: the Display sheet's "120 Hz"
+-/// row, the display options chosen on Home, the screen area of its Display
++/// Keeps what the person sets across launches: the Display sheet's refresh
++/// rate, the profile picked on Home, the display options chosen on Home, the screen area of its Display
+ /// sheet, and Settings' "Show on screen", "Use the pointer as touch", "Side
+ /// keys opacity when idle" and "When hot".
+ /// Each is written when it changes. A value the launch decided for its own run
+@@ -39,6 +40,8 @@
+         if let opacity = model.sideKeysIdleOpacityToKeep, keys.idleOpacity != opacity { keys.keep(opacity) }
+         if let on = model.heatLimitToKeep { HeatLimitPreference(defaults: defaults).keep(on) }
+         if let on = model.highRefreshToKeep { HighRefreshPreference(defaults: defaults).keep(on) }
++        if let on = model.thirtyFramesToKeep { ThirtyFramesPreference(defaults: defaults).keep(on) }
++        if let preset = model.presetToKeep { StartPresetPreference(defaults: defaults).keep(preset) }
+         // Only a value that differs from what is read is written, so an install that never
+         // chose keeps no value and follows the default (`ScreenAreaPreference.defaultArea`).
+         let screenArea = ScreenAreaPreference(defaults: defaults)
+@@ -51,6 +54,7 @@
+             _ = model.sideKeysIdleOpacityToKeep
+             _ = (model.displayOptionsToKeep, model.showStatsToKeep, model.pointerAsTouchToKeep, model.heatLimitToKeep)
+             _ = model.highRefreshToKeep
++            _ = (model.thirtyFramesToKeep, model.presetToKeep)
+             _ = model.screenAreaToKeep
+         } onChange: { [weak self] in
+             // The model belongs to the main actor, so the change begins there;
+diff --git a/Andarium/Andarium/Shared/DisplaySheet.swift b/Andarium/Andarium/Shared/DisplaySheet.swift
+--- a/Andarium/Andarium/Shared/DisplaySheet.swift
++++ b/Andarium/Andarium/Shared/DisplaySheet.swift
+@@ -1,34 +1,35 @@
+ // SPDX-License-Identifier: GPL-2.0-or-later
++// Modified for Orbe, 2026-12-22: the refresh rates right below the screen area, in place of the 120 Hz switch.
+ 
+ import AndariumCore
+ import SwiftUI
+ import UIKit
+ 
+ /// What Home's Display row and its sheet say of their own. The sheet's parts
+-/// keep their words (`ScreenAreaWords`, `ResolutionWords`, `HighRefreshWords`).
++/// keep their words (`ScreenAreaWords`, `RefreshRateWords`, `ResolutionWords`).
+ enum DisplayWords {
+     static let title = String(localized: "Display")
+     static let change = String(localized: "Change")
+     static let changeAccessibility = String(localized: "Change display settings")
+     static let footer = String(localized: "Takes effect at the next start.")
+ 
+-    /// The row's line under its title: "804 × 1748 · Whole screen · 120 Hz",
+-    /// the screen area only where the device offers the choice and 120 Hz only
+-    /// while the next start asks for it (`AppModel.asksForHighRefresh`).
++    /// The row's line under its title: "804 × 1748 · Whole screen · 60 Hz",
++    /// the screen area only where the device offers the choice and the refresh
++    /// rate the next start has (`AppModel.refreshRate`).
+     /// Nothing known: a blank that holds the line's height. A narrow line
+     /// breaks after a dot, never inside a name.
+-    static func summary(layout: GuestDisplayLayout?, area: ScreenArea?, highRefresh: Bool) -> String {
++    static func summary(layout: GuestDisplayLayout?, area: ScreenArea?, rate: RefreshRate?) -> String {
+         let name = area.map { ScreenAreaWords.name(of: $0).replacingOccurrences(of: " ", with: "\u{00A0}") }
+-        let rate = highRefresh ? HighRefreshWords.title.replacingOccurrences(of: " ", with: "\u{00A0}") : nil
+-        let parts = [layout.map { ResolutionWords.pixels($0) }, name, rate].compactMap { $0 }
++        let hertz = rate.map { RefreshRateWords.name(of: $0).replacingOccurrences(of: " ", with: "\u{00A0}") }
++        let parts = [layout.map { ResolutionWords.pixels($0) }, name, hertz].compactMap { $0 }
+         return parts.isEmpty ? "\u{00A0}" : ResolutionWords.joined(parts)
+     }
+ 
+     /// What VoiceOver reads for the row.
+-    static func spokenSummary(layout: GuestDisplayLayout?, area: ScreenArea?, highRefresh: Bool) -> String {
++    static func spokenSummary(layout: GuestDisplayLayout?, area: ScreenArea?, rate: RefreshRate?) -> String {
+         let parts = [
+             layout.map { ResolutionWords.spokenPixels($0) }, area.map { ScreenAreaWords.name(of: $0) },
+-            highRefresh ? HighRefreshWords.title : nil,
++            rate.map { RefreshRateWords.name(of: $0) },
+         ]
+         return ([title] + parts.compactMap { $0 }).joined(separator: ", ")
+     }
+@@ -36,10 +37,10 @@
+ 
+ /// The guest's display, as a row of Virtual machine in the shape of its others:
+ /// the pixels the guest will get, where the device offers the choice
+-/// (`AppModel.offersScreenArea`) how much of the screen it takes, and "120 Hz"
+-/// while the next start asks for it, with Change opening the sheet that
+-/// changes them (`DisplaySheet`). Where none has anything to choose, the
+-/// capsule dims.
++/// (`AppModel.offersScreenArea`) how much of the screen it takes, and the
++/// refresh rate the next start has, with Change opening the sheet that changes
++/// them (`DisplaySheet`). Every device has rates to choose from, so the capsule
++/// never dims.
+ struct DisplayRow: View {
+     static let symbol = "rectangle.inset.filled"
+ 
+@@ -48,16 +49,16 @@
+     var body: some View {
+         let layout = model.resolutionLayout
+         let area = model.offersScreenArea ? model.screenAreaTicked : nil
+-        let highRefresh = model.asksForHighRefresh
++        // Said with the pixels, once Home has read the window.
++        let rate = layout == nil ? nil : model.refreshRate
+         SystemRow(
+             symbol: Self.symbol, title: DisplayWords.title,
+-            subtitle: DisplayWords.summary(layout: layout, area: area, highRefresh: highRefresh),
+-            spoken: DisplayWords.spokenSummary(layout: layout, area: area, highRefresh: highRefresh),
++            subtitle: DisplayWords.summary(layout: layout, area: area, rate: rate),
++            spoken: DisplayWords.spokenSummary(layout: layout, area: area, rate: rate),
+             button: SystemRowButton(
+                 title: DisplayWords.change, identifier: "home-display-change",
+                 accessibilityName: DisplayWords.changeAccessibility,
+                 inputLabels: [DisplayWords.change, DisplayWords.changeAccessibility],
+-                isEnabled: model.resolutionChoices.hasChoice || model.offersScreenArea || model.highRefreshOffered,
+                 action: { model.sheet = .display }
+             )
+         )
+@@ -98,11 +99,38 @@
+     static let note = String(localized: "Smoother motion, more battery use.")
+ }
+ 
++/// What the sheet says of the refresh rates: the heading, a rate's name and the
++/// line under it, and the note that says why no faster rate is listed.
++enum RefreshRateWords {
++    static let title = String(localized: "Refresh rate")
++    static let screenShowsSixty = String(localized: "This screen shows at most 60 frames a second.")
++
++    static func name(of rate: RefreshRate) -> String {
++        switch rate {
++        case .thirty: String(localized: "30 Hz")
++        case .sixty: String(localized: "60 Hz")
++        case .oneTwenty: HighRefreshWords.title
++        }
++    }
++
++    static func line(of rate: RefreshRate) -> String {
++        switch rate {
++        case .thirty: String(localized: "Less heat, and the battery lasts longer.")
++        case .sixty: String(localized: "Smooth motion, for everyday use.")
++        case .oneTwenty: HighRefreshWords.note
++        }
++    }
++
++    /// What VoiceOver reads for a choice.
++    static func spokenChoice(_ rate: RefreshRate) -> String { [name(of: rate), line(of: rate)].joined(separator: ", ") }
++}
++
+ /// Change on the Display row: the screen area's choices for the display, each
+-/// with a picture of where Android goes and a line, then every resolution, the
+-/// sharpest first, with its pixels for the area ticked and its density, then
+-/// "120 Hz" where the screen can show it at the display those choices give
+-/// (`AppModel.highRefreshOffered(displaySize:)`). One Save keeps what was
++/// with a picture of where Android goes and a line, then right below them the
++/// refresh rates, with 120 Hz where the screen can show it at the display the
++/// ticked choices give (`AppModel.highRefreshOffered(displaySize:)`), then
++/// every resolution, the sharpest first, with its pixels for the area ticked
++/// and its density. One Save keeps what was
+ /// changed and nothing else; all take effect when the guest next starts (the
+ /// sheet opens from Home, which shows only while no guest runs).
+ struct DisplaySheet: View {
+@@ -119,8 +147,8 @@
+     /// The resolution picked; nil until a row is. A scale and not a row, as the screen's choices can change under
+     /// the sheet (a phone that unfolds).
+     @State private var resolution: GuestDisplayScale?
+-    /// The "120 Hz" switch as picked; nil until it is touched.
+-    @State private var highRefresh: Bool?
++    /// The refresh rate picked; nil until a row is.
++    @State private var rate: RefreshRate?
+     @State private var detent = PresentationDetent.large
+     /// VoiceOver has run with the sheet up.
+     @State private var voiceOverRan = false
+@@ -139,31 +167,42 @@
+         resolution.map { model.resolutionChoices.index(nearest: $0) } ?? model.resolutionIndex
+     }
+ 
+-    /// The "120 Hz" switch as the sheet shows it.
+-    private var shownHighRefresh: Bool { highRefresh ?? model.highRefreshOn }
++    /// The refresh rate ticked in the sheet: the one picked, else the stored one, as the display the ticked choices
++    /// give can show it. A 120 Hz that display cannot have reads as 60, and as 120 again once another display can.
++    private var shownRate: RefreshRate {
++        (rate ?? model.chosenRefreshRate).shown(highRefreshOffered: highRefreshOffered)
++    }
+ 
+     private var areaChanged: Bool { area != nil && area != baseline }
+     private var resolutionChanged: Bool { shownResolution != model.resolutionIndex }
+     /// The size in points of the display the ticked choices give, which the pixels of a row and the offer follow.
+     private var shownPoints: CGSize? { shownArea.map { model.displayPoints(for: $0) } ?? model.displayPoints }
+-    /// Whether the row is drawn: "120 Hz" is on offer for the display the ticked choices give. A 12.9- or 13-inch
++    /// Whether the 120 Hz row is drawn: it is on offer for the display the ticked choices give. A 12.9- or 13-inch
+     /// iPad Pro has it at 1.5 and not at its native size, so ticking either shows or takes away the row.
+     private var highRefreshOffered: Bool {
+         let layout = model.resolutionLayout(of: model.resolutionChoices.scale(at: shownResolution), points: shownPoints)
+         return model.highRefreshOffered(displaySize: layout.map { ($0.width, $0.height) })
+     }
+-    /// A switch that is not drawn (the ticked choices give a display that cannot show 120 Hz, or the screen changed
+-    /// under the sheet) keeps what it was: what was switched before the row went is not written.
+-    private var highRefreshChanged: Bool { highRefreshOffered && shownHighRefresh != model.highRefreshOn }
+-    private var changed: Bool { areaChanged || resolutionChanged || highRefreshChanged }
++    /// A stored 120 Hz whose row is not drawn (the ticked choices give a display that cannot show it, or the screen
++    /// changed under the sheet) reads as 60 and stays stored: 60 is then no change from it.
++    private var rateChanged: Bool {
++        shownRate != model.chosenRefreshRate.shown(highRefreshOffered: highRefreshOffered)
++    }
++    /// Why the list ends at 60 Hz, where the reason is the screen.
++    private var saysScreenShowsSixty: Bool {
++        !highRefreshOffered && model.screenMaximumFramesPerSecond < HighRefresh.minimumFramesPerSecond
++    }
++    private var changed: Bool { areaChanged || resolutionChanged || rateChanged }
+ 
+     var body: some View {
+         let isPad = UIDevice.current.userInterfaceIdiom == .pad
+         let areas = model.offersScreenArea ? model.screenAreaDisplay.map(ScreenArea.choices(on:)) ?? [] : []
+         // An iPad's sheet keeps the whole screen once VoiceOver ran with it up, as a phone's stays at full height.
+         let page = voiceOver || (isPad && voiceOverRan)
++        let rates = RefreshRate.choices(highRefreshOffered: highRefreshOffered)
+         let height = Self.height(
+-            areas: areas.count, resolutions: model.resolutionChoices.count, highRefresh: highRefreshOffered)
++            areas: areas.count, rates: rates.count, rateNote: saysScreenShowsSixty,
++            resolutions: model.resolutionChoices.count)
+         NavigationStack {
+             ScrollView {
+                 VStack(alignment: .leading, spacing: 8) {
+@@ -172,12 +211,19 @@
+                         group { areaRows(areas, on: display, shown: shown) }
+                             .padding(.bottom, 14)
+                     }
++                    heading(RefreshRateWords.title)
++                    group { rateRows(rates) }
++                        .padding(.bottom, saysScreenShowsSixty ? 0 : 14)
++                    if saysScreenShowsSixty {
++                        Text(RefreshRateWords.screenShowsSixty)
++                            .font(.footnote)
++                            .foregroundStyle(.secondary)
++                            .frame(maxWidth: .infinity, alignment: .leading)
++                            .padding(.horizontal, 16)
++                            .padding(.bottom, 14)
++                    }
+                     heading(ResolutionWords.title)
+                     group { resolutionRows() }
+-                    if highRefreshOffered {
+-                        group { highRefreshRow() }
+-                            .padding(.top, 6)
+-                    }
+                     Text(DisplayWords.footer)
+                         .font(.footnote)
+                         .foregroundStyle(.secondary)
+@@ -226,20 +272,20 @@
+         // Read before any is kept: keeping one changes what is shown.
+         let choices = model.resolutionChoices
+         let picked = resolutionChanged ? choices.scale(at: shownResolution) : nil
+-        let refresh = highRefreshChanged ? shownHighRefresh : nil
++        let refresh = rateChanged ? shownRate : nil
+         if let area, let baseline, let stored = ScreenArea.stored(picked: area, opened: baseline) {
+             model.setScreenArea(stored)
+         }
+         if let picked { model.chooseResolution(picked) }
+-        if let refresh { model.setHighRefresh(refresh) }
++        if let refresh { model.setRefreshRate(refresh) }
+     }
+ 
+-    /// The bar and the margins are 72 points, a heading 30, a screen area's row 84 and a resolution's 61, the
+-    /// "120 Hz" row and its gap 66, and the footer with the bottom margin 50.
+-    private static func height(areas: Int, resolutions: Int, highRefresh: Bool) -> CGFloat {
++    /// The bar and the margins are 72 points, a heading 30, a screen area's row 84, a refresh rate's and a
++    /// resolution's 61, the note under the rates 26, and the footer with the bottom margin 50.
++    private static func height(areas: Int, rates: Int, rateNote: Bool, resolutions: Int) -> CGFloat {
+         let areaPart: CGFloat = areas > 0 ? 30 + CGFloat(areas) * 84 + 14 + 8 : 0
+-        let refreshPart: CGFloat = highRefresh ? 66 : 0
+-        return min(72 + areaPart + 30 + CGFloat(resolutions) * 61 + refreshPart + 50, 820)
++        let ratePart: CGFloat = 30 + CGFloat(rates) * 61 + 14 + 8 + (rateNote ? 26 : 0)
++        return min(72 + areaPart + ratePart + 30 + CGFloat(resolutions) * 61 + 50, 820)
+     }
+ 
+     private func heading(_ text: String) -> some View {
+@@ -308,17 +354,25 @@
+         .contentShape(.rect)
+     }
+ 
+-    // MARK: 120 Hz
++    // MARK: The refresh rate
+ 
+-    /// The switch is a pick like the others: Save keeps it, Cancel drops it.
+-    private func highRefreshRow() -> some View {
+-        OptionRow(title: HighRefreshWords.title, symbol: "speedometer", detail: HighRefreshWords.note) {
+-            Toggle(HighRefreshWords.title, isOn: Binding(get: { shownHighRefresh }, set: { highRefresh = $0 }))
+-                .labelsHidden()
+-                .accessibilityIdentifier("display-high-refresh-switch")
++    /// A rate is a pick like the others: Save keeps it, Cancel drops it.
++    private func rateRows(_ choices: [RefreshRate]) -> some View {
++        let chosen = shownRate
++        return ForEach(choices, id: \.self) { choice in
++            if choice != choices.first { Divider().padding(.leading, 54) }
++            Button { rate = choice } label: {
++                choiceRow(
++                    title: RefreshRateWords.name(of: choice), caption: RefreshRateWords.line(of: choice),
++                    selected: choice == chosen)
++            }
++            .buttonStyle(.plain)
++            .accessibilityLabel(RefreshRateWords.spokenChoice(choice))
++            // Voice Control matches the name alone, as it is on the screen.
++            .accessibilityInputLabels([RefreshRateWords.name(of: choice)])
++            .accessibilityAddTraits(choice == chosen ? .isSelected : [])
++            .accessibilityIdentifier("refresh-rate-choice-\(choice.rawValue)")
+         }
+-        // Voice Control matches the name alone, as it is on the screen.
+-        .accessibilityInputLabels([HighRefreshWords.title])
+     }
+ 
+     // MARK: The resolution
+@@ -335,7 +389,10 @@
+             let dotsPerInch = GuestDisplayLayout.dotsPerInch(
+                 factor: choices.scale(at: index).resolved(nativeScale: choices.nativeScale) ?? 1)
+             Button { resolution = choices.scale(at: index) } label: {
+-                resolutionRow(layout: layout, dotsPerInch: dotsPerInch, end: choices.end(at: index), selected: index == chosen)
++                choiceRow(
++                    title: layout.map { ResolutionWords.pixels($0) } ?? "\u{2014}",
++                    caption: ResolutionWords.caption(dotsPerInch: dotsPerInch, end: choices.end(at: index)),
++                    selected: index == chosen)
+             }
+             .buttonStyle(.plain)
+             .accessibilityLabel(
+@@ -345,18 +402,17 @@
+         }
+     }
+ 
+-    private func resolutionRow(
+-        layout: GuestDisplayLayout?, dotsPerInch: Int, end: ResolutionChoices.End?, selected: Bool
+-    ) -> some View {
++    /// A row of one choice among several: the tick, the choice and a line under it.
++    private func choiceRow(title: String, caption: String, selected: Bool) -> some View {
+         HStack(spacing: 12) {
+             Image(systemName: selected ? "checkmark.circle.fill" : "circle")
+                 .font(.title3)
+                 .foregroundStyle(selected ? AnyShapeStyle(Color.accentColor) : AnyShapeStyle(.tertiary))
+                 .frame(width: 26)
+             VStack(alignment: .leading, spacing: 1) {
+-                Text(layout.map { ResolutionWords.pixels($0) } ?? "\u{2014}")
++                Text(title)
+                     .monospacedDigit()
+-                Text(ResolutionWords.caption(dotsPerInch: dotsPerInch, end: end))
++                Text(caption)
+                     .font(.footnote)
+                     .foregroundStyle(.secondary)
+             }
+diff --git a/Andarium/Andarium/Shared/HomeView.swift b/Andarium/Andarium/Shared/HomeView.swift
+--- a/Andarium/Andarium/Shared/HomeView.swift
++++ b/Andarium/Andarium/Shared/HomeView.swift
+@@ -1,4 +1,5 @@
+ // SPDX-License-Identifier: GPL-2.0-or-later
++// Modified for Orbe, 2026-12-22: the performance profiles, below Virtual machine.
+ 
+ import AndariumCore
+ import SwiftUI
+@@ -152,7 +153,7 @@
+         let first = ScrollView {
+             VStack(spacing: 22) {
+                 notices
+-                SystemSection()
++                systemSections
+                 if pages.upright { developmentSections }
+             }
+             .padding(.horizontal, pages.upright ? 20 : 28)
+@@ -212,7 +213,7 @@
+     private var narrowLayout: some View {
+         VStack(spacing: 22) {
+             notices
+-            SystemSection()
++            systemSections
+             developmentSections
+             guestSections
+             EraseCard()
+@@ -228,7 +229,7 @@
+     private var tallLayout: some View {
+         VStack(spacing: 28) {
+             notices
+-            SystemSection()
++            systemSections
+             developmentSections
+             guestSections
+             EraseCard()
+@@ -245,7 +246,7 @@
+         HStack(alignment: .top, spacing: 24) {
+             VStack(spacing: 22) {
+                 notices
+-                SystemSection()
++                systemSections
+                 developmentSections
+             }
+             .frame(maxWidth: 520)
+@@ -262,6 +263,13 @@
+         .frame(maxWidth: .infinity)
+     }
+ 
++    /// Virtual machine, and the profiles that set its rows.
++    @ViewBuilder
++    private var systemSections: some View {
++        SystemSection()
++        PresetSection()
++    }
++
+     /// Performance (JIT), right below Virtual machine, and Background
+     /// (what Android does when Andarium is left) below it.
+     @ViewBuilder
+diff --git a/Andarium/Andarium/Shared/Model.swift b/Andarium/Andarium/Shared/Model.swift
+--- a/Andarium/Andarium/Shared/Model.swift
++++ b/Andarium/Andarium/Shared/Model.swift
+@@ -1,4 +1,5 @@
+ // SPDX-License-Identifier: GPL-2.0-or-later
++// Modified for Orbe, 2026-12-22: the refresh rate and the profiles.
+ 
+ import AndariumCore
+ import GuestHostCore
+@@ -1570,6 +1571,74 @@
+         guard on != highRefreshOn else { return }
+         highRefreshOn = on
+     }
++
++    // MARK: The refresh rate and the profiles (Orbe)
++
++    /// Whether Android is held to 30 frames a second from the next start.
++    /// Kept for the install (`ThirtyFramesPreference`).
++    var thirtyFramesOn = false
++    /// The profile picked last on Home (`StartPreset`); nil until one is. Kept
++    /// for the install (`StartPresetPreference`).
++    var pickedPreset: StartPreset?
++    /// A harness's launch decides both for its run alone: neither is kept.
++    var refreshRateDecidedByLaunch = false
++    /// What is kept of the two across launches; nil where the launch decided.
++    var thirtyFramesToKeep: Bool? { refreshRateDecidedByLaunch ? nil : thirtyFramesOn }
++    var presetToKeep: StartPreset? { refreshRateDecidedByLaunch ? nil : pickedPreset }
++    /// The rate as it was chosen, whatever the display can show.
++    var chosenRefreshRate: RefreshRate {
++        RefreshRate.chosen(highRefreshOn: highRefreshOn, heldToThirty: thirtyFramesOn)
++    }
++    /// The rate the next start has.
++    var refreshRate: RefreshRate { chosenRefreshRate.shown(highRefreshOffered: highRefreshOffered) }
++    /// The Display sheet's "Refresh rate". It applies at the next start.
++    func setRefreshRate(_ rate: RefreshRate) {
++        thirtyFramesOn = rate == .thirty
++        setHighRefresh(rate == .oneTwenty)
++    }
++
++    /// What `preset` is on this device and its screen.
++    func settings(of preset: StartPreset) -> StartPreset.Settings {
++        let choices = resolutionChoices
++        return preset.settings(
++            on: host, choices: choices,
++            standardScale: DisplayOptions.defaultScale(memoryLimitBytes: memoryLimitBytes, choices: choices),
++            offersHighRefresh: { scale in
++                let layout = self.resolutionLayout(of: scale, points: self.displayPoints)
++                return self.highRefreshOffered(displaySize: layout.map { ($0.width, $0.height) })
++            })
++    }
++    /// The profile whose settings are the ones in force; nil where the person
++    /// set something else since, which Home calls custom.
++    var presetInForce: StartPreset? {
++        guard let guest else { return nil }
++        let index = resolutionIndex
++        let rate = refreshRate
++        return StartPreset.inForce(picked: pickedPreset) { preset in
++            let settings = self.settings(of: preset)
++            return settings.cores == guest.cores && settings.memoryMiB == guest.memoryMiB
++                && self.resolutionChoices.index(nearest: settings.scale) == index && settings.rate == rate
++        }
++    }
++    /// Home's profile: its vCPUs, memory, resolution and refresh rate, for the
++    /// next start. The storage, and everything in it, is not touched.
++    func apply(_ preset: StartPreset) {
++        guard var changed = guest else { return }
++        let new = self.settings(of: preset)
++        changed.cores = new.cores
++        changed.memoryMiB = new.memoryMiB
++        guest = changed
++        chooseResolution(new.scale)
++        setRefreshRate(new.rate)
++        pickedPreset = preset
++    }
++    /// What the start that is about to run tells Android, given whether it asks
++    /// for the 120 Hz display at the size it boots at.
++    func startWords(asksForHighRefresh: Bool) -> [String] {
++        StartFolder.words(
++            preset: presetInForce, rate: chosenRefreshRate.shown(highRefreshOffered: asksForHighRefresh))
++    }
++
+     /// What this run's display is: the runtime granted the 120 Hz display, or
+     /// did not (it checks the screen, the host and the size once at the start,
+     /// whatever the start asked).
+diff --git a/Andarium/Andarium/Shared/PresetSection.swift b/Andarium/Andarium/Shared/PresetSection.swift
+--- a/Andarium/Andarium/Shared/PresetSection.swift
++++ b/Andarium/Andarium/Shared/PresetSection.swift
+@@ -0,0 +1,127 @@
++// SPDX-License-Identifier: GPL-2.0-or-later
++//
++// Added for Orbe (2026-12-22); not part of Andarium.
++
++import AndariumCore
++import GuestHostCore
++import SwiftUI
++
++/// What Home's performance profiles say.
++enum PresetWords {
++    static let note = String(
++        localized: "A profile sets the vCPUs, the memory, the resolution and the refresh rate of the next start. Your apps and files stay as they are.")
++    static let custom = String(localized: "Your own settings: they are none of the three profiles.")
++
++    static func name(of preset: StartPreset) -> String {
++        switch preset {
++        case .eco: String(localized: "Power saving")
++        case .balanced: String(localized: "Balanced")
++        case .performance: String(localized: "Performance")
++        }
++    }
++
++    /// What the profile also sets inside Android, which has one of the same
++    /// name.
++    static func line(of preset: StartPreset) -> String {
++        switch preset {
++        case .eco: String(localized: "Short animations and Android\u{2019}s battery saver.")
++        case .balanced: String(localized: "The rate falls while nothing moves.")
++        case .performance: String(localized: "The rate never falls, and animations are quicker.")
++        }
++    }
++
++    static func symbol(of preset: StartPreset) -> String {
++        switch preset {
++        case .eco: "leaf.fill"
++        case .balanced: "scalemass.fill"
++        case .performance: "bolt.fill"
++        }
++    }
++
++    static func color(of preset: StartPreset) -> Color {
++        switch preset {
++        case .eco: .green
++        case .balanced: .blue
++        case .performance: .orange
++        }
++    }
++
++    /// "3 vCPUs · 2 GiB · 590 × 1278 · 30 Hz": what the profile sets on this
++    /// device, the pixels once Home has read the window.
++    static func values(of settings: StartPreset.Settings, layout: GuestDisplayLayout?) -> String {
++        let parts: [String?] = [
++            CountWords.vcpus(settings.cores), Formats.size(mib: settings.memoryMiB),
++            layout.map { ResolutionWords.pixels($0) }, RefreshRateWords.name(of: settings.rate),
++        ]
++        return ResolutionWords.joined(parts.compactMap { $0?.replacingOccurrences(of: " ", with: "\u{00A0}") })
++    }
++
++    /// What VoiceOver reads for a profile.
++    static func spoken(_ preset: StartPreset, settings: StartPreset.Settings, layout: GuestDisplayLayout?) -> String {
++        let parts: [String?] = [
++            name(of: preset), CountWords.vcpus(settings.cores), Formats.size(mib: settings.memoryMiB),
++            layout.map { ResolutionWords.spokenPixels($0) }, RefreshRateWords.name(of: settings.rate), line(of: preset),
++        ]
++        return parts.compactMap { $0 }.joined(separator: ", ")
++    }
++}
++
++/// Home's performance profile: three sets of settings, each with what it is on
++/// this device, and a tick on the one in force (`AppModel.presetInForce`). A
++/// tap applies it to the rows of Virtual machine above, which can still be
++/// changed one by one; no row is ticked then. It takes effect at the next
++/// start, as those rows do.
++struct PresetSection: View {
++    @Environment(AppModel.self) private var model
++
++    var body: some View {
++        if model.guest != nil {
++            let inForce = model.presetInForce
++            HomeSection(title: "Performance profile") {
++                ForEach(StartPreset.allCases, id: \.self) { preset in
++                    if preset != StartPreset.allCases.first { RowDivider() }
++                    row(preset, selected: preset == inForce)
++                }
++            } footer: {
++                SectionNote(inForce == nil ? PresetWords.custom : PresetWords.note)
++            }
++            .id("preset")
++        }
++    }
++
++    private func row(_ preset: StartPreset, selected: Bool) -> some View {
++        let settings = model.settings(of: preset)
++        let layout = model.resolutionLayout(of: settings.scale, points: model.displayPoints)
++        return Button { model.apply(preset) } label: {
++            HStack(spacing: 12) {
++                IconTile(symbol: PresetWords.symbol(of: preset), color: PresetWords.color(of: preset))
++                VStack(alignment: .leading, spacing: 1) {
++                    Text(PresetWords.name(of: preset))
++                    Text(PresetWords.values(of: settings, layout: layout))
++                        .font(.footnote)
++                        .foregroundStyle(.secondary)
++                    Text(PresetWords.line(of: preset))
++                        .font(.footnote)
++                        .foregroundStyle(.secondary)
++                }
++                .multilineTextAlignment(.leading)
++                .fixedSize(horizontal: false, vertical: true)
++                Spacer(minLength: 8)
++                Image(systemName: "checkmark")
++                    .fontWeight(.semibold)
++                    .foregroundStyle(Color.accentColor)
++                    .opacity(selected ? 1 : 0)
++                    .accessibilityHidden(true)
++            }
++            .padding(.horizontal, 16)
++            .padding(.vertical, 12)
++            .contentShape(.rect)
++        }
++        .buttonStyle(.plain)
++        .accessibilityLabel(PresetWords.spoken(preset, settings: settings, layout: layout))
++        // Voice Control matches the name alone, as it is on the screen.
++        .accessibilityInputLabels([PresetWords.name(of: preset)])
++        .accessibilityAddTraits(selected ? .isSelected : [])
++        .accessibilityIdentifier("home-preset-\(preset.rawValue)")
++    }
++}
+diff --git a/Andarium/Andarium.xcodeproj/project.xcproj b/Andarium/Andarium.xcodeproj/project.xcproj
+--- a/Andarium/Andarium.xcodeproj/project.xcproj
++++ b/Andarium/Andarium.xcodeproj/project.xcproj
+@@ -10,6 +10,7 @@
+     "supported": [
+       "Base",
+       "es",
++      "fr",
+       "ja",
+       "zh-Hans",
+       "zh-Hant",
+diff --git a/Andarium/AndariumCore/Sources/AndariumCore/RefreshRate.swift b/Andarium/AndariumCore/Sources/AndariumCore/RefreshRate.swift
+--- a/Andarium/AndariumCore/Sources/AndariumCore/RefreshRate.swift
++++ b/Andarium/AndariumCore/Sources/AndariumCore/RefreshRate.swift
+@@ -0,0 +1,63 @@
++// SPDX-License-Identifier: GPL-2.0-or-later
++//
++// Added for Orbe (2026-12-22); not part of Andarium.
++
++import Foundation
++
++/// The Display sheet's "Refresh rate": the most frames a second Android draws
++/// from its next start. 120 is the 120 Hz display, which the engine gives a run
++/// at its start (`HighRefresh`); 30 and 60 are what Android is told on the
++/// 60 Hz display (`StartFolder`), where the image it carries reads it.
++public enum RefreshRate: Int, CaseIterable, Equatable, Sendable {
++    case thirty = 30
++    case sixty = 60
++    case oneTwenty = 120
++
++    /// What a new installation starts with.
++    public static let standard = RefreshRate.sixty
++
++    /// The rates the sheet lists, the slowest first: 120 only where it is on
++    /// offer (`HighRefresh.isOffered`), so that no rate is listed that the
++    /// screen cannot show.
++    public static func choices(highRefreshOffered: Bool) -> [RefreshRate] {
++        highRefreshOffered ? [.thirty, .sixty, .oneTwenty] : [.thirty, .sixty]
++    }
++
++    /// The rate a display gets from this choice: 120 is 60 on a display that is
++    /// not offered it, and the choice itself stays as it was made.
++    public func shown(highRefreshOffered: Bool) -> RefreshRate {
++        self == .oneTwenty && !highRefreshOffered ? .sixty : self
++    }
++
++    /// The choice from the two values that are kept: the 120 Hz setting and
++    /// whether Android is held to 30, which the 120 Hz setting outranks.
++    public static func chosen(highRefreshOn: Bool, heldToThirty: Bool) -> RefreshRate {
++        if highRefreshOn { return .oneTwenty }
++        return heldToThirty ? .thirty : .sixty
++    }
++}
++
++/// Whether Android is held to 30 frames a second. The other two rates need no
++/// value of their own: 120 is `HighRefreshPreference`, and 60 is neither.
++public struct ThirtyFramesPreference {
++    /// The stored value's key in the defaults database; a missing value is the
++    /// default, off.
++    public static let key = "orbe.thirtyFrames"
++
++    private let defaults: UserDefaults
++
++    public init(defaults: UserDefaults = .standard) {
++        self.defaults = defaults
++    }
++
++    /// The last value kept; off until one is.
++    public var isOn: Bool { defaults.object(forKey: Self.key) as? Bool ?? false }
++
++    public func keep(_ on: Bool) {
++        defaults.set(on, forKey: Self.key)
++    }
++
++    /// The value a launch begins with: the kept one on a launch of the
++    /// person's own, and the default on a harness's, which keeps nothing.
++    public func launch(automated: Bool) -> Bool { automated ? false : isOn }
++}
+diff --git a/Andarium/AndariumCore/Sources/AndariumCore/StartFolder.swift b/Andarium/AndariumCore/Sources/AndariumCore/StartFolder.swift
+--- a/Andarium/AndariumCore/Sources/AndariumCore/StartFolder.swift
++++ b/Andarium/AndariumCore/Sources/AndariumCore/StartFolder.swift
+@@ -0,0 +1,127 @@
++// SPDX-License-Identifier: GPL-2.0-or-later
++//
++// Added for Orbe (2026-12-22); not part of Andarium.
++
++import Foundation
++
++/// The folder a start reads the Android release from when it has something of
++/// its own to tell Android.
++///
++/// The engine takes a release as a folder and passes the words of
++/// `boot/kernel-command-line.txt` to the kernel, where Android reads each
++/// `androidboot.name=value` as the property `ro.boot.name`. The application's
++/// own folder is part of its signed bundle and never changes, so a start that
++/// adds words gets a small folder beside the guest's:
++///
++/// - `release-manifest.json`: a copy, byte for byte (the engine ties the
++///   translated libraries to its digest);
++/// - `boot/kernel-command-line.txt`: the release's words, then the added ones;
++/// - `guest`: a link to the bundle's folder with the system disk and its
++///   layout. The disk is not copied: it is over a gibibyte and is only read;
++/// - `root/init_boot-magisk.img`: a copy where the start has root (the engine
++///   refuses a link there), and nothing otherwise.
++///
++/// The folder is made anew at every start, since the bundle moves when the
++/// application is updated, and holds nothing of the person's.
++public enum StartFolder {
++    /// The folder's name, in `Library`. Its path goes to Linux in a kernel
++    /// argument that cannot carry a space, as the guest's does.
++    public static let name = "OrbeStart"
++
++    static let manifestFile = "release-manifest.json"
++    static let commandLineFile = "boot/kernel-command-line.txt"
++    static let guestFolder = "guest"
++    static let rootImageFile = "root/init_boot-magisk.img"
++
++    public enum Problem: Error, Equatable {
++        /// The folder to replace is not one this type makes.
++        case notAStartFolder
++        /// A word the kernel or the engine would read as something else.
++        case word(String)
++        /// The release's command line is not text.
++        case commandLine
++        /// The start has root and the release carries no root image.
++        case rootImage
++        /// The path has a character a kernel argument cannot carry.
++        case path(String)
++    }
++
++    /// What a start tells Android: the refresh rate, and the profile where the
++    /// settings in force are one's. Android keeps what it was told and applies
++    /// a value only when it changes, so what the person sets inside Android
++    /// stays until something else is picked here.
++    public static func words(preset: StartPreset?, rate: RefreshRate) -> [String] {
++        var words: [String] = []
++        if let preset { words.append("androidboot.orbe.profile=\(preset.rawValue)") }
++        words.append("androidboot.orbe.refresh=\(rate.rawValue)")
++        return words
++    }
++
++    /// Whether `word` is one a start may add: a property of Orbe's own with a
++    /// value of letters, digits and hyphens. The engine refuses a release that
++    /// sets what it sets itself, or that names a disk, and quotes and spaces
++    /// would change the words around it.
++    static func isAdmitted(_ word: String) -> Bool {
++        let prefix = "androidboot.orbe."
++        guard word.hasPrefix(prefix) else { return false }
++        let parts = word.dropFirst(prefix.count).split(separator: "=", omittingEmptySubsequences: false)
++        guard parts.count == 2, !parts[0].isEmpty, !parts[1].isEmpty else { return false }
++        return parts.allSatisfy { part in
++            part.unicodeScalars.allSatisfy { scalar in
++                switch scalar {
++                case "a"..."z", "A"..."Z", "0"..."9", "-", "_": true
++                default: false
++                }
++            }
++        }
++    }
++
++    /// The release's command line with `words` after its own.
++    static func extended(_ release: String, with words: [String]) throws -> String {
++        for word in words where !isAdmitted(word) { throw Problem.word(word) }
++        var text = release
++        while let last = text.unicodeScalars.last, last == " " || last == "\n" || last == "\t" || last == "\r" {
++            text.unicodeScalars.removeLast()
++        }
++        return (words.isEmpty ? text : text + " " + words.joined(separator: " ")) + "\n"
++    }
++
++    /// Makes the folder at `folder` for a start of `release` and returns it.
++    /// Whatever it throws, the start can go on from `release` itself, which
++    /// this never writes to: only what was to be added is lost.
++    @discardableResult
++    public static func make(
++        from release: URL, at folder: URL, adding words: [String], root: Bool = false,
++        files: FileManager = .default
++    ) throws -> URL {
++        // Only a folder of this name is ever removed.
++        guard folder.lastPathComponent == name, folder.standardizedFileURL != release.standardizedFileURL else {
++            throw Problem.notAStartFolder
++        }
++        guard folder.path.unicodeScalars.allSatisfy({ !" ,\t\n\"'".unicodeScalars.contains($0) }) else {
++            throw Problem.path(folder.path)
++        }
++        let ownWords = try Data(contentsOf: release.appendingPathComponent(commandLineFile))
++        guard let own = String(data: ownWords, encoding: .utf8) else { throw Problem.commandLine }
++        let text = try extended(own, with: words)
++        let manifest = try Data(contentsOf: release.appendingPathComponent(manifestFile))
++
++        // Removing the folder removes the link in it and not what it names.
++        if (try? files.attributesOfItem(atPath: folder.path)) != nil { try files.removeItem(at: folder) }
++        let commandLine = folder.appendingPathComponent(commandLineFile)
++        try files.createDirectory(at: commandLine.deletingLastPathComponent(), withIntermediateDirectories: true)
++        try manifest.write(to: folder.appendingPathComponent(manifestFile))
++        try Data(text.utf8).write(to: commandLine)
++        try files.createSymbolicLink(
++            at: folder.appendingPathComponent(guestFolder),
++            withDestinationURL: release.appendingPathComponent(guestFolder))
++        if root {
++            let image = release.appendingPathComponent(rootImageFile)
++            guard files.fileExists(atPath: image.path) else { throw Problem.rootImage }
++            let copy = folder.appendingPathComponent(rootImageFile)
++            try files.createDirectory(at: copy.deletingLastPathComponent(), withIntermediateDirectories: true)
++            try files.copyItem(at: image, to: copy)
++        }
++        return folder
++    }
++}
+diff --git a/Andarium/AndariumCore/Sources/AndariumCore/StartPreset.swift b/Andarium/AndariumCore/Sources/AndariumCore/StartPreset.swift
+--- a/Andarium/AndariumCore/Sources/AndariumCore/StartPreset.swift
++++ b/Andarium/AndariumCore/Sources/AndariumCore/StartPreset.swift
+@@ -0,0 +1,114 @@
++// SPDX-License-Identifier: GPL-2.0-or-later
++//
++// Added for Orbe (2026-12-22); not part of Andarium.
++
++import Foundation
++import GuestHostCore
++
++/// Home's "Performance profile": three sets of real settings, each applied to
++/// the vCPUs, the memory, the resolution and the refresh rate of the next
++/// start, and told to Android, which has a profile of the same name (its
++/// animations, its own battery saver). Nothing here touches the storage.
++public enum StartPreset: String, CaseIterable, Equatable, Sendable {
++    /// Less heat and battery use: half of the vCPUs, the least memory that is
++    /// comfortable, few pixels and 30 frames a second.
++    case eco
++    /// What a new virtual machine starts with, at 60 frames a second.
++    case balanced
++    /// Every vCPU, the most memory that still leaves the graphics theirs, few
++    /// pixels to draw and the fastest rate the screen shows.
++    case performance
++
++    /// What a profile sets.
++    public struct Settings: Equatable, Sendable {
++        public var cores: Int
++        public var memoryMiB: Int
++        public var scale: GuestDisplayScale
++        public var rate: RefreshRate
++
++        public init(cores: Int, memoryMiB: Int, scale: GuestDisplayScale, rate: RefreshRate) {
++            self.cores = cores
++            self.memoryMiB = memoryMiB
++            self.scale = scale
++            self.rate = rate
++        }
++    }
++
++    /// The most memory the power saving profile takes.
++    public static let ecoMemoryMiB = 2048
++
++    /// What the profile is on this device. Every figure is one the device
++    /// admits: the vCPUs it offers, a memory size of its own policy at that
++    /// count, never above the size over which games run short of graphics
++    /// memory (`MemoryPolicy.graphicsLineMiB`, which is itself never above the
++    /// one over which iOS is likely to close the application), a resolution of
++    /// its screen and a rate its screen shows.
++    /// - `standardScale` is the resolution of a person who never chose
++    ///   (`DisplayOptions.defaultScale`).
++    /// - `offersHighRefresh` answers for a resolution whether its display can
++    ///   be 120 Hz.
++    public func settings(
++        on host: HostDevice, choices: ResolutionChoices, standardScale: GuestDisplayScale,
++        offersHighRefresh: (GuestDisplayScale) -> Bool
++    ) -> Settings {
++        let every = max(host.processorCount, 1)
++        // The fewest pixels that stay readable, and no more than the standard
++        // resolution has.
++        let light = choices.scale(at: min(
++            choices.index(nearest: .factor(ResolutionChoices.lowMemoryDefault)), choices.index(nearest: standardScale)))
++        switch self {
++        case .eco:
++            let cores = max(every / 2, 1)
++            let memory = min(host.memory.defaultMemoryMiB(vCPUs: cores), Self.ecoMemoryMiB)
++            return Settings(
++                cores: cores, memoryMiB: Self.admitted(memory, cores: cores, on: host), scale: light, rate: .thirty)
++        case .balanced:
++            return Settings(
++                cores: every, memoryMiB: Self.admitted(host.memory.defaultMemoryMiB(vCPUs: every), cores: every, on: host),
++                scale: choices.resolve(standardScale), rate: .sixty)
++        case .performance:
++            return Settings(
++                cores: every, memoryMiB: Self.admitted(host.memory.graphicsLineMiB(vCPUs: every), cores: every, on: host),
++                scale: light, rate: offersHighRefresh(light) ? .oneTwenty : .sixty)
++        }
++    }
++
++    /// The size on the device's own steps and inside its bounds; zero where no
++    /// size can start there, which the start refuses with its own words.
++    private static func admitted(_ mib: Int, cores: Int, on host: HostDevice) -> Int {
++        host.memory.clamped(mib, vCPUs: cores)
++    }
++
++    /// The profile whose settings are the ones in force: the one that was
++    /// picked where it is among those that match, else the first that matches,
++    /// and nil where none does (the person set something else since).
++    public static func inForce(
++        picked: StartPreset?, matches: (StartPreset) -> Bool
++    ) -> StartPreset? {
++        if let picked, matches(picked) { return picked }
++        return allCases.first(where: matches)
++    }
++}
++
++/// The profile the person picked last; nil until one is.
++public struct StartPresetPreference {
++    /// The stored value's key in the defaults database: a string, the raw
++    /// value of a `StartPreset`.
++    public static let key = "orbe.preset"
++
++    private let defaults: UserDefaults
++
++    public init(defaults: UserDefaults = .standard) {
++        self.defaults = defaults
++    }
++
++    public var preset: StartPreset? { defaults.string(forKey: Self.key).flatMap(StartPreset.init(rawValue:)) }
++
++    public func keep(_ preset: StartPreset) {
++        defaults.set(preset.rawValue, forKey: Self.key)
++    }
++
++    /// The value a launch begins with: the kept one on a launch of the
++    /// person's own, none on a harness's.
++    public func launch(automated: Bool) -> StartPreset? { automated ? nil : preset }
++}
+diff --git a/Andarium/AndariumCore/Tests/AndariumCoreTests/LocalizationTests.swift b/Andarium/AndariumCore/Tests/AndariumCoreTests/LocalizationTests.swift
+--- a/Andarium/AndariumCore/Tests/AndariumCoreTests/LocalizationTests.swift
++++ b/Andarium/AndariumCore/Tests/AndariumCoreTests/LocalizationTests.swift
+@@ -1,4 +1,5 @@
+ // SPDX-License-Identifier: GPL-2.0-or-later
++// Modified for Orbe, 2026-12-22: French.
+ 
+ import Foundation
+ import Testing
+@@ -12,7 +13,7 @@
+ /// ships: a language whose catalog did not make it into the package fails
+ /// here.
+ private enum Say {
+-    static let languages = ["en", "ja", "zh-Hans", "zh-Hant", "es"]
++    static let languages = ["en", "ja", "zh-Hans", "zh-Hant", "es", "fr"]
+ 
+     /// The package's resource bundle: SwiftPM and Xcode both put it beside the
+     /// test bundle.
+@@ -40,7 +41,7 @@
+         }
+     }
+ 
+-    @Test(arguments: ["ja", "zh-Hans", "zh-Hant", "es"])
++    @Test(arguments: ["ja", "zh-Hans", "zh-Hant", "es", "fr"])
+     func aWordOfTheModelIsTranslated(language: String) {
+         let english = Say.text("This virtual machine cannot start", in: "en")
+         #expect(english == "This virtual machine cannot start")
+diff --git a/Andarium/AndariumCore/Tests/AndariumCoreTests/RefreshRateTests.swift b/Andarium/AndariumCore/Tests/AndariumCoreTests/RefreshRateTests.swift
+--- a/Andarium/AndariumCore/Tests/AndariumCoreTests/RefreshRateTests.swift
++++ b/Andarium/AndariumCore/Tests/AndariumCoreTests/RefreshRateTests.swift
+@@ -0,0 +1,52 @@
++// SPDX-License-Identifier: GPL-2.0-or-later
++//
++// Added for Orbe (2026-12-22); not part of Andarium.
++
++import Foundation
++import Testing
++@testable import AndariumCore
++
++/// The Display sheet's refresh rates: which are listed, what a display that is
++/// not offered 120 Hz makes of one, and what is kept.
++struct RefreshRateTests {
++    @Test func everyScreenHasThirtyAndSixtyAndOnlyAnOfferedOneHundredAndTwenty() {
++        #expect(RefreshRate.choices(highRefreshOffered: false) == [.thirty, .sixty])
++        #expect(RefreshRate.choices(highRefreshOffered: true) == [.thirty, .sixty, .oneTwenty])
++        #expect(RefreshRate.standard == .sixty)
++        // A rate that is ticked is always one that is listed.
++        for offered in [false, true] {
++            for rate in RefreshRate.allCases {
++                #expect(RefreshRate.choices(highRefreshOffered: offered).contains(rate.shown(highRefreshOffered: offered)))
++            }
++        }
++    }
++
++    @Test func hundredAndTwentyIsSixtyWhereItIsNotOfferedAndTheOthersStay() {
++        #expect(RefreshRate.oneTwenty.shown(highRefreshOffered: false) == .sixty)
++        #expect(RefreshRate.oneTwenty.shown(highRefreshOffered: true) == .oneTwenty)
++        for rate in [RefreshRate.thirty, .sixty] {
++            #expect(rate.shown(highRefreshOffered: false) == rate && rate.shown(highRefreshOffered: true) == rate)
++        }
++    }
++
++    @Test func theChoiceIsReadFromTheTwoValuesThatAreKept() {
++        #expect(RefreshRate.chosen(highRefreshOn: false, heldToThirty: false) == .sixty)
++        #expect(RefreshRate.chosen(highRefreshOn: false, heldToThirty: true) == .thirty)
++        #expect(RefreshRate.chosen(highRefreshOn: true, heldToThirty: false) == .oneTwenty)
++        // An install of Andarium that had 120 Hz on keeps it, whatever else is stored.
++        #expect(RefreshRate.chosen(highRefreshOn: true, heldToThirty: true) == .oneTwenty)
++    }
++
++    @Test func thirtyIsOffUntilKeptAndAHarnessLaunchStartsWithoutIt() throws {
++        let name = "orbe-rate-\(UUID().uuidString)"
++        let defaults = try #require(UserDefaults(suiteName: name))
++        defer { defaults.removePersistentDomain(forName: name) }
++        let preference = ThirtyFramesPreference(defaults: defaults)
++        #expect(!preference.isOn && !preference.launch(automated: false))
++        preference.keep(true)
++        #expect(ThirtyFramesPreference(defaults: defaults).launch(automated: false))
++        #expect(!ThirtyFramesPreference(defaults: defaults).launch(automated: true))
++        preference.keep(false)
++        #expect(!ThirtyFramesPreference(defaults: defaults).isOn)
++    }
++}
+diff --git a/Andarium/AndariumCore/Tests/AndariumCoreTests/StartFolderTests.swift b/Andarium/AndariumCore/Tests/AndariumCoreTests/StartFolderTests.swift
+--- a/Andarium/AndariumCore/Tests/AndariumCoreTests/StartFolderTests.swift
++++ b/Andarium/AndariumCore/Tests/AndariumCoreTests/StartFolderTests.swift
+@@ -0,0 +1,138 @@
++// SPDX-License-Identifier: GPL-2.0-or-later
++//
++// Added for Orbe (2026-12-22); not part of Andarium.
++
++import Foundation
++import Testing
++@testable import AndariumCore
++
++/// The folder a start reads the release from when it adds words to the kernel's
++/// command line (`StartFolder`).
++struct StartFolderTests {
++    private static let own = "console=hvc0 androidboot.boot_devices=virtio androidboot.hardware=uml\n"
++
++    /// A release and a library folder of the test's own.
++    private func withRelease(root: Bool = true, _ body: (_ release: URL, _ library: URL) throws -> Void) throws {
++        let files = FileManager.default
++        let base = files.temporaryDirectory.appendingPathComponent("orbe-start-\(UUID().uuidString)")
++        defer { try? files.removeItem(at: base) }
++        let release = base.appendingPathComponent("App/andarium-system")
++        let library = base.appendingPathComponent("Library")
++        for folder in ["boot", "guest"] + (root ? ["root"] : []) {
++            try files.createDirectory(at: release.appendingPathComponent(folder), withIntermediateDirectories: true)
++        }
++        try files.createDirectory(at: library, withIntermediateDirectories: true)
++        try Data("{\"release_id\": \"r\"}\n".utf8).write(to: release.appendingPathComponent(StartFolder.manifestFile))
++        try Data(Self.own.utf8).write(to: release.appendingPathComponent(StartFolder.commandLineFile))
++        try Data("disk".utf8).write(to: release.appendingPathComponent("guest/system.img"))
++        if root { try Data("ramdisk".utf8).write(to: release.appendingPathComponent(StartFolder.rootImageFile)) }
++        try body(release, library)
++    }
++
++    private func text(_ url: URL) throws -> String { String(decoding: try Data(contentsOf: url), as: UTF8.self) }
++
++    @Test func theWordsSayTheRateAndTheProfileWhereOneIsInForce() {
++        #expect(StartFolder.words(preset: nil, rate: .thirty) == ["androidboot.orbe.refresh=30"])
++        #expect(StartFolder.words(preset: .performance, rate: .sixty) == [
++            "androidboot.orbe.profile=performance", "androidboot.orbe.refresh=60",
++        ])
++        for preset in StartPreset.allCases {
++            for rate in RefreshRate.allCases {
++                #expect(StartFolder.words(preset: preset, rate: rate).allSatisfy(StartFolder.isAdmitted))
++            }
++        }
++    }
++
++    @Test func theFolderHasTheManifestAsItIsTheWordsAfterTheReleasesOwnAndTheDiskThroughALink() throws {
++        try withRelease { release, library in
++            let words = StartFolder.words(preset: .eco, rate: .thirty)
++            let folder = try StartFolder.make(
++                from: release, at: library.appendingPathComponent(StartFolder.name), adding: words)
++            #expect(
++                try Data(contentsOf: folder.appendingPathComponent(StartFolder.manifestFile))
++                    == Data(contentsOf: release.appendingPathComponent(StartFolder.manifestFile)))
++            #expect(
++                try text(folder.appendingPathComponent(StartFolder.commandLineFile))
++                    == "console=hvc0 androidboot.boot_devices=virtio androidboot.hardware=uml "
++                    + "androidboot.orbe.profile=eco androidboot.orbe.refresh=30\n")
++            #expect(try text(folder.appendingPathComponent("guest/system.img")) == "disk")
++            let kind = try FileManager.default.attributesOfItem(
++                atPath: folder.appendingPathComponent("guest").path)[.type] as? FileAttributeType
++            #expect(kind == .typeSymbolicLink, "the disk was copied")
++            #expect(!FileManager.default.fileExists(atPath: folder.appendingPathComponent("root").path), "no root asked")
++        }
++    }
++
++    @Test func aStartWithRootHasTheImageItselfAndNotALink() throws {
++        try withRelease { release, library in
++            let folder = try StartFolder.make(
++                from: release, at: library.appendingPathComponent(StartFolder.name), adding: [], root: true)
++            let image = folder.appendingPathComponent(StartFolder.rootImageFile)
++            #expect(try text(image) == "ramdisk")
++            let kind = try FileManager.default.attributesOfItem(atPath: image.path)[.type] as? FileAttributeType
++            #expect(kind == .typeRegular)
++            #expect(try text(folder.appendingPathComponent(StartFolder.commandLineFile)) == Self.own, "no word was added")
++        }
++        try withRelease(root: false) { release, library in
++            #expect(throws: StartFolder.Problem.rootImage) {
++                try StartFolder.make(
++                    from: release, at: library.appendingPathComponent(StartFolder.name), adding: [], root: true)
++            }
++        }
++    }
++
++    /// The folder of the last start is replaced, whatever became of the release its link names, and the release is
++    /// left as it was.
++    @Test func theNextStartReplacesTheFolderAndTheReleaseIsNeverTouched() throws {
++        try withRelease { release, library in
++            let place = library.appendingPathComponent(StartFolder.name)
++            try StartFolder.make(from: release, at: place, adding: ["androidboot.orbe.refresh=30"], root: true)
++            // The application was updated: the bundle is somewhere else now, and the link names nothing.
++            let moved = release.deletingLastPathComponent().appendingPathComponent("updated-system")
++            try FileManager.default.moveItem(at: release, to: moved)
++            try StartFolder.make(from: moved, at: place, adding: ["androidboot.orbe.refresh=60"])
++            #expect(try text(place.appendingPathComponent(StartFolder.commandLineFile)).hasSuffix("androidboot.orbe.refresh=60\n"))
++            #expect(!FileManager.default.fileExists(atPath: place.appendingPathComponent("root").path))
++            #expect(try text(place.appendingPathComponent("guest/system.img")) == "disk")
++            #expect(try text(moved.appendingPathComponent(StartFolder.commandLineFile)) == Self.own)
++            #expect(try text(moved.appendingPathComponent("guest/system.img")) == "disk", "the bundle's disk went with the link")
++        }
++    }
++
++    @Test func onlyAFolderOfItsOwnNameIsEverReplaced() throws {
++        try withRelease { release, library in
++            let guest = library.appendingPathComponent("Guest")
++            try FileManager.default.createDirectory(at: guest, withIntermediateDirectories: true)
++            for place in [guest, library, release] {
++                #expect(throws: StartFolder.Problem.notAStartFolder) {
++                    try StartFolder.make(from: release, at: place, adding: [])
++                }
++                #expect(FileManager.default.fileExists(atPath: place.path))
++            }
++        }
++    }
++
++    @Test func aWordThatIsNotOrbesOwnOrWouldChangeTheOthersIsRefused() throws {
++        for word in [
++            "", "quiet", "androidboot.serialno=1", "androidboot.boot_devices=x", "androidboot.orbe.", "androidboot.orbe.refresh",
++            "androidboot.orbe.refresh=", "androidboot.orbe.=60", "androidboot.orbe.refresh=60 init=/bin/sh",
++            "androidboot.orbe.refresh=\"60", "androidboot.orbe.refresh=60=1", "androidboot.orbe.refresh=60\n",
++        ] {
++            #expect(!StartFolder.isAdmitted(word), "\(word)")
++            #expect(throws: StartFolder.Problem.word(word)) { try StartFolder.extended(Self.own, with: [word]) }
++        }
++        // The release's own words stay as they are, whatever ends them.
++        for end in ["", "\n", " \n", "\n\n"] {
++            #expect(try StartFolder.extended("a=1 b" + end, with: ["androidboot.orbe.refresh=60"]) == "a=1 b androidboot.orbe.refresh=60\n")
++        }
++    }
++
++    @Test func aPathTheKernelsArgumentsCannotCarryIsRefused() throws {
++        try withRelease { release, library in
++            let place = library.appendingPathComponent("Application Support").appendingPathComponent(StartFolder.name)
++            #expect(throws: StartFolder.Problem.path(place.path)) {
++                try StartFolder.make(from: release, at: place, adding: [])
++            }
++        }
++    }
++}
+diff --git a/Andarium/AndariumCore/Tests/AndariumCoreTests/StartPresetTests.swift b/Andarium/AndariumCore/Tests/AndariumCoreTests/StartPresetTests.swift
+--- a/Andarium/AndariumCore/Tests/AndariumCoreTests/StartPresetTests.swift
++++ b/Andarium/AndariumCore/Tests/AndariumCoreTests/StartPresetTests.swift
+@@ -0,0 +1,126 @@
++// SPDX-License-Identifier: GPL-2.0-or-later
++//
++// Added for Orbe (2026-12-22); not part of Andarium.
++
++import AndariumCoreTestSupport
++import Foundation
++import Testing
++@testable import AndariumCore
++
++/// Home's performance profiles: each sets real values, and every value is one
++/// the device admits.
++struct StartPresetTests {
++    /// A phone with six cores and a 60 Hz screen whose memory allows 3 GiB,
++    /// with a new guest at 2.5 GiB, as an iPhone 15 may have it.
++    private let phone = HostDevice(
++        name: "iPhone", processorCount: 6,
++        memory: MemoryPolicy(
++            maximumsMiB: Array(repeating: 3072, count: 6), defaultsMiB: Array(repeating: 2560, count: 6),
++            safeMiB: Array(repeating: 2560, count: 6)),
++        freeStorageBytes: 40_000_000_000)
++    private let threeTimes = ResolutionChoices(nativeScale: 3)
++
++    private func settings(
++        _ preset: StartPreset, on host: HostDevice? = nil, choices: ResolutionChoices? = nil,
++        standard: GuestDisplayScale = .factor(2), fast: Bool = false
++    ) -> StartPreset.Settings {
++        preset.settings(
++            on: host ?? phone, choices: choices ?? threeTimes, standardScale: standard, offersHighRefresh: { _ in fast })
++    }
++
++    @Test func theThreeProfilesOnAPhoneWithASixtyHertzScreen() {
++        #expect(settings(.eco) == StartPreset.Settings(cores: 3, memoryMiB: 2048, scale: .factor(1.5), rate: .thirty))
++        #expect(settings(.balanced) == StartPreset.Settings(cores: 6, memoryMiB: 2560, scale: .factor(2), rate: .sixty))
++        #expect(settings(.performance) == StartPreset.Settings(cores: 6, memoryMiB: 2560, scale: .factor(1.5), rate: .sixty))
++    }
++
++    @Test func onlyThePerformanceProfileTakesHundredAndTwentyAndOnlyWhereItsDisplayIsOfferedIt() {
++        #expect(settings(.performance, fast: true).rate == .oneTwenty)
++        #expect(settings(.balanced, fast: true).rate == .sixty)
++        #expect(settings(.eco, fast: true).rate == .thirty)
++        // The offer is asked for the resolution the profile sets, not for the one in force.
++        var asked: [GuestDisplayScale] = []
++        _ = StartPreset.performance.settings(
++            on: phone, choices: threeTimes, standardScale: .factor(2),
++            offersHighRefresh: { scale in
++                asked.append(scale)
++                return true
++            })
++        #expect(asked == [.factor(1.5)])
++    }
++
++    /// No profile draws more pixels than the standard resolution, on a screen of any native scale.
++    @Test(arguments: [1.0, 2.0, 2.61, 3.0])
++    func aLightResolutionIsNeverAboveTheStandardOne(_ native: Double) {
++        let choices = ResolutionChoices(nativeScale: native)
++        for limit in [UInt64(2867) << 20, UInt64(8) << 30] {
++            let standard = DisplayOptions.defaultScale(memoryLimitBytes: limit, choices: choices)
++            for preset in StartPreset.allCases {
++                let scale = settings(preset, choices: choices, standard: standard).scale
++                #expect(choices.resolve(scale) == scale, "\(preset) at \(native): \(scale) is no choice")
++                #expect(choices.index(nearest: scale) <= choices.index(nearest: standard), "\(preset) at \(native)")
++            }
++        }
++    }
++
++    /// Whatever the device, a profile asks for a vCPU count it has and for a memory size its policy admits, with no
++    /// warning about iOS closing the application or about graphics memory.
++    @Test func everyValueIsOneTheDeviceAdmits() {
++        let policies = [
++            MemoryPolicy(maximumsMiB: [2048, 1920, 1728, 1536]),
++            MemoryPolicy(maximumsMiB: Array(repeating: 4096, count: 8)),
++            MemoryPolicy(maximumsMiB: [1024, 1024], defaultsMiB: [1024, 1024]),
++            MemoryPolicy(
++                processorCount: 6, bound: { _ in 6144 }, defaultMemory: { _ in 4096 }, safeMemory: { _ in 5120 },
++                defaultHoldsGraphics: { _ in false }, graphicsMemory: { memory, _ in 6144 - memory }),
++        ]
++        for (memory, cores) in zip(policies, [4, 8, 2, 6]) {
++            let host = HostDevice(name: "x", processorCount: cores, memory: memory, freeStorageBytes: 40_000_000_000)
++            for preset in StartPreset.allCases {
++                let settings = settings(preset, on: host)
++                #expect((1...cores).contains(settings.cores), "\(preset), \(cores)")
++                #expect(
++                    memory.stops(vCPUs: settings.cores).contains(settings.memoryMiB)
++                        || settings.memoryMiB == memory.maximumMiB(vCPUs: settings.cores), "\(preset): \(settings)")
++                #expect(memory.risk(settings.memoryMiB, vCPUs: settings.cores) == .none, "\(preset): \(settings)")
++            }
++        }
++    }
++
++    /// Where more memory still leaves the graphics theirs, the performance profile takes it.
++    @Test func thePerformanceProfileTakesTheMostMemoryThatLeavesTheGraphicsTheirs() {
++        let memory = MemoryPolicy(
++            processorCount: 6, bound: { _ in 6144 }, defaultMemory: { _ in 4096 }, safeMemory: { _ in 5120 },
++            defaultHoldsGraphics: { _ in false }, graphicsMemory: { memory, _ in 6144 - memory })
++        let host = HostDevice(name: "x", processorCount: 6, memory: memory, freeStorageBytes: 40_000_000_000)
++        #expect(settings(.performance, on: host).memoryMiB == memory.graphicsLineMiB(vCPUs: 6))
++        #expect(settings(.performance, on: host).memoryMiB >= settings(.balanced, on: host).memoryMiB)
++        #expect(settings(.eco, on: host).memoryMiB == StartPreset.ecoMemoryMiB)
++    }
++
++    @Test func aDeviceWithNoRoomGetsZeroAndTheStartRefusesIt() {
++        let host = HostDevice(
++            name: "x", processorCount: 2, memory: MemoryPolicy(maximumsMiB: [0, 0]), freeStorageBytes: 40_000_000_000)
++        for preset in StartPreset.allCases { #expect(settings(preset, on: host).memoryMiB == 0) }
++    }
++
++    @Test func theProfileInForceIsTheOnePickedWhereSeveralMatch() {
++        #expect(StartPreset.inForce(picked: .performance, matches: { $0 != .eco }) == .performance)
++        #expect(StartPreset.inForce(picked: nil, matches: { $0 != .eco }) == .balanced)
++        // The one picked no longer matches: the one that does, or none.
++        #expect(StartPreset.inForce(picked: .eco, matches: { $0 == .balanced }) == .balanced)
++        #expect(StartPreset.inForce(picked: .eco, matches: { _ in false }) == nil)
++    }
++
++    @Test func thePickIsKeptAndAHarnessLaunchStartsWithout() throws {
++        let name = "orbe-preset-\(UUID().uuidString)"
++        let defaults = try #require(UserDefaults(suiteName: name))
++        defer { defaults.removePersistentDomain(forName: name) }
++        #expect(StartPresetPreference(defaults: defaults).preset == nil)
++        StartPresetPreference(defaults: defaults).keep(.performance)
++        #expect(StartPresetPreference(defaults: defaults).launch(automated: false) == .performance)
++        #expect(StartPresetPreference(defaults: defaults).launch(automated: true) == nil)
++        defaults.set("turbo", forKey: StartPresetPreference.key)
++        #expect(StartPresetPreference(defaults: defaults).preset == nil, "a value of no profile is none")
++    }
++}
+diff --git a/Andarium/AndariumPreviewUITests/DisplayUITests.swift b/Andarium/AndariumPreviewUITests/DisplayUITests.swift
+--- a/Andarium/AndariumPreviewUITests/DisplayUITests.swift
++++ b/Andarium/AndariumPreviewUITests/DisplayUITests.swift
+@@ -1,12 +1,13 @@
+ // SPDX-License-Identifier: GPL-2.0-or-later
++// Modified for Orbe, 2026-12-22: the refresh rates in place of the 120 Hz switch.
+ import XCTest
+ 
+ /// Home's Display row and sheet in the Simulator preview, whose own probe reads the window: what the sheet lists
+ /// for a screen area is checked against what Home states once the area is saved (the application's own target
+ /// checks the accessibility tree too, in `DisplaySheetTests`). The screen area is on every device that has a
+ /// housing, a strip or corners to gain from, whether or not the mock system carries the display edges helper
+-/// (`-displayEdges 1`); only an iPhone with a home button has none. "120 Hz" is a row of the sheet where the
+-/// screen offers it, below the resolution and above the footer, and it joins the row's words when it is on.
++/// (`-displayEdges 1`); only an iPhone with a home button has none. The refresh rates stand right below the screen
++/// area, with 120 Hz where the screen offers it, and the rate in force ends the row's words.
+ final class DisplayUITests: XCTestCase {
+     private static let homeButtonPhone = "iPhone14,6"
+ 
+@@ -117,14 +118,14 @@
+         let safePixels = tickedPixels(in: app)
+         XCTAssertNotEqual(safePixels, wholePixels, "the safe area is another size")
+         save.tap()
+-        assertRowSays("Display, \(safePixels), Safe area", in: app)
++        assertRowSays("Display, \(safePixels), Safe area, 60 Hz", in: app)
+         // And back to the whole screen.
+         openSheet(app)
+         XCTAssertEqual(tickedPixels(in: app), safePixels, "the sheet opens on the pixels the row states")
+         whole.tap()
+         XCTAssertEqual(tickedPixels(in: app), wholePixels, "the whole screen's pixels again")
+         save.tap()
+-        assertRowSays("Display, \(wholePixels), Whole screen", in: app)
++        assertRowSays("Display, \(wholePixels), Whole screen, 60 Hz", in: app)
+     }
+ 
+     /// A release without the helper dims the whole screen of a display with a housing and says why.
+@@ -144,72 +145,75 @@
+         XCTAssertTrue(withHelper.buttons["screen-area-choice-whole"].isEnabled)
+     }
+ 
+-    private static let refreshNote = "Smoother motion, more battery use."
++    /// A refresh rate's row.
++    @MainActor
++    private func rate(_ hertz: Int, in app: XCUIApplication) -> XCUIElement {
++        app.buttons["refresh-rate-choice-\(hertz)"].firstMatch
++    }
+ 
+-    /// The row is one element that reads its note and then its name; a touch turns the switch only at its end of
+-    /// the row, where its own switch is. On a short window (a folding iPhone's cover, or the popover on its inner
+-    /// display in a book) the row starts below the sheet's fold: the sheet is scrolled by its own frame until the
+-    /// switch is in it, and back until its bar with Cancel and Save, which scrolls away on the cover, is there again.
++    /// Touches a rate's row. On a short window (a folding iPhone's cover, or the popover on its inner display in a
++    /// book) it starts below the sheet's fold: the sheet is scrolled by its own frame until the row is in it, and
++    /// back until its bar with Cancel and Save, which scrolls away on the cover, is there again.
+     @MainActor
+-    private func flip(_ row: XCUIElement) {
+-        let app = XCUIApplication()
+-        let list = app.scrollViews.containing(.switch, identifier: "display-high-refresh-switch").firstMatch
+-        let control = row.switches.firstMatch
+-        for _ in 0..<3 where control.frame.maxY > list.frame.maxY { list.swipeUp() }
++    private func pick(_ hertz: Int, in app: XCUIApplication) {
++        let row = rate(hertz, in: app)
++        let list = app.scrollViews.containing(.button, identifier: "refresh-rate-choice-60").firstMatch
++        for _ in 0..<3 where row.frame.maxY > list.frame.maxY { list.swipeUp() }
+         // By its middle's coordinate: XCUITest computes no hit point for a control in the popover of a folding
+         // iPhone's inner display in a book, where a touch reaches it.
+-        control.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
++        row.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
+         let save = app.buttons["display-save"]
+         for _ in 0..<4 where !save.exists { list.swipeDown() }
+     }
+ 
+-    /// A screen that shows 120 frames a second is offered the row below the resolution and above the footer,
+-    /// off, with Save waiting for a change; the switch turns it on and Save puts "120 Hz" in Home's row.
++    /// Home's row ends with `hertz`.
+     @MainActor
+-    func testTheHundredAndTwentyHertzRowIsInTheSheetAndSaveStatesItInTheRow() {
++    private func homeSays(_ hertz: Int, in app: XCUIApplication) -> XCUIElement {
++        app.descendants(matching: .any).matching(
++            NSPredicate(format: "label BEGINSWITH %@ AND label ENDSWITH %@", "Display, ", ", \(hertz) Hz")).firstMatch
++    }
++
++    /// A screen that shows 120 frames a second lists 30, 60 and 120 Hz right below the screen area and above the
++    /// resolutions, 60 ticked, with Save waiting for a change; picking 120 and Save put it in Home's row.
++    @MainActor
++    func testTheRatesAreBelowTheScreenAreaAndSaveStatesTheOnePickedInTheRow() {
+         let app = launchSheet("display-sheet-120", ["-displayEdges", "1", "-displayScale", "1.5"])
+-        let refresh = app.switches["display-high-refresh-switch"].firstMatch
+-        XCTAssertTrue(refresh.waitForExistence(timeout: 10), "the sheet has no 120 Hz row")
+-        XCTAssertEqual(refresh.label, "\(Self.refreshNote), 120 Hz", "the row reads its note and then its name")
+-        XCTAssertEqual(refresh.value as? String, "0", "120 Hz starts on")
+-        let lastResolution = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH %@", "resolution-choice-"))
+-            .allElementsBoundByIndex.last
+-        if let lastResolution {
+-            XCTAssertLessThan(lastResolution.frame.maxY, refresh.frame.minY, "the row is not below the resolution")
++        XCTAssertTrue(rate(120, in: app).waitForExistence(timeout: 10), "the sheet has no 120 Hz row")
++        XCTAssertEqual(rate(120, in: app).label, "120 Hz, Smoother motion, more battery use.")
++        XCTAssertTrue(rate(60, in: app).isSelected && !rate(120, in: app).isSelected, "60 Hz is not the default")
++        let area = app.buttons["screen-area-choice-safeArea"]
++        if area.exists { XCTAssertLessThan(area.frame.maxY, rate(30, in: app).frame.minY, "the rates are not below the area") }
++        let resolutions = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH %@", "resolution-choice-"))
++        if let first = resolutions.allElementsBoundByIndex.first {
++            XCTAssertLessThan(rate(120, in: app).frame.maxY, first.frame.minY, "the rates are not above the resolutions")
+         }
+         let save = app.buttons["display-save"]
+         XCTAssertFalse(save.isEnabled, "Save is on before a change")
+-        flip(refresh)
+-        XCTAssertEqual(refresh.value as? String, "1", "the switch did not turn on")
+-        XCTAssertTrue(save.isEnabled, "Save is off after the switch")
++        pick(120, in: app)
++        XCTAssertTrue(rate(120, in: app).isSelected, "120 Hz is not ticked")
++        XCTAssertTrue(save.isEnabled, "Save is off after the pick")
+         save.tap()
+-        let said = app.descendants(matching: .any).matching(
+-            NSPredicate(format: "label BEGINSWITH %@ AND label ENDSWITH %@", "Display, ", ", 120 Hz"))
+-        XCTAssertTrue(said.firstMatch.waitForExistence(timeout: 10), "Home's row does not say 120 Hz")
++        XCTAssertTrue(homeSays(120, in: app).waitForExistence(timeout: 10), "Home's row does not say 120 Hz")
+     }
+ 
+-    /// Cancel drops the switch, like the sheet's other choices: the row stays as it was.
++    /// Cancel drops the pick, like the sheet's other choices: the row stays as it was.
+     @MainActor
+-    func testCancelDropsTheSwitch() {
++    func testCancelDropsTheRate() {
+         let app = launchSheet("display-sheet-120", ["-displayEdges", "1", "-displayScale", "1.5"])
+-        let refresh = app.switches["display-high-refresh-switch"].firstMatch
+-        XCTAssertTrue(refresh.waitForExistence(timeout: 10), "the sheet has no 120 Hz row")
+-        flip(refresh)
+-        XCTAssertEqual(refresh.value as? String, "1")
++        XCTAssertTrue(rate(120, in: app).waitForExistence(timeout: 10), "the sheet has no 120 Hz row")
++        pick(120, in: app)
++        XCTAssertTrue(rate(120, in: app).isSelected)
+         app.buttons["Cancel"].tap()
+         XCTAssertTrue(app.buttons["home-display-change"].waitForExistence(timeout: 10), "Cancel did not close the sheet")
+-        let said = app.descendants(matching: .any).matching(
+-            NSPredicate(format: "label BEGINSWITH %@ AND label ENDSWITH %@", "Display, ", ", 120 Hz"))
+-        XCTAssertFalse(said.firstMatch.exists, "Cancel kept 120 Hz")
++        XCTAssertTrue(homeSays(60, in: app).waitForExistence(timeout: 10), "Cancel kept 120 Hz")
+     }
+ 
+-    /// With the preference already on, the sheet opens with the switch on and Home's row says so.
++    /// With the preference already on, the sheet opens with 120 Hz ticked and Home's row says so.
+     @MainActor
+     func testWithItOnTheSheetOpensOnAndTheRowSaysIt() {
+         let app = launchSheet("display-sheet-120-on", ["-displayEdges", "1", "-displayScale", "1.5"])
+-        let refresh = app.switches["display-high-refresh-switch"].firstMatch
+-        XCTAssertTrue(refresh.waitForExistence(timeout: 10), "the sheet has no 120 Hz row")
+-        XCTAssertEqual(refresh.value as? String, "1", "120 Hz is not on")
++        XCTAssertTrue(rate(120, in: app).waitForExistence(timeout: 10), "the sheet has no 120 Hz row")
++        XCTAssertTrue(rate(120, in: app).isSelected, "120 Hz is not ticked")
+         XCTAssertFalse(app.buttons["display-save"].isEnabled, "Save is on before a change")
+     }
+ 
+@@ -219,32 +223,32 @@
+     @MainActor
+     func testTheRowFollowsTheResolutionTickedOnAThirteenInchIPadPro() {
+         let app = launchSheet("display-sheet-120", ["-displayNative", "2", "-displayPoints", "1032x1376"])
+-        let refresh = app.switches["display-high-refresh-switch"].firstMatch
++        let fast = rate(120, in: app)
+         let save = app.buttons["display-save"]
+         XCTAssertEqual(tickedPixels(in: app), "2064 by 2752", "native is not ticked")
+-        XCTAssertFalse(refresh.exists, "native has the 120 Hz row")
++        XCTAssertFalse(fast.exists, "native has the 120 Hz row")
+         keep(app, "native")
+ 
+         app.buttons["resolution-choice-1"].tap()
+-        XCTAssertTrue(refresh.waitForExistence(timeout: 10), "1.5 has no 120 Hz row")
++        XCTAssertTrue(fast.waitForExistence(timeout: 10), "1.5 has no 120 Hz row")
+         XCTAssertEqual(tickedPixels(in: app), "1548 by 2064")
+-        XCTAssertEqual(refresh.value as? String, "0")
++        XCTAssertFalse(fast.isSelected)
+         keep(app, "one-and-a-half")
+-        flip(refresh)
+-        XCTAssertEqual(refresh.value as? String, "1", "the switch did not turn on")
++        pick(120, in: app)
++        XCTAssertTrue(fast.isSelected, "120 Hz is not ticked")
+         keep(app, "one-and-a-half-on")
+ 
+         app.buttons["resolution-choice-2"].tap()
+-        let gone = XCTNSPredicateExpectation(predicate: NSPredicate(format: "exists == false"), object: refresh)
++        let gone = XCTNSPredicateExpectation(predicate: NSPredicate(format: "exists == false"), object: fast)
+         XCTAssertEqual(XCTWaiter().wait(for: [gone], timeout: 10), .completed, "native keeps the 120 Hz row")
+         XCTAssertEqual(tickedPixels(in: app), "2064 by 2752")
+-        XCTAssertFalse(save.isEnabled, "Save keeps a switch whose row is gone")
++        XCTAssertFalse(save.isEnabled, "Save keeps a pick whose row is gone")
+         keep(app, "native-again")
+ 
+         app.buttons["resolution-choice-1"].tap()
+-        XCTAssertTrue(refresh.waitForExistence(timeout: 10), "1.5 has no 120 Hz row again")
+-        XCTAssertEqual(refresh.value as? String, "1", "the switch turned on before the row went was lost")
+-        XCTAssertTrue(save.isEnabled, "Save is off with the switch on at 1.5")
++        XCTAssertTrue(fast.waitForExistence(timeout: 10), "1.5 has no 120 Hz row again")
++        XCTAssertTrue(fast.isSelected, "the pick made before the row went was lost")
++        XCTAssertTrue(save.isEnabled, "Save is off with 120 Hz ticked at 1.5")
+     }
+ 
+     /// The screen, kept in the test result.
+@@ -257,13 +261,17 @@
+         add(attachment)
+     }
+ 
+-    /// A screen that shows 60 frames a second is not offered the row, and the sheet says nothing of it.
++    /// A screen that shows 60 frames a second, as an iPhone 15's, lists 30 and 60 Hz and says why it ends there.
+     @MainActor
+-    func testAScreenThatShowsSixtyHasNoRowInTheSheet() {
++    func testAScreenThatShowsSixtyListsThirtyAndSixty() {
+         let app = launchSheet("display-sheet", ["-displayEdges", "1"])
+-        XCTAssertFalse(app.switches["display-high-refresh-switch"].exists, "the sheet has the 120 Hz row")
+-        XCTAssertFalse(
+-            app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS %@", Self.refreshNote)).firstMatch.exists,
+-            "the sheet has the 120 Hz note")
++        XCTAssertTrue(rate(60, in: app).waitForExistence(timeout: 10), "the sheet has no 60 Hz row")
++        XCTAssertTrue(rate(30, in: app).exists, "the sheet has no 30 Hz row")
++        XCTAssertFalse(rate(120, in: app).exists, "the sheet has the 120 Hz row")
++        XCTAssertTrue(
++            app.staticTexts["This screen shows at most 60 frames a second."].exists, "the sheet does not say why")
++        pick(30, in: app)
++        app.buttons["display-save"].tap()
++        XCTAssertTrue(homeSays(30, in: app).waitForExistence(timeout: 10), "Home's row does not say 30 Hz")
+     }
+ }
+diff --git a/Andarium/AndariumTests/DisplaySheetTests.swift b/Andarium/AndariumTests/DisplaySheetTests.swift
+--- a/Andarium/AndariumTests/DisplaySheetTests.swift
++++ b/Andarium/AndariumTests/DisplaySheetTests.swift
+@@ -1,4 +1,5 @@
+ // SPDX-License-Identifier: GPL-2.0-or-later
++// Modified for Orbe, 2026-12-22: the refresh rates in place of the 120 Hz switch.
+ 
+ import AndariumCore
+ import AndariumCoreTestSupport
+@@ -8,9 +9,9 @@
+ @testable import Andarium
+ 
+ /// Home's Display row and the sheet its Change opens, as the application draws them and VoiceOver reads them: the
+-/// row states the pixels and, where the device offers the choice, the screen area, and "120 Hz" while the next
+-/// start asks for it; the sheet lists the display's areas and every resolution, and "120 Hz" where the screen is
+-/// offered it, and one Save keeps what was changed (`FoldSessionHostingTests` has the layout in
++/// row states the pixels, where the device offers the choice the screen area, and the refresh rate of the next
++/// start; the sheet lists the display's areas, right below them the refresh rates, with 120 Hz where the screen is
++/// offered it, and every resolution, and one Save keeps what was changed (`FoldSessionHostingTests` has the layout in
+ /// every pose and the row following the choice, `SheetPresentationTests` the heights, `EdgesRuntimeTests` what
+ /// Android is told, `ScreenAreaPreferenceTests` the rules of what is ticked and what saving stores). SwiftUI
+ /// publishes its accessibility elements only while application accessibility is on (the Simulator preference
+@@ -80,10 +81,18 @@
+         return model
+     }
+ 
+-    /// The sheet's "120 Hz" row: the note first and the name last, as VoiceOver reads it.
+-    private static let refreshNote = "Smoother motion, more battery use."
+-    private static func refresh(_ elements: [Element]) -> Element? {
+-        elements.first { $0.label.hasPrefix(refreshNote) && $0.label.hasSuffix("120 Hz") }
++    /// A refresh rate's row, "120 Hz, " and its line; the rates of the list; and the one that is ticked.
++    private static func refresh(_ elements: [Element], _ rate: Int = 120) -> Element? {
++        elements.first { $0.label.hasPrefix("\(rate) Hz, ") }
++    }
++    private static func rates(_ elements: [Element]) -> [Int] {
++        elements.compactMap { element in
++            guard let end = element.label.range(of: " Hz, ") else { return nil }
++            return Int(element.label[..<end.lowerBound])
++        }
++    }
++    private static func ticked(_ elements: [Element]) -> [Int] {
++        rates(elements.filter { $0.traits.contains(.selected) })
+     }
+ 
+     /// Gives the model the size Home's probe reads: the size stated for the area in force, `window` where
+@@ -262,55 +271,60 @@
+     @Test func theRowsLineIsThePixelsTheScreenAreaAndTheRate() throws {
+         let layout = try #require(GuestDisplayLayout(scale: .factor(2), points: CGSize(width: 402, height: 874), nativeScale: 3))
+         let nbsp = "\u{00A0}"
+-        func summary(_ layout: GuestDisplayLayout?, _ area: ScreenArea?, _ rate: Bool = false) -> String {
+-            DisplayWords.summary(layout: layout, area: area, highRefresh: rate)
++        func summary(_ layout: GuestDisplayLayout?, _ area: ScreenArea?, _ rate: RefreshRate? = nil) -> String {
++            DisplayWords.summary(layout: layout, area: area, rate: rate)
+         }
+         #expect(summary(layout, .whole) == "804\(nbsp)\u{00D7}\(nbsp)1748\(nbsp)\u{00B7} Whole\(nbsp)screen")
+         #expect(summary(layout, nil) == "804\(nbsp)\u{00D7}\(nbsp)1748")
+         #expect(summary(nil, .bottom) == "Extend\(nbsp)to\(nbsp)bottom")
+         #expect(summary(nil, nil) == "\(nbsp)", "a blank holds the line's height")
+         // The rate comes last, joined as the others are and held together as one word.
+-        #expect(summary(layout, .whole, true) == "804\(nbsp)\u{00D7}\(nbsp)1748\(nbsp)\u{00B7} Whole\(nbsp)screen\(nbsp)\u{00B7} 120\(nbsp)Hz")
+-        #expect(summary(layout, nil, true) == "804\(nbsp)\u{00D7}\(nbsp)1748\(nbsp)\u{00B7} 120\(nbsp)Hz")
+-        #expect(summary(nil, nil, true) == "120\(nbsp)Hz")
+-        #expect(DisplayWords.spokenSummary(layout: layout, area: .safeArea, highRefresh: false) == "Display, 804 by 1748, Safe area")
+-        #expect(DisplayWords.spokenSummary(layout: layout, area: .safeArea, highRefresh: true) == "Display, 804 by 1748, Safe area, 120 Hz")
+-        #expect(DisplayWords.spokenSummary(layout: layout, area: nil, highRefresh: true) == "Display, 804 by 1748, 120 Hz")
++        #expect(summary(layout, .whole, .oneTwenty) == "804\(nbsp)\u{00D7}\(nbsp)1748\(nbsp)\u{00B7} Whole\(nbsp)screen\(nbsp)\u{00B7} 120\(nbsp)Hz")
++        #expect(summary(layout, nil, .oneTwenty) == "804\(nbsp)\u{00D7}\(nbsp)1748\(nbsp)\u{00B7} 120\(nbsp)Hz")
++        #expect(summary(layout, nil, .thirty) == "804\(nbsp)\u{00D7}\(nbsp)1748\(nbsp)\u{00B7} 30\(nbsp)Hz")
++        #expect(summary(nil, nil, .sixty) == "60\(nbsp)Hz")
++        #expect(DisplayWords.spokenSummary(layout: layout, area: .safeArea, rate: nil) == "Display, 804 by 1748, Safe area")
++        #expect(DisplayWords.spokenSummary(layout: layout, area: .safeArea, rate: .oneTwenty) == "Display, 804 by 1748, Safe area, 120 Hz")
++        #expect(DisplayWords.spokenSummary(layout: layout, area: nil, rate: .thirty) == "Display, 804 by 1748, 30 Hz")
+     }
+ 
+-    /// The row adds "120 Hz" only while the next start asks for it: the setting is on and the screen is offered it.
+-    @Test func theRowSaysHundredAndTwentyHertzOnlyWhileTheNextStartAsksForIt() async throws {
++    /// The row says the rate the next start has: 60 to begin with, the one chosen, and 60 again for a 120 Hz the
++    /// screen no longer shows.
++    @Test func theRowSaysTheRefreshRateOfTheNextStart() async throws {
+         func said(_ model: AppModel) async throws -> String? {
+             let home = try await HomeHost(model)
+             defer { home.end() }
+             return row(try await home.home())
+         }
+         let offered = showing(120)
+-        #expect(try await said(offered) == "Display, 804 by 1556", "offered, off")
+-        offered.setHighRefresh(true)
+-        #expect(try await said(offered) == "Display, 804 by 1556, 120 Hz", "offered, on")
++        #expect(try await said(offered) == "Display, 804 by 1556, 60 Hz", "nothing chosen")
++        offered.setRefreshRate(.oneTwenty)
++        #expect(try await said(offered) == "Display, 804 by 1556, 120 Hz", "120 chosen")
++        offered.setRefreshRate(.thirty)
++        #expect(try await said(offered) == "Display, 804 by 1556, 30 Hz", "30 chosen")
++        #expect(!offered.asksForHighRefresh, "30 asks for the 120 Hz display")
+         // The setting is kept, and the screen no longer shows the rate: the start asks for nothing.
+         let moved = showing(120)
+-        moved.setHighRefresh(true)
++        moved.setRefreshRate(.oneTwenty)
+         moved.screenDidChange(nativeScale: 3, maximumFramesPerSecond: 60)
+         #expect(moved.highRefreshOn && !moved.asksForHighRefresh)
+-        #expect(try await said(moved) == "Display, 804 by 1556", "on, not offered")
++        #expect(try await said(moved) == "Display, 804 by 1556, 60 Hz", "120 chosen, not offered")
+     }
+ 
+     @Test func theRowStatesThePixelsTheGuestWillGet() async throws {
+         let ipad = CGSize(width: 600, height: 800)
+         let low = UInt64(2867) << 20
+         for (name, model, label) in [
+-            ("native", stated(native: 3, chosen: .native), "Display, 1206 by 2334"),
+-            ("between the ends", stated(native: 3, chosen: .factor(1.5)), "Display, 603 by 1167"),
+-            ("fastest", stated(native: 3, chosen: .factor(1)), "Display, 402 by 778"),
++            ("native", stated(native: 3, chosen: .native), "Display, 1206 by 2334, 60 Hz"),
++            ("between the ends", stated(native: 3, chosen: .factor(1.5)), "Display, 603 by 1167, 60 Hz"),
++            ("fastest", stated(native: 3, chosen: .factor(1)), "Display, 402 by 778, 60 Hz"),
+             // 402 x 778 points at 2.61: each side rounded down.
+-            ("another scale", stated(native: 2.61, chosen: .native), "Display, 1049 by 2030"),
++            ("another scale", stated(native: 2.61, chosen: .native), "Display, 1049 by 2030, 60 Hz"),
+             // Someone who never chose: 320 dpi on a device with more than 4 GiB (and a Mac), 240 dpi on one held
+             // to 4 GiB or less.
+-            ("default", stated(native: 3, limit: UInt64(8) << 30), "Display, 804 by 1556"),
+-            ("default, held", stated(native: 3, limit: low), "Display, 603 by 1167"),
+-            ("default, an iPad mini held", stated(native: 2, points: ipad, limit: low), "Display, 900 by 1200"),
++            ("default", stated(native: 3, limit: UInt64(8) << 30), "Display, 804 by 1556, 60 Hz"),
++            ("default, held", stated(native: 3, limit: low), "Display, 603 by 1167, 60 Hz"),
++            ("default, an iPad mini held", stated(native: 2, points: ipad, limit: low), "Display, 900 by 1200, 60 Hz"),
+         ] {
+             let home = try await HomeHost(model)
+             let said = row(try await home.home())
+@@ -339,13 +353,13 @@
+             let home = try await HomeHost(model)
+             let said = row(try await home.home())
+             home.end()
+-            #expect(said?.split(separator: ", ").count == 3, "\(name), release \(displayEdges): \(String(describing: said))")
++            #expect(said?.split(separator: ", ").count == 4, "\(name), release \(displayEdges): \(String(describing: said))")
+         }
+         let unread = self.model()
+         measured(unread)
+         let home = try await HomeHost(unread)
+         defer { home.end() }
+-        #expect(row(try await home.home()) == "Display, 402 by 778", "before the window was read")
++        #expect(row(try await home.home()) == "Display, 402 by 778, 60 Hz", "before the window was read")
+     }
+ 
+     /// An island, a notch and an iPad name a screen area on any release; a Mac, a Vision Pro and a phone with a
+@@ -370,7 +384,7 @@
+                 let said = row(try await home.home())
+                 home.end()
+                 #expect(
+-                    said?.split(separator: ", ").count == (offered ? 3 : 2),
++                    said?.split(separator: ", ").count == (offered ? 4 : 3),
+                     "\(name), release \(edges): \(String(describing: said))")
+             }
+         }
+@@ -401,7 +415,7 @@
+             let elements = try await home.home()
+             home.end()
+             #expect(
+-                row(elements) == "Display, \(Int(size.width)) by \(Int(size.height)), \(choice)",
++                row(elements) == "Display, \(Int(size.width)) by \(Int(size.height)), \(choice), 60 Hz",
+                 "\(name): \(String(describing: row(elements)))")
+             let change = try #require(elements.first { $0.label == Self.change }, "\(name): \(elements.map(\.label))")
+             #expect(change.traits.contains(.button), "\(name): \(change.traits)")
+@@ -444,27 +458,22 @@
+         #expect(!before.contains(Self.change), "\(pose): \(before)")
+     }
+ 
+-    /// Change dims only where there is nothing to choose: one resolution and no choice of screen area.
+-    @Test func changeIsDimmedOnlyWhereThereIsNothingToChoose() async throws {
++    /// Change is never dimmed: a screen with one resolution and no choice of screen area has refresh rates.
++    @Test func changeAlwaysHasTheRatesToOpen() async throws {
+         let oneResolution = model(screen: ScreenFixtures.island(), displayEdges: 1)
+         oneResolution.statedNativeScale = 1
+         oneResolution.screenDidChange(nativeScale: 1)
+-        // "120 Hz" is a choice of its own: where the screen is offered it, Change has something to open.
+-        let onlyTheRate = stated(native: 1)
+-        onlyTheRate.screenDidChange(nativeScale: 1, maximumFramesPerSecond: 120)
+-        #expect(onlyTheRate.highRefreshOffered)
+-        for (name, model, enabled) in [
+-            ("one resolution, no area", stated(native: 1), false),
+-            ("one resolution, no area, 120 Hz offered", onlyTheRate, true),
+-            ("many resolutions, no area", stated(native: 3), true),
+-            ("one resolution, an area", oneResolution, true),
+-            ("both", model(screen: ScreenFixtures.island(), displayEdges: 1), true),
++        for (name, model) in [
++            ("one resolution, no area", stated(native: 1)),
++            ("many resolutions, no area", stated(native: 3)),
++            ("one resolution, an area", oneResolution),
++            ("both", model(screen: ScreenFixtures.island(), displayEdges: 1)),
+         ] {
+             let home = try await HomeHost(model)
+             let elements = try await home.home()
+             home.end()
+             let change = try #require(elements.first { $0.label == Self.change }, "\(name): \(elements.map(\.label))")
+-            #expect(change.traits.contains(.notEnabled) == !enabled, "\(name)")
++            #expect(!change.traits.contains(.notEnabled), "\(name)")
+         }
+     }
+ 
+@@ -480,8 +489,9 @@
+ 
+     // MARK: The sheet
+ 
+-    /// VoiceOver reads the screen area's heading and rows, then the resolution's, then the footer once.
+-    @Test func theSheetReadsAreaThenResolutionThenTheFooter() async throws {
++    /// VoiceOver reads the screen area's heading and rows, then the refresh rate's right below, then the
++    /// resolution's, then the footer once.
++    @Test func theSheetReadsAreaThenRateThenResolutionThenTheFooter() async throws {
+         let model = model(screen: ScreenFixtures.island(), displayEdges: 1)
+         measured(model)
+         let sheet = try await SheetHost(model)
+@@ -490,7 +500,8 @@
+         let labels = elements.map(\.label)
+         let at = { (label: String) in labels.firstIndex { $0.hasPrefix(label) } ?? Int.max }
+         let order = [
+-            "Screen area", "Safe area, ", "Extend to bottom, ", "Whole screen, ", "Resolution", "1206 by 2622, ",
++            "Screen area", "Safe area, ", "Extend to bottom, ", "Whole screen, ", "Refresh rate", "30 Hz, ", "60 Hz, ",
++            "This screen shows at most 60 frames a second.", "Resolution", "1206 by 2622, ",
+             "402 by 874, ", Self.footer,
+         ]
+         // The area in force is the whole screen, 402 by 874 points, at a native scale of 3.
+@@ -498,43 +509,41 @@
+         #expect(positions.allSatisfy { $0 != Int.max }, "\(labels)")
+         #expect(positions == positions.sorted(), "\(labels)")
+         #expect(labels.filter { $0 == Self.footer }.count == 1, "\(labels)")
+-        for heading in ["Screen area", "Resolution"] {
++        for heading in ["Screen area", "Refresh rate", "Resolution"] {
+             let element = try #require(elements.first { $0.label == heading }, "\(labels)")
+             #expect(element.traits.contains(.header), "\(heading)")
+         }
+         #expect(Self.button("Save", in: elements) != nil && Self.button("Cancel", in: elements) != nil, "\(labels)")
+     }
+ 
+-    /// Where the screen is offered "120 Hz" its row follows the resolutions and ends the choices, above the footer,
+-    /// off to begin with; where it is not, the sheet has no such row and says nothing of it.
+-    @Test func theHundredAndTwentyHertzRowIsBelowTheResolutionsAndOnlyWhereOffered() async throws {
+-        for rate in [120, 60] {
+-            let model = showing(rate)
++    /// The rates stand above the resolutions, 60 Hz ticked to begin with: 30 and 60 on every screen, 120 Hz where the
++    /// screen is offered it, and where the reason is the screen a note says why the list ends at 60.
++    @Test func theRatesAreAboveTheResolutionsWithHundredAndTwentyOnlyWhereOffered() async throws {
++        for screen in [120, 60] {
++            let model = showing(screen)
+             let sheet = try await SheetHost(model)
+             let elements = try await sheet.settled()
+             sheet.end()
+             let labels = elements.map(\.label)
+-            guard rate == 120 else {
+-                #expect(model.highRefreshOffered == false)
+-                #expect(!labels.contains { $0.contains("120 Hz") || $0.hasPrefix(Self.refreshNote) }, "\(labels)")
+-                continue
+-            }
+-            let row = try #require(Self.refresh(elements), "\(labels)")
+-            let at = try #require(labels.firstIndex(of: row.label))
+-            let lastResolution = try #require(labels.lastIndex { $0.contains(" dpi") }, "\(labels)")
+-            let footer = try #require(labels.firstIndex(of: Self.footer), "\(labels)")
+-            #expect(lastResolution < at && at < footer, "\(labels)")
+-            #expect(labels.filter { $0.hasSuffix("120 Hz") }.count == 1, "one row: \(labels)")
+-            #expect(row.node.accessibilityValue == "0", "off to begin with")
++            #expect(model.highRefreshOffered == (screen == 120))
++            #expect(Self.rates(elements) == (screen == 120 ? [30, 60, 120] : [30, 60]), "\(labels)")
++            #expect(Self.ticked(elements) == [60], "\(labels)")
++            #expect(labels.contains("This screen shows at most 60 frames a second.") == (screen == 60), "\(labels)")
++            let last = try #require(labels.lastIndex { $0.contains(" Hz, ") })
++            let firstResolution = try #require(labels.firstIndex { $0.contains(" dpi") }, "\(labels)")
++            #expect(last < firstResolution, "\(labels)")
+             // Voice Control matches the name as it is on the screen.
+-            #expect(Self.inputLabels(row) == ["120 Hz"], "\(Self.inputLabels(row))")
++            let row = try #require(Self.refresh(elements, 60))
++            #expect(Self.inputLabels(row) == ["60 Hz"], "\(Self.inputLabels(row))")
+         }
+     }
+ 
+-    /// The switch is a pick like the others: touching it keeps nothing, Save puts it on the preference, Cancel and a
+-    /// swipe down drop it, and a switch put back where it was leaves Save dimmed.
+-    @Test func theHundredAndTwentyHertzSwitchIsADraftThatSaveKeepsAndCancelDrops() async throws {
+-        let model = showing(120)
++    /// A rate is a pick like the others: touching it keeps nothing, Save keeps it, Cancel and a swipe down drop it,
++    /// and the tick put back where it was leaves Save dimmed.
++    @Test(arguments: [(60, 30), (120, 30), (120, 120)])
++    func aRateIsADraftThatSaveKeepsAndCancelDrops(_ screen: Int, _ picked: Int) async throws {
++        let model = showing(screen)
++        let rate = try #require(RefreshRate(rawValue: picked))
+         let sheet = try await SheetHost(model)
+         defer { sheet.end() }
+         var elements = try await sheet.settled()
+@@ -542,43 +551,43 @@
+         #expect(try Self.save(in: elements).traits.contains(.notEnabled), "nothing is picked")
+         #expect(!presented.isModalInPresentation)
+ 
+-        try await sheet.tap(Self.refreshNote)
++        try await sheet.tap("\(picked) Hz, ")
+         elements = try await sheet.settled()
+-        #expect(Self.refresh(elements)?.node.accessibilityValue == "1", "the switch did not turn on")
+-        #expect(!model.highRefreshOn, "touching keeps nothing")
+-        #expect(!(try Self.save(in: elements).traits.contains(.notEnabled)), "Save is dimmed after the switch")
+-        #expect(await eventually { presented.isModalInPresentation }, "a swipe would drop the switch")
++        #expect(Self.ticked(elements) == [picked], "the tick did not move")
++        #expect(model.refreshRate == .sixty, "touching keeps nothing")
++        #expect(!(try Self.save(in: elements).traits.contains(.notEnabled)), "Save is dimmed after the pick")
++        #expect(await eventually { presented.isModalInPresentation }, "a swipe would drop the pick")
+ 
+-        try await sheet.tap(Self.refreshNote)
++        try await sheet.tap("60 Hz, ")
+         elements = try await sheet.settled()
+-        #expect(Self.refresh(elements)?.node.accessibilityValue == "0")
+-        #expect(try Self.save(in: elements).traits.contains(.notEnabled), "the switch is back")
++        #expect(Self.ticked(elements) == [60])
++        #expect(try Self.save(in: elements).traits.contains(.notEnabled), "the tick is back")
+         #expect(await eventually { !presented.isModalInPresentation })
+ 
+         // Cancel keeps nothing.
+-        try await sheet.tap(Self.refreshNote)
++        try await sheet.tap("\(picked) Hz, ")
+         try await sheet.tap("Cancel")
+         #expect(await eventually { model.sheet == nil })
+-        #expect(!model.highRefreshOn)
++        #expect(model.refreshRate == .sixty)
+ 
+-        // Save keeps it, and the sheet opened again shows it on with nothing to save.
++        // Save keeps it, and the sheet opened again shows it with nothing to save.
+         #expect(await eventually { sheet.home.presented == nil })
+         model.sheet = .display
+-        try await sheet.tap(Self.refreshNote)
++        try await sheet.tap("\(picked) Hz, ")
+         try await sheet.tap("Save")
+         #expect(await eventually { model.sheet == nil })
+-        #expect(model.highRefreshOn)
+-        #expect(model.asksForHighRefresh)
++        #expect(model.refreshRate == rate)
++        #expect(model.asksForHighRefresh == (rate == .oneTwenty))
+         #expect(await eventually { sheet.home.presented == nil })
+         model.sheet = .display
+         elements = try await sheet.settled()
+-        #expect(Self.refresh(elements)?.node.accessibilityValue == "1", "the sheet does not show what is stored")
++        #expect(Self.ticked(elements) == [picked], "the sheet does not show what is stored")
+         #expect(try Self.save(in: elements).traits.contains(.notEnabled), "nothing to save")
+     }
+ 
+-    /// One Save keeps the resolution and the switch together, and a Save of the resolution alone leaves the
+-    /// switch as it was, whichever way it stood.
+-    @Test func oneSaveKeepsTheResolutionAndTheSwitchAndEitherAloneLeavesTheOther() async throws {
++    /// One Save keeps the resolution and the rate together, and a Save of the resolution alone leaves the rate as it
++    /// was, whichever it was.
++    @Test func oneSaveKeepsTheResolutionAndTheRateAndEitherAloneLeavesTheOther() async throws {
+         let model = showing(120)
+         let sheet = try await SheetHost(model)
+         defer { sheet.end() }
+@@ -588,31 +597,33 @@
+         try await sheet.tap("Save")
+         #expect(await eventually { model.sheet == nil })
+         #expect(model.chosenScale != nil, "the resolution was not kept")
+-        #expect(!model.highRefreshOn, "a Save of the resolution alone put the switch on")
++        #expect(model.chosenRefreshRate == .sixty, "a Save of the resolution alone changed the rate")
+ 
+-        #expect(await eventually { sheet.home.presented == nil })
+-        model.sheet = .display
+-        elements = try await sheet.settled()
+-        let another = try #require(Self.resolutions(elements).first { !$0.traits.contains(.selected) })
+-        try await sheet.tap(another.label)
+-        try await sheet.tap(Self.refreshNote)
+-        try await sheet.tap("Save")
+-        #expect(await eventually { model.sheet == nil })
+-        #expect(model.highRefreshOn, "the switch was not kept")
++        for picked in [RefreshRate.oneTwenty, .thirty] {
++            #expect(await eventually { sheet.home.presented == nil })
++            model.sheet = .display
++            elements = try await sheet.settled()
++            let another = try #require(Self.resolutions(elements).first { !$0.traits.contains(.selected) })
++            try await sheet.tap(another.label)
++            try await sheet.tap("\(picked.rawValue) Hz, ")
++            try await sheet.tap("Save")
++            #expect(await eventually { model.sheet == nil })
++            #expect(model.chosenRefreshRate == picked, "the rate was not kept")
+ 
+-        // On, and a Save of the resolution alone: still on.
+-        #expect(await eventually { sheet.home.presented == nil })
+-        model.sheet = .display
+-        elements = try await sheet.settled()
+-        let last = try #require(Self.resolutions(elements).first { !$0.traits.contains(.selected) })
+-        try await sheet.tap(last.label)
+-        try await sheet.tap("Save")
+-        #expect(await eventually { model.sheet == nil })
+-        #expect(model.highRefreshOn, "a Save of the resolution alone put the switch off")
++            // A Save of the resolution alone: still that rate.
++            #expect(await eventually { sheet.home.presented == nil })
++            model.sheet = .display
++            elements = try await sheet.settled()
++            let last = try #require(Self.resolutions(elements).first { !$0.traits.contains(.selected) })
++            try await sheet.tap(last.label)
++            try await sheet.tap("Save")
++            #expect(await eventually { model.sheet == nil })
++            #expect(model.chosenRefreshRate == picked, "a Save of the resolution alone changed the rate")
++        }
+     }
+ 
+-    /// The row follows the resolution ticked, as the pixels beside it do, and not the one saved: on a 12.9- or
+-    /// 13-inch iPad Pro, native is no display for 120 Hz and 1.5 is. Home keeps asking about what is saved.
++    /// The 120 Hz row follows the resolution ticked, as the pixels do, and not the one saved: on a 12.9- or 13-inch
++    /// iPad Pro, native is no display for 120 Hz and 1.5 is. Home keeps asking about what is saved.
+     @Test func theRowFollowsTheResolutionTickedAndNotTheOneSaved() async throws {
+         let model = thirteenInch()
+         try #require(model.resolutionLayout?.width == 2064 && model.resolutionLayout?.height == 2752)
+@@ -620,42 +631,39 @@
+         let sheet = try await SheetHost(model)
+         defer { sheet.end() }
+         var elements = try await sheet.settled()
+-        #expect(Self.refresh(elements) == nil, "native is ticked: \(elements.map(\.label))")
++        #expect(Self.rates(elements) == [30, 60], "native is ticked: \(elements.map(\.label))")
++        // The screen shows 120 frames a second: it is not the reason, so nothing says it is.
++        #expect(!elements.contains { $0.label == "This screen shows at most 60 frames a second." })
+         #expect(try Self.save(in: elements).traits.contains(.notEnabled), "nothing is picked")
+ 
+-        // 1.5 ticked: the row is there, off, with nothing saved yet.
++        // 1.5 ticked: the row is there, not ticked, with nothing saved yet.
+         try await sheet.tap("1548 by 2064")
+         elements = try await sheet.settled()
+-        let row = try #require(Self.refresh(elements), "1.5 is ticked: \(elements.map(\.label))")
+-        #expect(row.node.accessibilityValue == "0")
++        #expect(Self.rates(elements) == [30, 60, 120], "1.5 is ticked: \(elements.map(\.label))")
++        #expect(Self.ticked(elements) == [60])
+         #expect(!model.highRefreshOffered && model.chosenScale == nil, "ticking saves nothing")
+-        // It sits below the resolutions as when the size is saved.
+-        let labels = elements.map(\.label)
+-        let at = try #require(labels.firstIndex(of: row.label))
+-        let lastResolution = try #require(labels.lastIndex { $0.contains(" dpi") })
+-        let footer = try #require(labels.firstIndex(of: Self.footer))
+-        #expect(lastResolution < at && at < footer, "\(labels)")
+-
+-        // Switched on, then native again: the row goes, and so does the pick it carried.
+-        try await sheet.tap(Self.refreshNote)
+-        #expect(Self.refresh(try await sheet.settled())?.node.accessibilityValue == "1")
++
++        // 120 picked, then native again: the row goes, 60 is ticked, and there is nothing to save.
++        try await sheet.tap("120 Hz, ")
++        #expect(Self.ticked(try await sheet.settled()) == [120])
+         try await sheet.tap("2064 by 2752")
+         elements = try await sheet.settled()
+-        #expect(Self.refresh(elements) == nil, "native is ticked again: \(elements.map(\.label))")
+-        #expect(try Self.save(in: elements).traits.contains(.notEnabled), "a switch that is not drawn is no pick")
++        #expect(Self.rates(elements) == [30, 60], "native is ticked again: \(elements.map(\.label))")
++        #expect(Self.ticked(elements) == [60])
++        #expect(try Self.save(in: elements).traits.contains(.notEnabled), "a row that is not drawn is no pick")
+         let presented = try #require(sheet.home.presented)
+         #expect(await eventually { !presented.isModalInPresentation }, "a swipe would drop nothing")
+ 
+         // The smallest ticked: the row is back as it was left.
+         try await sheet.tap("1032 by 1376")
+         elements = try await sheet.settled()
+-        #expect(Self.refresh(elements)?.node.accessibilityValue == "1", "\(elements.map(\.label))")
++        #expect(Self.ticked(elements) == [120], "\(elements.map(\.label))")
+         #expect(!(try Self.save(in: elements).traits.contains(.notEnabled)))
+         #expect(!model.highRefreshOn)
+     }
+ 
+-    /// A Save with the row gone for the choice ticked writes no 120 Hz: the switch turned on before the row went
+-    /// is not kept, and the setting that was stored stays, off or on.
++    /// A Save with the 120 Hz row gone for the choice ticked writes no rate: what was picked before the row went is
++    /// not kept, and the setting that was stored stays, off or on.
+     @Test(arguments: [false, true])
+     func aSaveWithNoRowLeavesTheStoredSetting(_ stored: Bool) async throws {
+         let model = thirteenInch(chosen: .factor(1.5), on: stored)
+@@ -664,16 +672,16 @@
+         defer { sheet.end() }
+         var elements = try await sheet.settled()
+         try #require(Self.refresh(elements) != nil, "\(elements.map(\.label))")
+-        // Turned the other way, then native ticked (the row goes), then Save for the resolution alone.
+-        try await sheet.tap(Self.refreshNote)
+-        #expect(Self.refresh(try await sheet.settled())?.node.accessibilityValue == (stored ? "0" : "1"))
++        // The other one picked, then native ticked (the row goes), then Save for the resolution alone.
++        try await sheet.tap(stored ? "60 Hz, " : "120 Hz, ")
++        #expect(Self.ticked(try await sheet.settled()) == [stored ? 60 : 120])
+         try await sheet.tap("2064 by 2752")
+         elements = try await sheet.settled()
+         #expect(Self.refresh(elements) == nil, "\(elements.map(\.label))")
+         try await sheet.tap("Save")
+         #expect(await eventually { model.sheet == nil })
+         #expect(model.chosenScale == .native, "the resolution was not kept")
+-        #expect(model.highRefreshOn == stored, "the switch of a row that was gone was written")
++        #expect(model.highRefreshOn == stored, "the pick of a row that was gone was written")
+         #expect(!model.asksForHighRefresh, "native asks for no 120 Hz")
+     }
+ 
+diff --git a/Andarium/AndariumTests/FoldSessionHostingTests.swift b/Andarium/AndariumTests/FoldSessionHostingTests.swift
+--- a/Andarium/AndariumTests/FoldSessionHostingTests.swift
++++ b/Andarium/AndariumTests/FoldSessionHostingTests.swift
+@@ -1,4 +1,5 @@
+ // SPDX-License-Identifier: GPL-2.0-or-later
++// Modified for Orbe, 2026-12-22: the Display row states the refresh rate.
+ 
+ import AndariumCore
+ import AndariumCoreTestSupport
+@@ -1184,7 +1185,7 @@
+             // is the inner display and an iPad's own, whatever pose the test plays on it.
+             let withoutHousing = pose.inner || UIDevice.current.userInterfaceIdiom == .pad
+             let name = !whole ? "Safe area" : (withoutHousing ? "Whole screen" : "Extend to bottom")
+-            let words = "Display, \(Int(size.width)) by \(Int(size.height)), \(name)"
++            let words = "Display, \(Int(size.width)) by \(Int(size.height)), \(name), 60 Hz"
+             #expect(await eventually { rig.model.displayPoints == size }, "\(pose), \(release), whole \(whole): points \(String(describing: rig.model.displayPoints))")
+             #expect(await eventually { stated() == words }, "\(pose), \(release), whole \(whole): Home says \(String(describing: stated())), not \(words)")
+         }
+diff --git a/Andarium/AndariumTests/LocalizationTests.swift b/Andarium/AndariumTests/LocalizationTests.swift
+--- a/Andarium/AndariumTests/LocalizationTests.swift
++++ b/Andarium/AndariumTests/LocalizationTests.swift
+@@ -1,4 +1,5 @@
+ // SPDX-License-Identifier: GPL-2.0-or-later
++// Modified for Orbe, 2026-12-22: French.
+ 
+ import AndariumCore
+ import Foundation
+@@ -11,7 +12,7 @@
+ /// application ships. `tests/tooling/andarium` checks the catalogs' contents;
+ /// these show the build carries them.
+ struct LocalizationTests {
+-    private static let languages = ["ja", "zh-Hans", "zh-Hant", "es"]
++    private static let languages = ["ja", "zh-Hans", "zh-Hant", "es", "fr"]
+     /// The languages whose words the owner approved cell by cell (`bluetoothWords`, `bluetoothPermissionText`).
+     private static let approvedLanguages = ["ja", "zh-Hans", "zh-Hant"]
+ 
+@@ -78,6 +79,8 @@
+         #expect(text("\(3) snapshots", in: "en") == "3 snapshots")
+         #expect(text("\(1) snapshots", in: "es") == "1 instantánea")
+         #expect(text("\(3) snapshots", in: "es") == "3 instantáneas")
++        #expect(text("\(1) snapshots", in: "fr") == "1 instantané")
++        #expect(text("\(3) snapshots", in: "fr") == "3 instantanés")
+         for language in Self.approvedLanguages {
+             let one = text("\(1) snapshots", in: language), three = text("\(3) snapshots", in: language)
+             #expect(one.contains("1") && three.contains("3"), "\(language): \(one), \(three)")
+@@ -93,6 +96,7 @@
+         "zh-Hant": "螢幕閱讀器無法啟動。使用「再試一次」會改為開啟TalkBack。",
+         "ja": "スクリーンリーダーが起動しませんでした。\u{201C}再試行\u{201D}で、代わりにTalkBackをオンにします。",
+         "es": "El lector de pantalla no se inició. Reintentar activa TalkBack en su lugar.",
++        "fr": "Le lecteur d\u{2019}écran n\u{2019}a pas démarré. Réessayer active TalkBack à la place.",
+     ]
+ 
+     @Test(arguments: ["en"] + LocalizationTests.languages)
+diff --git a/Andarium/AndariumTests/PresetSectionTests.swift b/Andarium/AndariumTests/PresetSectionTests.swift
+--- a/Andarium/AndariumTests/PresetSectionTests.swift
++++ b/Andarium/AndariumTests/PresetSectionTests.swift
+@@ -0,0 +1,147 @@
++// SPDX-License-Identifier: GPL-2.0-or-later
++//
++// Added for Orbe (2026-12-22); not part of Andarium.
++
++import AndariumCore
++import AndariumCoreTestSupport
++import GuestHostCore
++import SwiftUI
++import Testing
++import UIKit
++@testable import Andarium
++
++/// Home's performance profiles and the refresh rate in the model: what a
++/// profile applies, which one is in force, what a start tells Android and what
++/// is kept (`StartPresetTests` has the values, `DisplaySheetTests` the sheet).
++@MainActor
++@Suite(.serialized)
++struct PresetSectionTests {
++    private let host = HostDevice(
++        name: "iPhone", processorCount: 6,
++        memory: MemoryPolicy(
++            maximumsMiB: Array(repeating: 3072, count: 6), defaultsMiB: Array(repeating: 2560, count: 6)),
++        freeStorageBytes: 40_000_000_000
++    )
++
++    private func model(limit: UInt64 = UInt64(8) << 30, screen: Int = 60) -> AppModel {
++        let model = AppModel(
++            guest: Guest.fresh(on: host), host: host,
++            system: SystemInfo(version: "17", release: "r2", kernel: "Linux 6.18", architecture: "arm64", appVersion: "1"),
++            capabilities: .device, createRequirementBytes: 1
++        )
++        model.driver = StubDriver(plan: .normal)
++        model.phase = .home
++        model.memoryLimitBytes = limit
++        model.screenDidChange(nativeScale: 3, maximumFramesPerSecond: screen)
++        model.displayPointsDidChange(CGSize(width: 393, height: 852))
++        return model
++    }
++
++    @Test func aNewMachineIsBalancedAndAProfileAppliesEverySettingOfItsOwn() throws {
++        let model = model()
++        let capacity = try #require(model.guest?.capacityGiB)
++        #expect(model.presetInForce == .balanced)
++        model.apply(.eco)
++        #expect(model.guest?.cores == 3 && model.guest?.memoryMiB == 2048)
++        #expect(model.chosenScale == .factor(1.5) && model.refreshRate == .thirty)
++        #expect(model.presetInForce == .eco)
++        #expect(model.startWords(asksForHighRefresh: false) == ["androidboot.orbe.profile=eco", "androidboot.orbe.refresh=30"])
++        model.apply(.performance)
++        #expect(model.guest?.cores == 6 && model.guest?.memoryMiB == 2560 && model.refreshRate == .sixty)
++        #expect(model.presetInForce == .performance)
++        model.apply(.balanced)
++        #expect(model.chosenScale == .factor(2) && model.presetInForce == .balanced)
++        #expect(model.guest?.capacityGiB == capacity, "a profile changed the storage")
++    }
++
++    /// On a device held to 4 GiB or less, the balanced and the performance profiles set the same values: the one
++    /// picked is the one in force, and the one Android is told.
++    @Test func whereTwoProfilesHaveTheSameValuesTheOnePickedIsInForce() {
++        let model = model(limit: UInt64(2867) << 20)
++        #expect(model.settings(of: .balanced) == model.settings(of: .performance))
++        model.apply(.performance)
++        #expect(model.presetInForce == .performance)
++        #expect(model.startWords(asksForHighRefresh: false).first == "androidboot.orbe.profile=performance")
++        model.apply(.balanced)
++        #expect(model.presetInForce == .balanced)
++    }
++
++    @Test func aSettingChangedByHandLeavesNoProfileInForceUntilItIsBack() {
++        let model = model()
++        model.apply(.performance)
++        model.setRefreshRate(.thirty)
++        #expect(model.presetInForce == nil)
++        #expect(model.startWords(asksForHighRefresh: false) == ["androidboot.orbe.refresh=30"])
++        model.setRefreshRate(.sixty)
++        #expect(model.presetInForce == .performance)
++        model.guest?.cores = 5
++        #expect(model.presetInForce == nil)
++    }
++
++    /// 120 is told only by a start that asks for the 120 Hz display, at the size it boots at.
++    @Test func aStartTellsHundredAndTwentyOnlyWithTheDisplayThatHasIt() {
++        let model = model(screen: 120)
++        model.apply(.performance)
++        #expect(model.refreshRate == .oneTwenty && model.asksForHighRefresh)
++        #expect(model.startWords(asksForHighRefresh: true).last == "androidboot.orbe.refresh=120")
++        #expect(model.startWords(asksForHighRefresh: false).last == "androidboot.orbe.refresh=60")
++    }
++
++    @Test func theRateAndTheProfileAreWrittenWhenChosenAndNotForAHarness() async throws {
++        let name = "orbe-tests-\(UUID().uuidString)"
++        let defaults = try #require(UserDefaults(suiteName: name))
++        defer { defaults.removePersistentDomain(forName: name) }
++        let model = model()
++        let keeper = PreferenceKeeper(model: model, defaults: defaults)
++        keeper.start()
++        model.apply(.eco)
++        await (try #require(keeper.pending, "the profile queued no write")).value
++        #expect(StartPresetPreference(defaults: defaults).preset == .eco)
++        #expect(ThirtyFramesPreference(defaults: defaults).isOn && !HighRefreshPreference(defaults: defaults).isOn)
++        model.setRefreshRate(.sixty)
++        await (try #require(keeper.pending)).value
++        #expect(!ThirtyFramesPreference(defaults: defaults).isOn)
++
++        model.refreshRateDecidedByLaunch = true
++        model.setRefreshRate(.thirty)
++        keeper.keep()
++        #expect(!ThirtyFramesPreference(defaults: defaults).isOn, "a harness's choice was kept")
++    }
++
++    /// The three rows, the one in force ticked, as VoiceOver reads them.
++    @Test func theSectionListsTheThreeProfilesWithTheirValues() async throws {
++        let model = model()
++        let lease = try await HostWindow.take()
++        defer { lease.give() }
++        let controller = UIHostingController(rootView: PresetSection().environment(model).frame(width: 390))
++        lease.window.rootViewController = controller
++        var rows: [NSObject] = []
++        let deadline = ContinuousClock.now + .seconds(10)
++        while rows.count < 3, ContinuousClock.now < deadline {
++            try await Task.sleep(for: .milliseconds(100))
++            controller.view.layoutIfNeeded()
++            rows = ScreenTree.distinctNodes(in: controller.view).filter { $0.accessibilityLabel?.contains(" Hz, ") == true }
++        }
++        #expect(rows.compactMap(\.accessibilityLabel) == [
++            "Power saving, 3 vCPUs, 2 GiB, 589 by 1278, 30 Hz, Short animations and Android\u{2019}s battery saver.",
++            "Balanced, 6 vCPUs, 2.5 GiB, 786 by 1704, 60 Hz, The rate falls while nothing moves.",
++            "Performance, 6 vCPUs, 2.5 GiB, 589 by 1278, 60 Hz, The rate never falls, and animations are quicker.",
++        ])
++        #expect(rows.map { $0.accessibilityTraits.contains(.selected) } == [false, true, false])
++        #expect(rows.first?.accessibilityActivate() == true)
++        #expect(model.pickedPreset == .eco && model.presetInForce == .eco)
++    }
++
++    @Test func thereIsNoSectionWithoutAMachine() async throws {
++        let model = model()
++        model.guest = nil
++        let lease = try await HostWindow.take()
++        defer { lease.give() }
++        let controller = UIHostingController(rootView: PresetSection().environment(model).frame(width: 390))
++        lease.window.rootViewController = controller
++        try await Task.sleep(for: .milliseconds(400))
++        #expect(ScreenTree.distinctNodes(in: controller.view).allSatisfy { ($0.accessibilityLabel ?? "").isEmpty })
++        model.apply(.eco)
++        #expect(model.guest == nil && model.pickedPreset == nil)
++    }
++}
+diff --git a/Andarium/Localization/english-only.json b/Andarium/Localization/english-only.json
+--- a/Andarium/Localization/english-only.json
++++ b/Andarium/Localization/english-only.json
+@@ -20,7 +20,19 @@
+     { "catalog": "AndariumCore", "key": "UDP", "reason": "A protocol name every language keeps." },
+     { "catalog": "AndariumCore", "key": "TCP %@ → %@", "reason": "A forward's rule line: the protocol name and two port numbers, which every language keeps." },
+     { "catalog": "AndariumCore", "key": "UDP %@ → %@", "reason": "A forward's rule line: the protocol name and two port numbers, which every language keeps." },
+-    { "catalog": "AndariumCore", "key": "TCP+UDP %@ → %@", "reason": "A forward's rule line: the protocol names and two port numbers, which every language keeps." }
++    { "catalog": "AndariumCore", "key": "TCP+UDP %@ → %@", "reason": "A forward's rule line: the protocol names and two port numbers, which every language keeps." },
++    { "catalog": "Localizable", "key": "30 Hz", "reason": "The unit of a display's refresh rate, kept by every language." },
++    { "catalog": "Localizable", "key": "60 Hz", "reason": "The unit of a display's refresh rate, kept by every language." },
++    { "catalog": "Localizable", "key": "App", "reason": "The same word in French.", "languages": ["fr"] },
++    { "catalog": "Localizable", "key": "Apps", "reason": "The same word in French.", "languages": ["fr"] },
++    { "catalog": "Localizable", "key": "Architecture", "reason": "The same word in French.", "languages": ["fr"] },
++    { "catalog": "Localizable", "key": "Copyright", "reason": "The same word in French.", "languages": ["fr"] },
++    { "catalog": "Localizable", "key": "Message", "reason": "The same word in French.", "languages": ["fr"] },
++    { "catalog": "Localizable", "key": "Native", "reason": "The same word in French.", "languages": ["fr"] },
++    { "catalog": "Localizable", "key": "Port", "reason": "The same word in French.", "languages": ["fr"] },
++    { "catalog": "Localizable", "key": "Version %@", "reason": "The same word in French.", "languages": ["fr"] },
++    { "catalog": "AndariumCore", "key": "Port %@", "reason": "The same word in French.", "languages": ["fr"] },
++    { "catalog": "GuestHostCore", "key": "Version %@", "reason": "The same word in French.", "languages": ["fr"] }
+   ],
+   "required": [
+     { "catalog": "Localizable", "key": "Root", "term": "Root", "reason": "The label of the section, which every language keeps as Android's own words for it do." },
+diff --git a/Andarium/scripts/localization.py b/Andarium/scripts/localization.py
+--- a/Andarium/scripts/localization.py
++++ b/Andarium/scripts/localization.py
+@@ -1,9 +1,10 @@
+ #!/usr/bin/env python3
+ # SPDX-License-Identifier: GPL-2.0-or-later
++# Modified for Orbe, 2026-12-22: French.
+ """The String Catalogs of Andarium: check them, and bring them up to date with the code.
+ 
+ Andarium is localized in Simplified Chinese (zh-Hans), Traditional Chinese
+-(zh-Hant), Japanese (ja) and Spanish as spoken in Spain (es, the informal tú).
++(zh-Hant), Japanese (ja), Spanish as spoken in Spain (es, the informal tú) and French (fr, the formal vous).
+ English is the development language and its text is the key. The strings live in:
+ 
+   Andarium/Localization/Localizable.xcstrings   the application's screens
+@@ -56,7 +57,8 @@
+ text as its `en` value.
+ 
+ The list in english-only.json records decisions, not a census: `identical`
+-names the keys a catalog translates to their own English text on purpose, and
++names the keys a catalog translates to their own English text on purpose (in
++every language, or in those its `languages` names), and
+ `english` names texts that stay English in the code and why. An entry of the
+ list that is malformed (not an object, a term that is no text) is reported and
+ left out of every check. A string that is nowhere on it and is not translated is
+@@ -105,7 +107,10 @@
+ # set of Deckarium's catalog (Kernarium has no catalog of its own); Andarium adds Spanish, and `check` holds its
+ # catalogs to that set.
+ LANGUAGES = ("ja", "zh-Hans", "zh-Hant")
+-ANDARIUM_LANGUAGES = LANGUAGES + ("es",)
++ANDARIUM_LANGUAGES = LANGUAGES + ("es", "fr")
++# The languages a catalog of a feature may do without. French has no Send feedback: no build that has French names a
++# receiver.
++WITHOUT = {"Feedback": ("fr",)}
+ SOURCE_LANGUAGE = "en"
+ # The plural categories each language (CLDR) must write wherever it varies by plural: Japanese and Chinese have only
+ # "other"; Spanish has "one" and "other".
+@@ -115,10 +120,11 @@
+     "zh-Hans": {"other"},
+     "zh-Hant": {"other"},
+     "es": {"one", "other"},
++    "fr": {"one", "other"},
+ }
+ # What a language may also write, never has to: Spanish has "many" (for millions), which Xcode may write beside
+ # "one" and "other".
+-OPTIONAL_PLURAL_CATEGORIES = {"es": {"many"}}
++OPTIONAL_PLURAL_CATEGORIES = {"es": {"many"}, "fr": {"many"}}
+ 
+ CORE_CATALOG = "Andarium/AndariumCore/Sources/AndariumCore/Resources/Localizable.xcstrings"
+ GUEST_HOST_CATALOG = "GuestHost/Core/Sources/GuestHostCore/Resources/Localizable.xcstrings"
+@@ -228,6 +234,7 @@
+     "zh-Hant": ("客體", "您"),
+     "ja": ("ゲスト",),
+     "es": ("computador", "invitado", "huésped", "usted"),
++    "fr": ("invité",),
+ }
+ # What an Info.plist catalog may also hold: the names of the application, which no language translates.
+ INFO_PLIST_NAMES = ("CFBundleName", "CFBundleDisplayName")
+@@ -554,6 +561,12 @@
+     allowed_identical = {
+         entry["key"] for entry in english_only.get("identical", []) if entry.get("catalog") == name
+     }
++    # The keys that are the same as the English in some languages only: those languages by key.
++    identical_in = {
++        entry["key"]: set(entry["languages"])
++        for entry in english_only.get("identical", [])
++        if entry.get("catalog") == name and "languages" in entry
++    }
+     used_identical: set[str] = set()
+     keys = set(catalog.get("strings", {}))
+     unformatted = name in UNFORMATTED_TABLES
+@@ -645,7 +658,7 @@
+                     forms,
+                     category,
+                     value,
+-                    allowed_identical,
++                    {each for each in allowed_identical if language in identical_in.get(each, {language})},
+                     used_identical,
+                     problems,
+                     notice,
+@@ -857,6 +870,7 @@
+             not {"catalog", "key", "reason"} <= set(entry)
+             or not is_catalog(entry["catalog"])
+             or not is_text(entry["key"])
++            or not set(entry.get("languages", [])) <= set(ANDARIUM_LANGUAGES)
+         ):
+             problems.add(
+                 ENGLISH_ONLY,
+@@ -1034,7 +1048,8 @@
+         if not path.is_file():
+             problems.add(relative, "is missing")
+             continue
+-        all_keys[name] = check_catalog(name, path, english_only, problems, ANDARIUM_LANGUAGES)
++        languages = tuple(each for each in ANDARIUM_LANGUAGES if each not in WITHOUT.get(name, ()))
++        all_keys[name] = check_catalog(name, path, english_only, problems, languages)
+     check_project_languages(root, problems)
+     check_catalog_inventory(root, problems)
+     check_info_plist(root, all_keys.get("InfoPlist", set()), problems)

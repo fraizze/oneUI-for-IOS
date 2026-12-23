@@ -1,0 +1,75 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+#
+# Compiles the modified program on GitHub's Mac with Xcode 27, for someone without a Mac. In a repository
+# of your own, put this file at .github/workflows/program.yml and the folder "ios" beside it. It starts at each
+# push, or by hand under Actions. It receives the sources and nothing else: no IPA, no Android image, no account, no secret.
+name: Orbe program
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: program
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  core-tests:
+    runs-on: xcode-27
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+      - name: Prepare
+        run: python3 ios/build/prepare.py
+      - name: The project's own check of the texts
+        if: always()
+        run: python3 ios/build/report.py texts.log python3 ios/source/Andarium/scripts/localization.py check
+      - name: Test the rules of the refresh rate, the profiles and the start folder
+        if: always()
+        run: python3 ios/build/report.py rules.log swift test --package-path ios/source/Andarium/AndariumCore --filter 'RefreshRate|StartPreset|StartFolder'
+      - name: Test the rest of the core
+        if: always()
+        run: python3 ios/build/report.py core.log swift test --package-path ios/source/Andarium/AndariumCore
+
+  program:
+    runs-on: xcode-27
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+      - name: Prepare
+        run: python3 ios/build/prepare.py
+      - name: Build
+        run: python3 ios/build/report.py build-steps.log sh ios/build/build.sh out
+      - uses: actions/upload-artifact@v5
+        if: always()
+        with:
+          name: orbe-program
+          path: out/
+          retention-days: 7
+
+  screens:
+    # The Display sheet and Home in the Simulator, in the preview app that has no engine.
+    runs-on: xcode-27
+    timeout-minutes: 60
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v5
+      - name: Prepare
+        run: python3 ios/build/prepare.py
+      - name: Test the Display sheet
+        run: |
+          DEVICE=$(xcrun simctl list devices available | grep -oE 'iPhone [0-9]+[^(]*' | head -1 | sed 's/ *$//')
+          python3 ios/build/report.py screens.log xcodebuild -project ios/source/Andarium/Andarium.xcodeproj -scheme AndariumPreview \
+            -destination "platform=iOS Simulator,name=$DEVICE" -derivedDataPath out/derived \
+            -resultBundlePath out/screens.xcresult \
+            -only-testing:AndariumPreviewUITests/DisplayUITests test
+      - uses: actions/upload-artifact@v5
+        if: always()
+        with:
+          name: screens
+          path: out/screens.xcresult
+          retention-days: 7
