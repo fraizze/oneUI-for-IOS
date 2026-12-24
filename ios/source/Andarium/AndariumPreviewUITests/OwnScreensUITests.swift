@@ -38,6 +38,21 @@ final class OwnScreensUITests: XCTestCase {
         XCTAssertTrue(element.exists && element.isHittable, "\(what) is not on the screen")
     }
 
+    /// Touches a row's switch where it stands, at the row's end: a row is one element here, and its middle is the
+    /// words, which do nothing (`BluetoothRowUITests` touches it the same way).
+    @MainActor
+    private func flip(_ row: XCUIElement) {
+        let width = max(row.frame.width, 1)
+        row.coordinate(withNormalizedOffset: CGVector(dx: max(0.88, 1 - 42 / width), dy: 0.5)).tap()
+    }
+
+    @MainActor
+    private func expect(_ row: XCUIElement, _ value: String, _ what: String) {
+        let deadline = Date().addingTimeInterval(5)
+        while row.value as? String != value, Date() < deadline { Thread.sleep(forTimeInterval: 0.2) }
+        XCTAssertEqual(row.value as? String, value, what)
+    }
+
     @MainActor
     func testHomeWithItsProfilesAndTheSettingsToCheck() {
         let app = launch("home", ["-memoryMiB", "1024", "-preparedCode", "YES"])
@@ -59,11 +74,13 @@ final class OwnScreensUITests: XCTestCase {
         // A switch is there twice for the test: the row's and the control in it.
         let prepared = app.switches.matching(identifier: "prepared-code").firstMatch
         reach(prepared, in: app, "Prepared code")
-        XCTAssertEqual(prepared.value as? String, "1", "the prepared code is not on")
+        expect(prepared, "1", "the prepared code is not on")
         picture("4-code-prepare")
-        prepared.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
-        XCTAssertEqual(prepared.value as? String, "0", "the switch did not turn off")
+        flip(prepared)
+        expect(prepared, "0", "the switch did not turn off")
         picture("5-code-prepare-coupe")
+        flip(prepared)
+        expect(prepared, "1", "the switch did not turn on again")
     }
 
     @MainActor

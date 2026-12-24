@@ -194,7 +194,7 @@ jobs:
 
   check:
     # What can be checked without Xcode 27, on the Macs GitHub has more of.
-    if: ${{ !contains(github.event.head_commit.message, '[screens only]') }}
+    if: ${{ !contains(github.event.head_commit.message, '[screens only]') && !contains(github.event.head_commit.message, '[tests only]') }}
     runs-on: macos-26
     timeout-minutes: 60
     env:
@@ -209,7 +209,7 @@ jobs:
 
   prepared-code:
     # Translates Android's files for the Apple chip, as units.sh does for the app, with the test's own two beside them.
-    # "[program only]" or "[screens only]" in the message of a push leaves this and the next job out.
+    # "[program only]", "[screens only]" or "[tests only]" in the message of a push leaves this and the next job out.
     if: ${{ !contains(github.event.head_commit.message, ' only]') }}
     runs-on: ubuntu-latest
     timeout-minutes: 90

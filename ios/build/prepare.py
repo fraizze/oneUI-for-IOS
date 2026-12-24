@@ -2,8 +2,10 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 """Gets ios/source ready for Xcode 27 on a Mac. Run it once, before the first build.
 
-    prepare.py                      only the program will be built: the engine's frameworks are empty stand-ins
-    prepare.py Andarium-1.3-20.ipa  a complete app: the engine and the Android release come from the official file
+    prepare.py                              only the program will be built: the engine's frameworks are empty stand-ins
+    prepare.py Andarium-1.3-20.ipa          a complete app: the engine and the Android release come from the official file
+    prepare.py --tests Andarium-1.3-20.ipa  the application's own tests in the Simulator: stand-ins for it too, and
+                                            the official release with an empty system disk, so that no Android starts
 
 The engine (Linux, Mesa, the translated libraries) is not built here: its four frameworks are in the official
 app, and make-ipa.py puts them back, byte for byte, around the program build.sh takes out of the build. The
@@ -24,7 +26,7 @@ OFFICIAL = "d0dfe93f82909da7b3f108f9f07d0291e7c38641b8fa7be595ee626ca5663b0e"
 APP = "Payload/Andarium.app/"
 REQUIRED = ("KRuntime_Android_6_18_4K", "MesaEGL", "MesaGallium", "KosmicKrisp")
 OPTIONAL = ("UmlArm64Aot",)
-SLICE = "ios-arm64"
+SLICE, SIMULATOR = "ios-arm64", "ios-arm64-simulator"
 # Links of the original's repository that a copy made on Windows cannot hold.
 LINKS = {
     "Andarium/AndariumCore/Sources/AndariumFeedbackLogic": "../../Andarium/Shared/Feedback/Logic",
@@ -52,33 +54,39 @@ def scripts():
         path.chmod(0o755)
 
 
-def wrapped(name: str, frameworks: pathlib.Path):
-    """The description Xcode reads of an XCFramework with a device slice alone."""
+def wrapped(name: str, frameworks: pathlib.Path, slices=(SLICE,)):
+    """The description Xcode reads of an XCFramework: a device slice alone, or one for the Simulator beside it."""
     (frameworks / f"{name}.xcframework" / "Info.plist").write_bytes(plistlib.dumps({
         "AvailableLibraries": [{
-            "BinaryPath": f"{name}.framework/{name}", "LibraryIdentifier": SLICE, "LibraryPath": f"{name}.framework",
+            "BinaryPath": f"{name}.framework/{name}", "LibraryIdentifier": each, "LibraryPath": f"{name}.framework",
             "SupportedArchitectures": ["arm64"], "SupportedPlatform": "ios",
-        }],
+            **({"SupportedPlatformVariant": "simulator"} if each == SIMULATOR else {}),
+        } for each in slices],
         "CFBundlePackageType": "XFWK", "XCFrameworkFormatVersion": "1.0",
     }))
 
 
-def stand_in(name: str, frameworks: pathlib.Path):
-    folder = frameworks / f"{name}.xcframework" / SLICE / f"{name}.framework"
-    folder.mkdir(parents=True)
-    subprocess.run(
-        ["xcrun", "--sdk", "iphoneos", "clang", "-dynamiclib", "-arch", "arm64", "-miphoneos-version-min=26.0",
-         "-install_name", f"@rpath/{name}.framework/{name}", "-o", str(folder / name), "-x", "c", "/dev/null"], check=True)
-    (folder / "Info.plist").write_bytes(plistlib.dumps({
-        "CFBundleExecutable": name, "CFBundleIdentifier": f"local.orbe.standin.{name.replace('_', '-')}",
-        "CFBundleInfoDictionaryVersion": "6.0", "CFBundleName": name, "CFBundlePackageType": "FMWK",
-        "CFBundleShortVersionString": "1.0", "CFBundleVersion": "1", "MinimumOSVersion": "26.0",
-        "CFBundleSupportedPlatforms": ["iPhoneOS"],
-    }))
-    wrapped(name, frameworks)
+def stand_in(name: str, frameworks: pathlib.Path, slices=(SLICE,)):
+    for each in slices:
+        sdk, oldest, platform = {
+            SLICE: ("iphoneos", "-miphoneos-version-min=26.0", "iPhoneOS"),
+            SIMULATOR: ("iphonesimulator", "-mios-simulator-version-min=26.0", "iPhoneSimulator"),
+        }[each]
+        folder = frameworks / f"{name}.xcframework" / each / f"{name}.framework"
+        folder.mkdir(parents=True)
+        subprocess.run(
+            ["xcrun", "--sdk", sdk, "clang", "-dynamiclib", "-arch", "arm64", oldest,
+             "-install_name", f"@rpath/{name}.framework/{name}", "-o", str(folder / name), "-x", "c", "/dev/null"], check=True)
+        (folder / "Info.plist").write_bytes(plistlib.dumps({
+            "CFBundleExecutable": name, "CFBundleIdentifier": f"local.orbe.standin.{name.replace('_', '-')}",
+            "CFBundleInfoDictionaryVersion": "6.0", "CFBundleName": name, "CFBundlePackageType": "FMWK",
+            "CFBundleShortVersionString": "1.0", "CFBundleVersion": "1", "MinimumOSVersion": "26.0",
+            "CFBundleSupportedPlatforms": [platform],
+        }))
+    wrapped(name, frameworks, slices)
 
 
-def from_official(ipa: pathlib.Path, build: pathlib.Path, frameworks: pathlib.Path):
+def from_official(ipa: pathlib.Path, build: pathlib.Path, frameworks: pathlib.Path, tests=False):
     digest = hashlib.sha256()
     with ipa.open("rb") as f:
         while block := f.read(1 << 22):
@@ -90,7 +98,9 @@ def from_official(ipa: pathlib.Path, build: pathlib.Path, frameworks: pathlib.Pa
             name = i.filename.removeprefix(APP)
             if i.is_dir() or not i.filename.startswith(APP):
                 continue
-            if name.startswith("Frameworks/"):
+            if name.startswith("Frameworks/") and tests:
+                continue
+            elif name.startswith("Frameworks/"):
                 framework, rest = name.removeprefix("Frameworks/").split(".framework/", 1)
                 if framework not in REQUIRED + OPTIONAL or rest.startswith("_CodeSignature/"):
                     continue
@@ -101,7 +111,10 @@ def from_official(ipa: pathlib.Path, build: pathlib.Path, frameworks: pathlib.Pa
                 continue
             to.parent.mkdir(parents=True, exist_ok=True)
             with z.open(i) as f, to.open("wb") as o:
-                shutil.copyfileobj(f, o, 1 << 22)
+                if tests and name == "andarium-system/guest/system.img":
+                    o.truncate(i.file_size)     # as long as the application expects, and empty: it takes no room
+                else:
+                    shutil.copyfileobj(f, o, 1 << 22)
             to.chmod((i.external_attr >> 16) & 0o777 or 0o644)
     for name in REQUIRED + OPTIONAL:
         if (frameworks / f"{name}.xcframework").is_dir():
@@ -111,7 +124,9 @@ def from_official(ipa: pathlib.Path, build: pathlib.Path, frameworks: pathlib.Pa
 def main():
     if sys.platform != "darwin":
         raise SystemExit("this prepares a build with Xcode, which runs on a Mac")
-    if len(sys.argv) > 2:
+    tests = sys.argv[1:2] == ["--tests"]
+    files = sys.argv[1 + tests:]
+    if len(files) > 1 or tests and not files:
         raise SystemExit(__doc__)
     links()
     scripts()
@@ -121,9 +136,12 @@ def main():
         shutil.rmtree(old, ignore_errors=True)
     frameworks.mkdir(parents=True)
     (build / "andarium-system").mkdir()
-    if len(sys.argv) == 2:
-        from_official(pathlib.Path(sys.argv[1]), build, frameworks)
-    else:
+    if files:
+        from_official(pathlib.Path(files[0]), build, frameworks, tests)
+    if tests:
+        for name in REQUIRED:
+            stand_in(name, frameworks, (SLICE, SIMULATOR))
+    elif not files:
         for name in REQUIRED:
             stand_in(name, frameworks)
         (build / "andarium-system" / "README").write_text("The Android release is put here by make-ipa.py.\n")

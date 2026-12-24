@@ -32,12 +32,12 @@ rules() {
 
 # In the Simulator, in the preview app, which has no engine: Home, the Display sheet and the report, by touch.
 screens() {
-	device=$(xcrun simctl list devices available | grep -oE 'iPhone [0-9]+[^(]*' | head -1 | sed 's/ *$//')
-	echo "::group::screens on $device"
+	device=$(python3 ios/build/simulator.py) || { code=1; return; }
+	echo "::group::screens"
 	[ $# -gt 0 ] || set -- OwnScreensUITests DisplayUITests
 	for class in "$@"; do
 		report "$class.log" xcodebuild -project ios/source/Andarium/Andarium.xcodeproj -scheme AndariumPreview \
-			-destination "platform=iOS Simulator,name=$device" -derivedDataPath out/derived -resultBundlePath "$class.xcresult" \
+			-destination "platform=iOS Simulator,id=$device" -derivedDataPath out/derived -resultBundlePath "$class.xcresult" \
 			-only-testing:"AndariumPreviewUITests/$class" test || code=1
 	done
 	# The pictures the first of them took, in a branch of their own.
@@ -58,6 +58,20 @@ PY
 	echo "::endgroup::"
 }
 
+# The application's own tests in the Simulator, without Android: first those of what this version changed, then the
+# others. What fails is tried on the original's sources as well (app-tests.py).
+app() {
+	echo "::group::the application's own tests"
+	git clone -q --depth 1 --branch andarium-1.3 "$KERNARIUM" out/original &&
+		curl -fsSL --retry 3 -o out/official.ipa "$KERNARIUM/releases/download/andarium-1.3/Andarium-1.3-20.ipa" &&
+		python3 ios/build/prepare.py --tests out/official.ipa && rm out/official.ipa || { code=1; return; }
+	for stage in changed rest; do
+		python3 ios/build/app-tests.py "$device" out/original results $stage || code=1
+		results app-results "the application's own tests, $stage: ended with $code"
+	done
+	echo "::endgroup::"
+}
+
 rest() {
 	echo "::group::the rest of the core"
 	report core.log swift test --package-path $core --skip SendFeedbackFilesTests || code=1
@@ -66,10 +80,11 @@ rest() {
 	echo "::endgroup::"
 }
 
-# "[screens only]" in the message of a push: the program and its rules have not changed.
+# "[screens only]" or "[tests only]" in the message of a push: the program and its rules have not changed.
 case "$(git log -1 --format=%B)" in
 *"[screens only]"*) screens OwnScreensUITests ;;
-*) program && rules && screens && rest ;;
+*"[tests only]"*) screens OwnScreensUITests && app ;;
+*) program && rules && screens && rest && app ;;
 esac
 results iphone-results "ended with $code"
 exit $code
