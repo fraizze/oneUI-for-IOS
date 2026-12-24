@@ -32,7 +32,8 @@ rules() {
 
 # In the Simulator, in the preview app, which has no engine: Home, the Display sheet and the report, by touch.
 screens() {
-	device=$(python3 ios/build/simulator.py) || { code=1; return; }
+	device=$(python3 ios/build/simulator.py 2>simulator.log) || { cat simulator.log; code=1; return; }
+	cat simulator.log; echo "::notice::Simulator: $(tail -1 simulator.log)"
 	echo "::group::screens"
 	[ $# -gt 0 ] || set -- OwnScreensUITests DisplayUITests
 	for class in "$@"; do
@@ -59,13 +60,13 @@ PY
 }
 
 # The application's own tests in the Simulator, without Android: first those of what this version changed, then the
-# others. What fails is tried on the original's sources as well (app-tests.py).
+# others, then what failed on the original's sources as well (app-tests.py). Each part leaves its results at once.
 app() {
 	echo "::group::the application's own tests"
 	git clone -q --depth 1 --branch andarium-1.3 "$KERNARIUM" out/original &&
 		curl -fsSL --retry 3 -o out/official.ipa "$KERNARIUM/releases/download/andarium-1.3/Andarium-1.3-20.ipa" &&
 		python3 ios/build/prepare.py --tests out/official.ipa && rm out/official.ipa || { code=1; return; }
-	for stage in changed rest; do
+	for stage in changed rest compare; do
 		python3 ios/build/app-tests.py "$device" out/original results $stage || code=1
 		results app-results "the application's own tests, $stage: ended with $code"
 	done

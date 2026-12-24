@@ -26,7 +26,7 @@ jobs:
   # Xcode 27, so there are 10 tries: each begins only if no one before it had its Mac.
   iphone-1:
     runs-on: xcode-27
-    timeout-minutes: 170
+    timeout-minutes: 330
     outputs:
       began: ${{ steps.began.outputs.yes }}
     permissions:
@@ -43,7 +43,7 @@ jobs:
     needs: [iphone-1]
     if: ${{ !cancelled() && !(needs.iphone-1.outputs.began) }}
     runs-on: xcode-27
-    timeout-minutes: 170
+    timeout-minutes: 330
     outputs:
       began: ${{ steps.began.outputs.yes }}
     permissions:
@@ -60,7 +60,7 @@ jobs:
     needs: [iphone-1, iphone-2]
     if: ${{ !cancelled() && !(needs.iphone-1.outputs.began || needs.iphone-2.outputs.began) }}
     runs-on: xcode-27
-    timeout-minutes: 170
+    timeout-minutes: 330
     outputs:
       began: ${{ steps.began.outputs.yes }}
     permissions:
@@ -77,7 +77,7 @@ jobs:
     needs: [iphone-1, iphone-2, iphone-3]
     if: ${{ !cancelled() && !(needs.iphone-1.outputs.began || needs.iphone-2.outputs.began || needs.iphone-3.outputs.began) }}
     runs-on: xcode-27
-    timeout-minutes: 170
+    timeout-minutes: 330
     outputs:
       began: ${{ steps.began.outputs.yes }}
     permissions:
@@ -94,7 +94,7 @@ jobs:
     needs: [iphone-1, iphone-2, iphone-3, iphone-4]
     if: ${{ !cancelled() && !(needs.iphone-1.outputs.began || needs.iphone-2.outputs.began || needs.iphone-3.outputs.began || needs.iphone-4.outputs.began) }}
     runs-on: xcode-27
-    timeout-minutes: 170
+    timeout-minutes: 330
     outputs:
       began: ${{ steps.began.outputs.yes }}
     permissions:
@@ -111,7 +111,7 @@ jobs:
     needs: [iphone-1, iphone-2, iphone-3, iphone-4, iphone-5]
     if: ${{ !cancelled() && !(needs.iphone-1.outputs.began || needs.iphone-2.outputs.began || needs.iphone-3.outputs.began || needs.iphone-4.outputs.began || needs.iphone-5.outputs.began) }}
     runs-on: xcode-27
-    timeout-minutes: 170
+    timeout-minutes: 330
     outputs:
       began: ${{ steps.began.outputs.yes }}
     permissions:
@@ -128,7 +128,7 @@ jobs:
     needs: [iphone-1, iphone-2, iphone-3, iphone-4, iphone-5, iphone-6]
     if: ${{ !cancelled() && !(needs.iphone-1.outputs.began || needs.iphone-2.outputs.began || needs.iphone-3.outputs.began || needs.iphone-4.outputs.began || needs.iphone-5.outputs.began || needs.iphone-6.outputs.began) }}
     runs-on: xcode-27
-    timeout-minutes: 170
+    timeout-minutes: 330
     outputs:
       began: ${{ steps.began.outputs.yes }}
     permissions:
@@ -145,7 +145,7 @@ jobs:
     needs: [iphone-1, iphone-2, iphone-3, iphone-4, iphone-5, iphone-6, iphone-7]
     if: ${{ !cancelled() && !(needs.iphone-1.outputs.began || needs.iphone-2.outputs.began || needs.iphone-3.outputs.began || needs.iphone-4.outputs.began || needs.iphone-5.outputs.began || needs.iphone-6.outputs.began || needs.iphone-7.outputs.began) }}
     runs-on: xcode-27
-    timeout-minutes: 170
+    timeout-minutes: 330
     outputs:
       began: ${{ steps.began.outputs.yes }}
     permissions:
@@ -162,7 +162,7 @@ jobs:
     needs: [iphone-1, iphone-2, iphone-3, iphone-4, iphone-5, iphone-6, iphone-7, iphone-8]
     if: ${{ !cancelled() && !(needs.iphone-1.outputs.began || needs.iphone-2.outputs.began || needs.iphone-3.outputs.began || needs.iphone-4.outputs.began || needs.iphone-5.outputs.began || needs.iphone-6.outputs.began || needs.iphone-7.outputs.began || needs.iphone-8.outputs.began) }}
     runs-on: xcode-27
-    timeout-minutes: 170
+    timeout-minutes: 330
     outputs:
       began: ${{ steps.began.outputs.yes }}
     permissions:
@@ -179,7 +179,7 @@ jobs:
     needs: [iphone-1, iphone-2, iphone-3, iphone-4, iphone-5, iphone-6, iphone-7, iphone-8, iphone-9]
     if: ${{ !cancelled() && !(needs.iphone-1.outputs.began || needs.iphone-2.outputs.began || needs.iphone-3.outputs.began || needs.iphone-4.outputs.began || needs.iphone-5.outputs.began || needs.iphone-6.outputs.began || needs.iphone-7.outputs.began || needs.iphone-8.outputs.began || needs.iphone-9.outputs.began) }}
     runs-on: xcode-27
-    timeout-minutes: 170
+    timeout-minutes: 330
     outputs:
       began: ${{ steps.began.outputs.yes }}
     permissions:

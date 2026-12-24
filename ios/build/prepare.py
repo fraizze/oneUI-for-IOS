@@ -13,6 +13,7 @@ stand-ins exist because Xcode copies the frameworks into the app; the program lo
 starts and links none, so an app built with stand-ins is good for its program alone and cannot start Android.
 """
 import hashlib
+import json
 import os
 import pathlib
 import plistlib
@@ -116,6 +117,13 @@ def from_official(ipa: pathlib.Path, build: pathlib.Path, frameworks: pathlib.Pa
                 else:
                     shutil.copyfileobj(f, o, 1 << 22)
             to.chmod((i.external_attr >> 16) & 0o777 or 0o644)
+    if tests:
+        # At a person's start the application lists iOS's voices for a release that can use them. A Mac without sound
+        # may never give them (voices.swift asks), and a test that makes such a start would wait for ever.
+        manifest = build / "andarium-system/release-manifest.json"
+        release = json.loads(manifest.read_text(encoding="utf-8"))
+        release["android"]["speech"] = 0
+        manifest.write_text(json.dumps(release, indent=2), encoding="utf-8")
     for name in REQUIRED + OPTIONAL:
         if (frameworks / f"{name}.xcframework").is_dir():
             wrapped(name, frameworks)
