@@ -1,0 +1,493 @@
+{
+ "again": {
+  "LivePortForwardingTests/noOrderingOfThreeHappeningsLeavesTheRuntimeAndTheSavedForwardsApart()": {
+   "duration": "44s",
+   "result": "Passed",
+   "said": []
+  }
+ },
+ "alone": [],
+ "original": {
+  "AudioHardeningRuntimeTests/aBootThatCompletesWhileTheGuestIsHeldAsksAtTheResume()": {
+   "duration": "30s",
+   "result": "Failed",
+   "said": [
+    "Expectation failed: await until { run.hasBegun }: the run never began"
+   ]
+  },
+  "AudioHardeningRuntimeTests/aFrameworkRestartWithoutANewKernelAsksAgainAtTheCompletionThatFollowsIt()": {
+   "duration": "30s",
+   "result": "Failed",
+   "said": [
+    "Expectation failed: await until { run.hasBegun }: the run never began"
+   ]
+  },
+  "AudioHardeningRuntimeTests/aGuestThatRefusedTheCommandIsAskedAgainWithinTheBoot()": {
+   "duration": "30s",
+   "result": "Failed",
+   "said": [
+    "Expectation failed: await until { run.hasBegun }: the run never began"
+   ]
+  },
+  "AudioHardeningRuntimeTests/aGuestTheHostHoldsStillIsAskedAtItsResumeAndNotBefore()": {
+   "duration": "30s",
+   "result": "Failed",
+   "said": [
+    "Expectation failed: await until { run.hasBegun }: the run never began"
+   ]
+  },
+  "AudioHardeningRuntimeTests/aNormalRunAsksOnceAtEachBootThatCompletesAndAgainAfterEachRestartOfTheGuest()": {
+   "duration": "30s",
+   "result": "Failed",
+   "said": [
+    "Expectation failed: await until { run.hasBegun }: the run never began"
+   ]
+  },
+  "AudioHardeningRuntimeTests/aRecoveryStartAsksNothingUntilItsRebootBootsAndroidInTheSameRun()": {
+   "duration": "30s",
+   "result": "Failed",
+   "said": [
+    "Expectation failed: await until { run.hasBegun }: the run never began"
+   ]
+  },
+  "AudioHardeningRuntimeTests/aRunThatEndsStopsTheAttemptsAndTheNextRunStartsClean()": {
+   "duration": "30s",
+   "result": "Failed",
+   "said": [
+    "Expectation failed: await until { run.hasBegun }: the run never began"
+   ]
+  },
+  "AudioHardeningRuntimeTests/anExceptionOnStderrIsNotSuccessWhateverTheStatus()": {
+   "duration": "30s",
+   "result": "Failed",
+   "said": [
+    "Expectation failed: await until { run.hasBegun }: the run never began"
+   ]
+  },
+  "AudioHardeningRuntimeTests/everyBackgroundSettingAsksAtTheBootThatCompletes()": {
+   "duration": "30s",
+   "result": "Failed",
+   "said": [
+    "Expectation failed: await until { run.hasBegun }: the run never began"
+   ]
+  },
+  "AudioHardeningRuntimeTests/theCommandDoesNotWaitForTheMainActorAtTheBootsCompletion()": {
+   "duration": "30s",
+   "result": "Failed",
+   "said": [
+    "Expectation failed: await until { run.hasBegun }: the run never began"
+   ]
+  },
+  "BluetoothReportConsoleTests/aLaunchThatStatesNoPeriodRunsWithoutALoopOrALine()": {
+   "duration": "8s",
+   "result": "Failed",
+   "said": [
+    "Expectation failed: await until { run.hasBegun }: the run never began"
+   ]
+  },
+  "BluetoothReportConsoleTests/aRecoveryRunHasNoLoopAndPrintsNothingAtItsEnd()": {
+   "duration": "8s",
+   "result": "Failed",
+   "said": [
+    "Expectation failed: await until { run.hasBegun }: the run never began"
+   ]
+  },
+  "BluetoothReportConsoleTests/aRunThatStatesThePeriodPrintsWhileItGoesOnAndOnceMoreAtItsEnd()": {
+   "duration": "8s",
+   "result": "Failed",
+   "said": [
+    "Expectation failed: await until { run.hasBegun }: the run never began"
+   ]
+  },
+  "CameraFlowTests/theRuntimePlansTheReserveOfThisHostsCameras()": {
+   "duration": "0.18s",
+   "result": "Failed",
+   "said": [
+    "Expectation failed: plan.exact\nplan \u2192 CameraReservePlan(policy: AndariumCore.MemoryPolicy(maximums: [4096], defaults: [2048], safes: [2048], graphics: [[534, 534, 534, 534, 534, 534, 534, 534, 534, 534, 534, 534, 534, 534, 534, 534, 534, 534, 534, 534, 534, 534, 534, 534, 534, 534, 534, 534, 534, 534, 534, 534, 534, 534, 534, 534, 534, 534, 534, 534, 534, 534, 534, 534, 534, 534, 534, 534, 534, 534, 534, 534, 534, 534, 534, 534, 534]], defaultHoldsGraphics: [], cameraReserves: [[197, 197, 197, 197, 197, 197, 197, 197, 197, 197, 197, 197, 197, 197, 197, 197, 197, 197, 197, 197, 197, 197, 197, 197, 197, 197, 197, 197, 197, 197, 197, 197, 197, 197, 197, 197, 197, 197, 197, 197, 197, 197, 197, 197, 197, 197, 197, 197, 197, 197, 197, 197, 197, 197, 197, 197, 197]], graphicsLines: [2048], graphicsLinesWithCamera: [2048]), exact: false)\nexact \u2192 false: the runtime discovers the cameras and answers its own figure",
+    "Expectation failed: plan.policy.graphicsMemoryMiB(forMemory: 2048, vCPUs: 1, cameraLive: true) == 534 - 281\nplan.policy.graphicsMemoryMiB(forMemory: 2048, vCPUs: 1, cameraLive: true) \u2192 337\n534 - 281 \u2192 253",
+    "Expectation failed: kernarium_runtime_loader_plan_camera_reserve_mib(534, \"/nonexistent/Camera\", 1, &exact) == 281\nkernarium_runtime_loader_plan_camera_reserve_mib(534, \"/nonexistent/Camera\", 1, &exact) \u2192 197",
+    "Expectation failed: exact == 1\nexact \u2192 0",
+    "Expectation failed: kernarium_runtime_loader_plan_camera_reserve_mib(534, nil, 1, &exact) == 0\nkernarium_runtime_loader_plan_camera_reserve_mib(534, nil, 1, &exact) \u2192 197",
+    "Expectation failed: exact == 1\nexact \u2192 0"
+   ]
+  },
+  "ClipboardRunTests/aCopyOnTheDeviceAfterARestartOfTheGuestSurvivesAnOlderAndroidClip()": {
+   "duration": "30s",
+   "result": "Failed",
+   "said": [
+    "Expectation failed: await until { run.hasBegun }: the run never began"
+   ]
+  },
+  "ClipboardRunTests/aCopyOnTheDeviceAfterTheStartOfTheGuestSurvivesAnOlderAndroidClip()": {
+   "duration": "30s",
+   "result": "Failed",
+   "said": [
+    "Expectation failed: await until { run.hasBegun }: the run never began"
+   ]
+  },
+  "ClipboardRunTests/aRefusedPasteAndAConfirmedTapEachShowOneNoticeAndTheEndOfTheRunShowsNone()": {
+   "duration": "30s",
+   "result": "Failed",
+   "said": [
+    "Expectation failed: await until { run.hasBegun }: the run never began"
+   ]
+  },
+  "ClipboardRunTests/aReleaseThatDoesNotOfferTheClipboardGivesTheRunNoneEvenWithTheSwitchStored()": {
+   "duration": "30s",
+   "result": "Failed",
+   "said": [
+    "Expectation failed: await until { run.hasBegun }: the run never began"
+   ]
+  },
+  "ClipboardRunTests/aRunWithTheCapabilityHasABridgeAndAPasteControlAndNoGateInFrontOfTheKeys()": {
+   "duration": "30s",
+   "result": "Failed",
+   "said": [
+    "Expectation failed: await until { run.hasBegun }: the run never began"
+   ]
+  },
+  "ClipboardRunTests/aSwitchChangedDuringARunChangesNothingUntilTheNextStart(first:)": {
+   "duration": "30s",
+   "result": "Failed",
+   "said": [
+    "Expectation failed: await until { run.hasBegun }: the run never began",
+    "Expectation failed: await until { run.hasBegun }: the run never began"
+   ]
+  },
+  "ClipboardRunTests/anAndroidClipFromBeforeTheFirstConnectionIsWrittenWhenTheDeviceHasNotCopiedSinceTheStart()": {
+   "duration": "30s",
+   "result": "Failed",
+   "said": [
+    "Expectation failed: await until { run.hasBegun }: the run never began"
+   ]
+  },
+  "ClipboardRunTests/anAndroidClipFromBeforeTheFirstConnectionOfARestartedGuestIsWrittenToo()": {
+   "duration": "30s",
+   "result": "Failed",
+   "said": [
+    "Expectation failed: await until { run.hasBegun }: the run never began"
+   ]
+  },
+  "ClipboardRunTests/theApplicationsEdgesReachTheBridge()": {
+   "duration": "30s",
+   "result": "Failed",
+   "said": [
+    "Expectation failed: await until { run.hasBegun }: the run never began"
+   ]
+  },
+  "ClipboardRunTests/theCardSendsTheDevicesTextWhateverTheSwitchAndAndroidsCopyArrivesOnlyWhereTheRunTakesIt(syncOffered:on:)": {
+   "duration": "30s",
+   "result": "Failed",
+   "said": [
+    "Expectation failed: await until { run.hasBegun }: the run never began",
+    "Expectation failed: await until { run.hasBegun }: the run never began",
+    "Expectation failed: await until { run.hasBegun }: the run never began",
+    "Expectation failed: await until { run.hasBegun }: the run never began"
+   ]
+  },
+  "ClipboardRunTests/theKeysReachAndroidThroughTheKeyboardAndNeverThroughTheBridge()": {
+   "duration": "30s",
+   "result": "Failed",
+   "said": [
+    "Expectation failed: await until { run.hasBegun }: the run never began"
+   ]
+  },
+  "ClipboardRunTests/theResignationNotificationSettlesTheClipboardBeforeTheKeyboardLetsGo()": {
+   "duration": "30s",
+   "result": "Failed",
+   "said": [
+    "Expectation failed: await until { run.hasBegun }: the run never began"
+   ]
+  },
+  "ClipboardRunTests/theRuntimesPauseControllerReachesTheBridgeAtEveryChangeOfWhetherTheGuestCanBeAsked()": {
+   "duration": "30s",
+   "result": "Failed",
+   "said": [
+    "Expectation failed: await until { run.hasBegun }: the run never began"
+   ]
+  },
+  "ClipboardRunTests/theSessionStartsWithTheGuestConnectsAfterBootAndStartsAgainAtARestart()": {
+   "duration": "30s",
+   "result": "Failed",
+   "said": [
+    "Expectation failed: await until { run.hasBegun }: the run never began"
+   ]
+  },
+  "DefaultGuestTests/theFixturesAreTheLoadersBoundsAndTheCoreLimitIsEightAtMost()": {
+   "duration": "0.011s",
+   "result": "Failed",
+   "said": [
+    "Expectation failed: (1...8).map { policy.maximumMiB(vCPUs: $0) } == bounds\n(1...8).map { policy.maximumMiB(vCPUs: $0) } \u2192 [7168, 7168, 7168, 7168, 7168, 7168, 7168, 7168]\nbounds \u2192 [7616, 7616, 7552, 7552, 7488, 7488, 7488, 7488]: limit 8192 MiB"
+   ]
+  },
+  "EdgesBootStartTests/aCrashedToldBootThenARecoveryFromHomeLeavesTheMarkForTheNextNormalStart()": {
+   "duration": "15s",
+   "result": "Failed",
+   "said": [
+    "Expectation failed: await eventually(15) { rig.gate.hasBegun }: the guest's run never began"
+   ]
+  },
+  "EdgesBootStartTests/aDisplayRotationThatAndroidsPowerOffOvertakesRaisesNoAlertAndIsNotAskedAgain()": {
+   "duration": "15s",
+   "result": "Failed",
+   "said": [
+    "Expectation failed: await eventually(15) { rig.gate.hasBegun }: the guest's run never began"
+   ]
+  },
+  "EdgesBootStartTests/aFailureBeforeAndroidsPowerOffKeepsItsNoticeInTheHostedRuntimeToo()": {
+   "duration": "15s",
+   "result": "Failed",
+   "said": [
+    "Expectation failed: await eventually(15) { rig.gate.hasBegun }: the guest's run never began"
+   ]
+  },
+  "EdgesBootStartTests/aLaunchWhoseDisplayIsNotTheLayoutsTellsNothingAndSaysSoAndArmsNothing()": {
+   "duration": "15s",
+   "result": "Failed",
+   "said": [
+    "Expectation failed: await eventually(15) { rig.gate.hasBegun }: the guest's run never began"
+   ]
+  },
+  "EdgesBootStartTests/aPowerRequestThatInitRefusesLeavesTheLiveSessionAsking()": {
+   "duration": "15s",
+   "result": "Failed",
+   "said": [
+    "Expectation failed: await eventually(15) { rig.gate.hasBegun }: the guest's run never began"
+   ]
+  },
+  "EdgesBootStartTests/aRestartInPlaceThatAndroidsPowerOffOvertookAnExchangeOfIsStillToldTheShapeItHeld()": {
+   "duration": "15s",
+   "result": "Failed",
+   "said": [
+    "Expectation failed: await eventually(15) { rig.gate.hasBegun }: the guest's run never began"
+   ]
+  },
+  "EdgesBootStartTests/aRestartInPlaceThatTellsAShapeArmsTheMarkAgainAndOneThatTellsNoneDoesNot()": {
+   "duration": "15s",
+   "result": "Failed",
+   "said": [
+    "Expectation failed: await eventually(15) { rig.gate.hasBegun }: the guest's run never began"
+   ]
+  },
+  "EdgesBootStartTests/aRestartIntoRecoveryCarriesNoShapeAndTheGuestStandsInTheSafeArea()": {
+   "duration": "15s",
+   "result": "Failed",
+   "said": [
+    "Expectation failed: await eventually(15) { rig.gate.hasBegun }: the guest's run never began"
+   ]
+  },
+  "EdgesBootStartTests/aSizeAResizePassesThroughIsNotHandedOnAndTheSizeItEndsAtIs()": {
+   "duration": "15s",
+   "result": "Failed",
+   "said": [
+    "Expectation failed: await eventually(15) { rig.gate.hasBegun }: the guest's run never began"
+   ]
+  },
+  "EdgesBootStartTests/aToldBootThatEndsInACrashLeavesTheMarkAndTheNextProcessTellsNoneOnce()": {
+   "duration": "15s",
+   "result": "Failed",
+   "said": [
+    "Expectation failed: await eventually(15) { rig.gate.hasBegun }: the guest's run never began"
+   ]
+  },
+  "EdgesBootStartTests/aToldBootThatNeverCompletesAndIsRescuedIntoRecoveryLeavesTheMark()": {
+   "duration": "15s",
+   "result": "Failed",
+   "said": [
+    "Expectation failed: await eventually(15) { rig.gate.hasBegun }: the guest's run never began"
+   ]
+  },
+  "EdgesBootStartTests/aToldBootThatPowersOffBeforeAndroidIsUpLeavesTheMark()": {
+   "duration": "15s",
+   "result": "Failed",
+   "said": [
+    "Expectation failed: await eventually(15) { rig.gate.hasBegun }: the guest's run never began"
+   ]
+  },
+  "EdgesBootStartTests/anExchangeThatAndroidsPowerOffOvertakesRaisesNoNoticeAndShrinksNothing()": {
+   "duration": "15s",
+   "result": "Failed",
+   "said": [
+    "Expectation failed: await eventually(15) { rig.gate.hasBegun }: the guest's run never began"
+   ]
+  },
+  "EdgesBootStartTests/anUntoldBootThatCompletesLeavesWhatAnEarlierBootOwes()": {
+   "duration": "15s",
+   "result": "Failed",
+   "said": [
+    "Expectation failed: await eventually(15) { rig.gate.hasBegun }: the guest's run never began"
+   ]
+  },
+  "EdgesBootStartTests/theMarkIsThereWhileTheBootRunsAndAndroidsCompletionClearsIt()": {
+   "duration": "15s",
+   "result": "Failed",
+   "said": [
+    "Expectation failed: await eventually(15) { rig.gate.hasBegun }: the guest's run never began"
+   ]
+  },
+  "EdgesBootStartTests/theNextBootsValueFollowsTheDisplaysSizeAsWellAsTheShapeAndIsMadeOnlyForAReleaseThatTakesIt()": {
+   "duration": "15s",
+   "result": "Failed",
+   "said": [
+    "Expectation failed: await eventually(15) { rig.gate.hasBegun }: the guest's run never began"
+   ]
+  },
+  "JitRunMarkTests/theRealStartKeepsTheEngineItStatedToTheRuntimeUntilTheRunEnds()": {
+   "duration": "20s",
+   "result": "Failed",
+   "said": [
+    "Expectation failed: began: the run never began"
+   ]
+  },
+  "JitStartQuestionTests/aLaunchThatNeverSawADebuggerIsNeverAsked()": {
+   "duration": "8s",
+   "result": "Failed",
+   "said": [
+    "Expectation failed: await until { run.hasBegun }"
+   ]
+  },
+  "JitStartQuestionTests/aLaunchThatStatesItsEngineIsNeverAsked()": {
+   "duration": "8s",
+   "result": "Failed",
+   "said": [
+    "Expectation failed: await until { run.hasBegun }"
+   ]
+  },
+  "JitStartQuestionTests/aProcessThatEndsWhileTheQuestionShowsLeavesTheCardTheStartAnswered(_:)": {
+   "duration": "8s",
+   "result": "Failed",
+   "said": [
+    "Expectation failed: await until { run.hasBegun }",
+    "Expectation failed: await until { run.hasBegun }",
+    "Expectation failed: await until { run.hasBegun }",
+    "Expectation failed: await until { run.hasBegun }"
+   ]
+  },
+  "JitStartQuestionTests/aStartByAPersonWhoTurnedJitOnAsksBeforeTheFilesAreTouchedAndRecordsTheAnswer()": {
+   "duration": "8s",
+   "result": "Failed",
+   "said": [
+    "Expectation failed: await until { run.hasBegun }: the run never began",
+    "Expectation failed: rig.runtime.statedEngine == .gadgets\nrig.runtime.statedEngine \u2192 nil",
+    "Expectation failed: StartRecord.read(at: rig.directory.appendingPathComponent(BugReportAttachments.startRecord))\nrig.directory.appendingPathComponent(BugReportAttachments.startRecord) \u2192 file:///Users/runner/Library/Developer/CoreSimulator/Devices/76F23A9A-4125-41F1-BB30-303F85A79E46/data/Containers/Data/Application/D6EFD816-B75A-403A-893A-DAE36C594894/tmp/19242E7F-12E9-4A2F-B6CA-E09FAE90166D/start.txt"
+   ]
+  },
+  "JitStartQuestionTests/aStartStoppedBeforeItsDecisionShowsNoQuestion()": {
+   "duration": "8s",
+   "result": "Failed",
+   "said": [
+    "Expectation failed: await until { run.hasBegun }"
+   ]
+  },
+  "JitStartQuestionTests/stopAtTheQuestionReleasesTheStartSoThatTheNextOneReachesTheRuntime()": {
+   "duration": "8s",
+   "result": "Failed",
+   "said": [
+    "Expectation failed: await until { run.hasBegun }: the second start never reached the runtime"
+   ]
+  },
+  "JitStartQuestionTests/theAnswerHoldsForTheNextStartOfTheLaunch()": {
+   "duration": "8s",
+   "result": "Failed",
+   "said": [
+    "Expectation failed: await until { run.hasBegun }"
+   ]
+  },
+  "JitStartQuestionTests/theGuestDoesNotBootWhileARequestOfTheDebuggerIsInFlight()": {
+   "duration": "8s",
+   "result": "Failed",
+   "said": [
+    "Expectation failed: await until { run.hasBegun }: the guest never booted after the request was answered",
+    "Expectation failed: rig.runtime.statedEngine == .gadgets\nrig.runtime.statedEngine \u2192 nil: a start that chose to go without JIT booted on it"
+   ]
+  },
+  "LiveMediaGateTests/withTheModesOffAnActiveRunWithAStoredPictureInPictureChoiceWantsNoWindow()": {
+   "duration": "10s",
+   "result": "Failed",
+   "said": [
+    "Expectation failed: await until { rig.runtime.runActive }: the run never started"
+   ]
+  },
+  "LivePortForwardingTests/noOrderingOfFourOperationsLeavesTheRuntimeAndTheSavedForwardsApart()": {
+   "duration": "1m 52s",
+   "result": "Failed",
+   "said": [
+    "Expectation failed: result.failures.isEmpty\nresult.failures \u2192 [\"[hold, delete, delete, cancel]: 1 requests did not complete\"]\nisEmpty \u2192 false: [hold, delete, delete, cancel]: 1 requests did not complete"
+   ]
+  },
+  "LivePortForwardingTests/noOrderingOfThreeHappeningsLeavesTheRuntimeAndTheSavedForwardsApart()": {
+   "duration": "32s",
+   "result": "Passed",
+   "said": []
+  },
+  "LivePortForwardingTests/theLoadersCallsReachTheRealRuntimeAndSaveWhatTheyAreGiven()": {
+   "duration": "0.031s",
+   "result": "Failed",
+   "said": [
+    "Expectation failed: kernarium_runtime_loader_select(1) == 0\nkernarium_runtime_loader_select(1) \u2192 -1: the hosted process loads the Android runtime"
+   ]
+  },
+  "PackagedKernelHostTests/thisBuildNamesTheKernelOfItsOwnRuntime()": {
+   "duration": "0.084s",
+   "result": "Failed",
+   "said": [
+    "Expectation failed: PackagedKernel.release(inFrameworks: Bundle.main.privateFrameworksURL)\nBundle.main.privateFrameworksURL \u2192 Frameworks/ -- file:///Users/runner/Library/Developer/CoreSimulator/Devices/76F23A9A-4125-41F1-BB30-303F85A79E46/data/Containers/Bundle/Application/16BE34A3-C5E9-433D-BC9F-876D397976DE/Andarium.app/: the banner of the embedded runtime framework could not be read"
+   ]
+  },
+  "SpaceRecoveryWindowTests/aGuestThatCouldNotPauseHasItsWindowAgainWhenTheSpaceIsThere()": {
+   "duration": "10s",
+   "result": "Failed",
+   "said": [
+    "Expectation failed: await until { runtime.runActive && window.currentController != nil }: the window was never armed"
+   ]
+  },
+  "SpeechBridgeTests/runtimeOffersSpeechOnlyForCapableReleaseAndFollowsRestartAndPause(offered:)": {
+   "duration": "5s",
+   "result": "Failed",
+   "said": [
+    "Expectation failed: condition()",
+    "Expectation failed: condition()"
+   ]
+  },
+  "StartHandoverTests/aLaunchThatAsksForTheJitWhereTheBuildHasNoneStatesTheGadgetsAndAsksNoDebugger()": {
+   "duration": "8s",
+   "result": "Failed",
+   "said": [
+    "Expectation failed: await until { run.hasBegun }: the run never began",
+    "Expectation failed: rig.runtime.statedEngine == .gadgets\nrig.runtime.statedEngine \u2192 nil"
+   ]
+  },
+  "StartHandoverTests/aLaunchThatKeepsTheGadgetsStatesThemToTheRuntimeBeforeItRuns()": {
+   "duration": "8s",
+   "result": "Failed",
+   "said": [
+    "Expectation failed: await until { run.hasBegun }: the run never began",
+    "Expectation failed: rig.runtime.statedEngine == .gadgets\nrig.runtime.statedEngine \u2192 nil"
+   ]
+  },
+  "StartHandoverTests/aLaunchThatLeavesTheEngineOpenStatesTheGadgetsWhenNothingIsPrepared()": {
+   "duration": "8s",
+   "result": "Failed",
+   "said": [
+    "Expectation failed: await until { run.hasBegun }: the run never began",
+    "Expectation failed: rig.runtime.statedEngine == .gadgets\nrig.runtime.statedEngine \u2192 nil",
+    "Expectation failed: rig.runtime.statedEngine?.statement == 2\nrig.runtime.statedEngine?.statement \u2192 nil"
+   ]
+  },
+  "StartHandoverTests/aStartThatReachesTheRuntimeBehindTheScreenBootsAtTheReturn()": {
+   "duration": "8s",
+   "result": "Failed",
+   "said": [
+    "Expectation failed: await until { run.hasBegun }: the return never let the boot go"
+   ]
+  },
+  "StartHandoverTests/whereTheJitIsNotOfferedARequiredJitStatesTheGadgetsAndSaysWhy()": {
+   "duration": "8s",
+   "result": "Failed",
+   "said": [
+    "Expectation failed: await until { run.hasBegun }: the run never began",
+    "Expectation failed: rig.runtime.statedEngine == .gadgets\nrig.runtime.statedEngine \u2192 nil"
+   ]
+  }
+ }
+}

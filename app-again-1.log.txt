@@ -1,0 +1,45 @@
+IOSurfaceClientSetSurfaceNotify failed e00002c7
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+✔ Test run with 1 test in 1 suite passed after 44.551 seconds.
+...
+Andarium: port forwarding handed over (2 forwards, 0 not accepted, 0 to settle, 0 of the runtime's not removed)
+Andarium: port forwarding handed over (2 forwards, 0 not accepted, 0 to settle, 0 of the runtime's not removed)
+Andarium: port forwarding handed over (2 forwards, 0 not accepted, 0 to settle, 0 of the runtime's not removed)
+Andarium: port forwarding handed over (2 forwards, 0 not accepted, 0 to settle, 0 of the runtime's not removed)
+Andarium: port forwarding handed over (2 forwards, 0 not accepted, 0 to settle, 0 of the runtime's not removed)
+Andarium: port forwarding handed over (2 forwards, 0 not accepted, 0 to settle, 0 of the runtime's not removed)
+Andarium: port forwarding handed over (2 forwards, 0 not accepted, 0 to settle, 0 of the runtime's not removed)
+Andarium: port forwarding handed over (2 forwards, 0 not accepted, 0 to settle, 0 of the runtime's not removed)
+Andarium: port forwarding handed over (2 forwards, 0 not accepted, 0 to settle, 0 of the runtime's not removed)
+Andarium: port forwarding handed over (2 forwards, 0 not accepted, 0 to settle, 0 of the runtime's not removed)
+Andarium: port forwarding handed over (2 forwards, 0 not accepted, 0 to settle, 0 of the runtime's not removed)
+Andarium: port forwarding handed over (2 forwards, 0 not accepted, 0 to settle, 0 of the runtime's not removed)
+Andarium: port forwarding handed over (2 forwards, 0 not accepted, 0 to settle, 0 of the runtime's not removed)
+Andarium: port forwarding handed over (2 forwards, 0 not accepted, 0 to settle, 0 of the runtime's not removed)
+Andarium: port forwarding handed over (2 forwards, 0 not accepted, 0 to settle, 0 of the runtime's not removed)
+Andarium: port forwarding handed over (2 forwards, 0 not accepted, 0 to settle, 0 of the runtime's not removed)
+Andarium: port forwarding handed over (2 forwards, 0 not accepted, 0 to settle, 0 of the runtime's not removed)
+Andarium: port forwarding handed over (2 forwards, 0 not accepted, 0 to settle, 0 of the runtime's not removed)
+Andarium: port forwarding handed over (2 forwards, 0 not accepted, 0 to settle, 0 of the runtime's not removed)
+Andarium: port forwarding handed over (2 forwards, 0 not accepted, 0 to settle, 0 of the runtime's not removed)
+Andarium: port forwarding handed over (2 forwards, 0 not accepted, 0 to settle, 0 of the runtime's not removed)
+Andarium: port forwarding handed over (2 forwards, 0 not accepted, 0 to settle, 0 of the runtime's not removed)
+Andarium: port forwarding handed over (2 forwards, 0 not accepted, 0 to settle, 0 of the runtime's not removed)
+Andarium: orderings: 3038 sequences of up to 3 over 15 happenings in 44.536132416 s
+✔ Test noOrderingOfThreeHappeningsLeavesTheRuntimeAndTheSavedForwardsApart() passed after 44.538 seconds.
+✔ Suite LivePortForwardingTests passed after 44.544 seconds.
+✔ Test run with 1 test in 1 suite passed after 44.551 seconds.
+2026-12-24 22:23:33.505 xcodebuild[64427:841009] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.2 (24B91016s), error = invalidDigitCount(91016).
+2026-12-24 22:23:33.505 xcodebuild[64427:841009] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.2 (24B91016s), error = invalidDigitCount(91016).
+2026-12-24 22:23:33.512 xcodebuild[64427:841009] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.2 (24B91016s), error = invalidDigitCount(91016).
+2026-12-24 22:23:34.119 xcodebuild[64427:841009] [MT] IDETestOperationsObserverDebug: 72.045 elapsed -- Testing started completed.
+2026-12-24 22:23:34.119 xcodebuild[64427:841009] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-24 22:23:34.120 xcodebuild[64427:841009] [MT] IDETestOperationsObserverDebug: 72.045 sec, +72.045 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/oneUI-for-IOS/oneUI-for-IOS/out/again-1.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started

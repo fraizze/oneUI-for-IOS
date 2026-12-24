@@ -1,0 +1,5 @@
+...
+0.008242 seconds: Version 27.2 (Build 24B91016s)
+0.019616667 seconds: vibrates: false
+0.717953625 seconds: voices: 68, 49 languages
+1.030310417 seconds: vibrates, asked while the voices are listed: false

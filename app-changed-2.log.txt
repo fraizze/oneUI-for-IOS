@@ -1,0 +1,44 @@
+IOSurfaceClientSetSurfaceNotify failed e00002c7
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.012) seconds
+...
+/Runtimes/iOS%2027.2.simruntime/Contents/Resources/RuntimeRoot/private/var/Managed%20Preferences/kCFPreferencesCurrentUser/com.apple.CoreMotion.plist, NSUnderlyingError=0x1086eb1b0 {Error Domain=NSPOSIXErrorDomain Code=2 "No such file or directory"}}}
+Andarium: compass: magnetic-north frame not read, motion permission not read: offered false
+2026-12-24 21:00:24.645858+0000 Andarium[7114:267865] [] <<<< FigCaptureSourceSimulator >>>> signalled err=-12784 at <>:236
+2026-12-24 21:00:24.646255+0000 Andarium[7114:267865] [] <<<< FigCaptureSourceSimulator >>>> signalled err=-12784 at <>:236
+2026-12-24 21:00:24.646727+0000 Andarium[7114:267865] [] <<<< FigCaptureSourceSimulator >>>> signalled err=-12784 at <>:236
+2026-12-24 21:00:24.647064+0000 Andarium[7114:267865] [] <<<< FigCaptureSourceSimulator >>>> signalled err=-12784 at <>:236
+2026-12-24 21:00:24.650988+0000 Andarium[7114:267865] [] <<<< FormatDescription >>>> signalled err=-12710 at <>:990
+2026-12-24 21:00:24.651437+0000 Andarium[7114:267865] [] (Fig) signalled err=-12710 at <>:645
+2026-12-24 21:00:24.651804+0000 Andarium[7114:267865] [] <<<< FormatDescription >>>> signalled err=-12710 at <>:990
+2026-12-24 21:00:24.651900+0000 Andarium[7114:267865] [] (Fig) signalled err=-12710 at <>:645
+2026-12-24 21:00:24.652054+0000 Andarium[7114:267865] [] <<<< FormatDescription >>>> signalled err=-12710 at <>:990
+2026-12-24 21:00:24.720653+0000 Andarium[7114:267865] [] (Fig) signalled err=-12710 at <>:645
+2026-12-24 21:00:24.721042+0000 Andarium[7114:267865] [] <<<< FigCaptureSourceSimulator >>>> signalled err=-12784 at <>:236
+2026-12-24 21:00:24.721289+0000 Andarium[7114:267865] [] <<<< FigCaptureSourceSimulator >>>> signalled err=-12784 at <>:236
+2026-12-24 21:00:24.721387+0000 Andarium[7114:267865] [] <<<< FigCaptureSourceSimulator >>>> signalled err=-12784 at <>:236
+2026-12-24 21:00:24.721462+0000 Andarium[7114:267865] [] <<<< FigCaptureSourceSimulator >>>> signalled err=-12784 at <>:236
+2026-12-24 21:00:25.256056+0000 Andarium[7114:267865] [SwiftUI] Adding 'CornerProbeView' as a subview of UIHostingController.view is not supported and may result in a broken view hierarchy. Add your view above UIHostingController.view in a common superview or insert it into your SwiftUI content in a UIViewRepresentable instead.
+IOSurfaceClientSetSurfaceNotify failed e00002c7
+2026-12-24 21:00:27.011242+0000 Andarium[7114:267865] [XPCErrors] non-launching port is incompatible with service identifier "com.apple.PointerUI.pointeruid.default-service"
+Andarium: application active
+objc[7114]: Class UIAccessibilityLoaderWebShared is implemented in both /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.91016.19.OG09ue/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x10da04310) and /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.91016.19.OG09ue/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x10dacc398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+Test Suite 'Selected tests' started at 2026-12-24 21:00:34.620.
+Test Suite 'AndariumTests.xctest' started at 2026-12-24 21:00:34.625.
+Test Suite 'AndariumTests.xctest' passed at 2026-12-24 21:00:34.626.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Test Suite 'Selected tests' passed at 2026-12-24 21:00:34.632.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.012) seconds
+2026-12-24 21:00:35.006 xcodebuild[6789:266893] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.2 (24B91016s), error = invalidDigitCount(91016).
+2026-12-24 21:00:35.008 xcodebuild[6789:266893] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.2 (24B91016s), error = invalidDigitCount(91016).
+2026-12-24 21:00:35.322 xcodebuild[6789:266893] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.2 (24B91016s), error = invalidDigitCount(91016).
+2026-12-24 21:00:35.746 xcodebuild[6789:266893] [MT] IDETestOperationsObserverDebug: 29.766 elapsed -- Testing started completed.
+2026-12-24 21:00:35.747 xcodebuild[6789:266893] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-24 21:00:35.747 xcodebuild[6789:266893] [MT] IDETestOperationsObserverDebug: 29.766 sec, +29.766 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/oneUI-for-IOS/oneUI-for-IOS/out/changed-2.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started

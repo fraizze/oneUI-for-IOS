@@ -1,0 +1,41 @@
+...
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Xcode/Agents/XCTRunner.app/PkgInfo /Users/runner/work/oneUI-for-IOS/oneUI-for-IOS/out/derived-ours/Build/Products/Debug-iphonesimulator/AndariumUITests-Runner.app
+
+CodeSign /Users/runner/work/oneUI-for-IOS/oneUI-for-IOS/out/derived-ours/Build/Products/Debug-iphonesimulator/AndariumUITests-Runner.app/PlugIns/AndariumUITests.xctest (in target 'AndariumUITests' from project 'Andarium')
+    cd /Users/runner/work/oneUI-for-IOS/oneUI-for-IOS/ios/source/Andarium
+    
+    Signing Identity:     "Sign to Run Locally"
+    
+    /usr/bin/codesign --force --sign - --timestamp\=none --generate-entitlement-der --strip-disallowed-xattrs /Users/runner/work/oneUI-for-IOS/oneUI-for-IOS/out/derived-ours/Build/Products/Debug-iphonesimulator/AndariumUITests-Runner.app/PlugIns/AndariumUITests.xctest
+
+CodeSign /Users/runner/work/oneUI-for-IOS/oneUI-for-IOS/out/derived-ours/Build/Products/Debug-iphonesimulator/AndariumUITests-Runner.app (in target 'AndariumUITests' from project 'Andarium')
+    cd /Users/runner/work/oneUI-for-IOS/oneUI-for-IOS/ios/source/Andarium
+    
+    Signing Identity:     "Sign to Run Locally"
+    
+    /usr/bin/codesign --force --sign - --timestamp\=none --generate-entitlement-der --strip-disallowed-xattrs /Users/runner/work/oneUI-for-IOS/oneUI-for-IOS/out/derived-ours/Build/Products/Debug-iphonesimulator/AndariumUITests-Runner.app
+/Users/runner/work/oneUI-for-IOS/oneUI-for-IOS/out/derived-ours/Build/Products/Debug-iphonesimulator/AndariumUITests-Runner.app: replacing existing signature
+
+RegisterExecutionPolicyException /Users/runner/work/oneUI-for-IOS/oneUI-for-IOS/out/derived-ours/Build/Products/Debug-iphonesimulator/AndariumUITests-Runner.app/PlugIns/AndariumUITests.xctest (in target 'AndariumUITests' from project 'Andarium')
+    cd /Users/runner/work/oneUI-for-IOS/oneUI-for-IOS/ios/source/Andarium
+    builtin-RegisterExecutionPolicyException /Users/runner/work/oneUI-for-IOS/oneUI-for-IOS/out/derived-ours/Build/Products/Debug-iphonesimulator/AndariumUITests-Runner.app/PlugIns/AndariumUITests.xctest
+
+Touch /Users/runner/work/oneUI-for-IOS/oneUI-for-IOS/out/derived-ours/Build/Products/Debug-iphonesimulator/AndariumUITests-Runner.app/PlugIns/AndariumUITests.xctest (in target 'AndariumUITests' from project 'Andarium')
+    cd /Users/runner/work/oneUI-for-IOS/oneUI-for-IOS/ios/source/Andarium
+    /usr/bin/touch -c /Users/runner/work/oneUI-for-IOS/oneUI-for-IOS/out/derived-ours/Build/Products/Debug-iphonesimulator/AndariumUITests-Runner.app/PlugIns/AndariumUITests.xctest
+
+PruneExplicitPrecompiledModules /Users/runner/work/oneUI-for-IOS/oneUI-for-IOS/out/derived-ours/Build/Intermediates.noindex/ExplicitPrecompiledModules
+
+PruneExplicitPrecompiledModules /Users/runner/work/oneUI-for-IOS/oneUI-for-IOS/out/derived-ours/SDKExplicitPrecompiledModules
+
+PruneExplicitPrecompiledModules /Users/runner/work/oneUI-for-IOS/oneUI-for-IOS/out/derived-ours/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
+
+note: Run script build phase 'Check Mac run location' will be run during every build because the option to run the script phase "Based on dependency analysis" is unchecked. (in target 'Andarium' from project 'Andarium')
+note: Run script build phase 'Embed KosmicKrisp (device only)' will be run during every build because the option to run the script phase "Based on dependency analysis" is unchecked. (in target 'Andarium' from project 'Andarium')
+note: Run script build phase 'Embed Lavapipe (Simulator only)' will be run during every build because the option to run the script phase "Based on dependency analysis" is unchecked. (in target 'Andarium' from project 'Andarium')
+note: Run script build phase 'Check developer artwork inputs' will be run during every build because the option to run the script phase "Based on dependency analysis" is unchecked. (in target 'Andarium' from project 'Andarium')
+note: Run script build phase 'Embed UmlArm64Aot (when packaged)' will be run during every build because the option to run the script phase "Based on dependency analysis" is unchecked. (in target 'Andarium' from project 'Andarium')
+note: Run script build phase 'Check document pickers' will be run during every build because the option to run the script phase "Based on dependency analysis" is unchecked. (in target 'Andarium' from project 'Andarium')
+note: Run script build phase 'Check embedded artifacts' will be run during every build because the option to run the script phase "Based on dependency analysis" is unchecked. (in target 'Andarium' from project 'Andarium')
+** TEST BUILD SUCCEEDED **
+

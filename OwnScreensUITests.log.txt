@@ -1,0 +1,52 @@
+2026-12-24 20:19:29.973 xcodebuild[1963:11140] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-24 20:20:26.280 xcodebuild[1963:11140] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+/Users/runner/work/oneUI-for-IOS/oneUI-for-IOS/ios/source/Andarium/AndariumPreviewUITests/OwnScreensUITests.swift:99: error: -[AndariumPreviewUITests.OwnScreensUITests testTheDisplaySheetWithItsDensitiesAndOrientations] : Failed to tap "display-save" Button: No matches found for Elements matching predicate '"display-save" IN identifiers' from input {(
+Test Case '-[AndariumPreviewUITests.OwnScreensUITests testTheDisplaySheetWithItsDensitiesAndOrientations]' failed (43.065 seconds).
+2026-12-24 20:21:10.287 xcodebuild[1963:11140] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Suite 'OwnScreensUITests' failed at 2026-12-24 20:21:37.276.
+	 Executed 3 tests, with 1 failure (0 unexpected) in 131.468 (131.517) seconds
+Test Suite 'AndariumPreviewUITests.xctest' failed at 2026-12-24 20:21:37.283.
+	 Executed 3 tests, with 1 failure (0 unexpected) in 131.468 (131.525) seconds
+Test Suite 'Selected tests' failed at 2026-12-24 20:21:37.284.
+	 Executed 3 tests, with 1 failure (0 unexpected) in 131.468 (131.527) seconds
+...
+    t =    23.29s Find the "settings-performance-report" Button
+    t =    24.83s Added attachment named '9-reglages'
+    t =    24.89s Tap "settings-performance-report" Button
+    t =    24.89s     Wait for com.imxieyi.AndariumPreview to idle
+    t =    24.91s     Find the "settings-performance-report" Button
+    t =    25.09s     Check for interrupting elements affecting "settings-performance-report" Button
+    t =    25.34s         Wait for com.apple.springboard to idle
+    t =    25.46s     Synthesize event
+    t =    25.80s     Wait for com.imxieyi.AndariumPreview to idle
+    t =    26.15s Waiting 10.0s for "performance-measure" Button to exist
+    t =    27.20s     Checking `Expect predicate `existsNoRetry == 1` for object "performance-measure" Button`
+    t =    27.20s         Checking existence of `"performance-measure" Button`
+    t =    28.67s Added attachment named '10-bilan'
+    t =    28.68s Tear Down
+Test Case '-[AndariumPreviewUITests.OwnScreensUITests testThePerformanceReport]' passed (29.061 seconds).
+Test Suite 'OwnScreensUITests' failed at 2026-12-24 20:21:37.276.
+	 Executed 3 tests, with 1 failure (0 unexpected) in 131.468 (131.517) seconds
+Test Suite 'AndariumPreviewUITests.xctest' failed at 2026-12-24 20:21:37.283.
+	 Executed 3 tests, with 1 failure (0 unexpected) in 131.468 (131.525) seconds
+Test Suite 'Selected tests' failed at 2026-12-24 20:21:37.284.
+	 Executed 3 tests, with 1 failure (0 unexpected) in 131.468 (131.527) seconds
+2026-12-24 20:21:38.009 xcodebuild[1963:11140] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.2 (24B91016s), error = invalidDigitCount(91016).
+2026-12-24 20:21:38.010 xcodebuild[1963:11140] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.2 (24B91016s), error = invalidDigitCount(91016).
+2026-12-24 20:21:38.013 xcodebuild[1963:11140] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.2 (24B91016s), error = invalidDigitCount(91016).
+2026-12-24 20:21:38.178 xcodebuild[1963:11140] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.2 (24B91016s), error = invalidDigitCount(91016).
+2026-12-24 20:21:38.178 xcodebuild[1963:11140] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.2 (24B91016s), error = invalidDigitCount(91016).
+2026-12-24 20:21:38.184 xcodebuild[1963:11140] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.2 (24B91016s), error = invalidDigitCount(91016).
+2026-12-24 20:23:21.658 xcodebuild[1963:11140] [MT] IDETestOperationsObserverDebug: 368.609 elapsed -- Testing started completed.
+2026-12-24 20:23:21.658 xcodebuild[1963:11140] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-24 20:23:21.658 xcodebuild[1963:11140] [MT] IDETestOperationsObserverDebug: 368.612 sec, +368.612 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/oneUI-for-IOS/oneUI-for-IOS/OwnScreensUITests.xcresult
+
+Failing tests:
+	OwnScreensUITests.testTheDisplaySheetWithItsDensitiesAndOrientations()
+
+** TEST FAILED **
+
+Testing started

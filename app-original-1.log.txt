@@ -1,0 +1,211 @@
+IOSurfaceClientSetSurfaceNotify failed e00002c7
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.003) seconds
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.020) seconds
+✘ Test aNormalRunAsksOnceAtEachBootThatCompletesAndAgainAfterEachRestartOfTheGuest() recorded an issue at AudioHardeningRuntimeTests.swift:149:13: Expectation failed: await until { run.hasBegun }
+✘ Test aNormalRunAsksOnceAtEachBootThatCompletesAndAgainAfterEachRestartOfTheGuest() failed after 30.286 seconds with 1 issue.
+✘ Test everyBackgroundSettingAsksAtTheBootThatCompletes() recorded an issue at AudioHardeningRuntimeTests.swift:149:13: Expectation failed: await until { run.hasBegun }
+✘ Test everyBackgroundSettingAsksAtTheBootThatCompletes() failed after 30.050 seconds with 1 issue.
+✘ Test aGuestThatRefusedTheCommandIsAskedAgainWithinTheBoot() recorded an issue at AudioHardeningRuntimeTests.swift:149:13: Expectation failed: await until { run.hasBegun }
+✘ Test aGuestThatRefusedTheCommandIsAskedAgainWithinTheBoot() failed after 30.055 seconds with 1 issue.
+✘ Test anExceptionOnStderrIsNotSuccessWhateverTheStatus() recorded an issue at AudioHardeningRuntimeTests.swift:149:13: Expectation failed: await until { run.hasBegun }
+✘ Test anExceptionOnStderrIsNotSuccessWhateverTheStatus() failed after 30.031 seconds with 1 issue.
+✘ Test aRecoveryStartAsksNothingUntilItsRebootBootsAndroidInTheSameRun() recorded an issue at AudioHardeningRuntimeTests.swift:149:13: Expectation failed: await until { run.hasBegun }
+✘ Test aRecoveryStartAsksNothingUntilItsRebootBootsAndroidInTheSameRun() failed after 30.026 seconds with 1 issue.
+✘ Test aFrameworkRestartWithoutANewKernelAsksAgainAtTheCompletionThatFollowsIt() recorded an issue at AudioHardeningRuntimeTests.swift:149:13: Expectation failed: await until { run.hasBegun }
+✘ Test aFrameworkRestartWithoutANewKernelAsksAgainAtTheCompletionThatFollowsIt() failed after 30.036 seconds with 1 issue.
+✘ Test aGuestTheHostHoldsStillIsAskedAtItsResumeAndNotBefore() recorded an issue at AudioHardeningRuntimeTests.swift:149:13: Expectation failed: await until { run.hasBegun }
+✘ Test aGuestTheHostHoldsStillIsAskedAtItsResumeAndNotBefore() failed after 30.064 seconds with 1 issue.
+✘ Test aBootThatCompletesWhileTheGuestIsHeldAsksAtTheResume() recorded an issue at AudioHardeningRuntimeTests.swift:149:13: Expectation failed: await until { run.hasBegun }
+✘ Test aBootThatCompletesWhileTheGuestIsHeldAsksAtTheResume() failed after 30.059 seconds with 1 issue.
+✘ Test theCommandDoesNotWaitForTheMainActorAtTheBootsCompletion() recorded an issue at AudioHardeningRuntimeTests.swift:149:13: Expectation failed: await until { run.hasBegun }
+✘ Test theCommandDoesNotWaitForTheMainActorAtTheBootsCompletion() failed after 30.037 seconds with 1 issue.
+✘ Test aRunThatEndsStopsTheAttemptsAndTheNextRunStartsClean() recorded an issue at AudioHardeningRuntimeTests.swift:149:13: Expectation failed: await until { run.hasBegun }
+✘ Test aRunThatEndsStopsTheAttemptsAndTheNextRunStartsClean() failed after 30.022 seconds with 1 issue.
+✘ Suite AudioHardeningRuntimeTests failed after 300.681 seconds with 10 issues.
+✘ Test aRunThatStatesThePeriodPrintsWhileItGoesOnAndOnceMoreAtItsEnd() recorded an issue at BluetoothReportConsoleTests.swift:279:13: Expectation failed: await until { run.hasBegun }
+✘ Test aRunThatStatesThePeriodPrintsWhileItGoesOnAndOnceMoreAtItsEnd() failed after 8.033 seconds with 1 issue.
+✘ Test aLaunchThatStatesNoPeriodRunsWithoutALoopOrALine() recorded an issue at BluetoothReportConsoleTests.swift:319:13: Expectation failed: await until { run.hasBegun }
+✘ Test aLaunchThatStatesNoPeriodRunsWithoutALoopOrALine() failed after 8.020 seconds with 1 issue.
+✘ Test aRecoveryRunHasNoLoopAndPrintsNothingAtItsEnd() recorded an issue at BluetoothReportConsoleTests.swift:341:13: Expectation failed: await until { run.hasBegun }
+✘ Test aRecoveryRunHasNoLoopAndPrintsNothingAtItsEnd() failed after 8.022 seconds with 1 issue.
+✘ Suite BluetoothReportConsoleTests failed after 24.077 seconds with 3 issues.
+✘ Test theRuntimePlansTheReserveOfThisHostsCameras() recorded an issue at CameraTests.swift:675:9: Expectation failed: plan.exact
+✘ Test theRuntimePlansTheReserveOfThisHostsCameras() recorded an issue at CameraTests.swift:676:9: Expectation failed: plan.policy.graphicsMemoryMiB(forMemory: 2048, vCPUs: 1, cameraLive: true) == 534 - 281
+✘ Test theRuntimePlansTheReserveOfThisHostsCameras() recorded an issue at CameraTests.swift:680:9: Expectation failed: kernarium_runtime_loader_plan_camera_reserve_mib(534, "/nonexistent/Camera", 1, &exact) == 281
+✘ Test theRuntimePlansTheReserveOfThisHostsCameras() recorded an issue at CameraTests.swift:681:9: Expectation failed: exact == 1
+✘ Test theRuntimePlansTheReserveOfThisHostsCameras() recorded an issue at CameraTests.swift:684:9: Expectation failed: kernarium_runtime_loader_plan_camera_reserve_mib(534, nil, 1, &exact) == 0
+✘ Test theRuntimePlansTheReserveOfThisHostsCameras() recorded an issue at CameraTests.swift:685:9: Expectation failed: exact == 1
+✘ Test theRuntimePlansTheReserveOfThisHostsCameras() failed after 0.181 seconds with 6 issues.
+✘ Suite CameraFlowTests failed after 0.181 seconds with 6 issues.
+✘ Test aRunWithTheCapabilityHasABridgeAndAPasteControlAndNoGateInFrontOfTheKeys() recorded an issue at ClipboardRunTests.swift:92:13: Expectation failed: await until { run.hasBegun }
+✘ Test aRunWithTheCapabilityHasABridgeAndAPasteControlAndNoGateInFrontOfTheKeys() failed after 30.055 seconds with 1 issue.
+✘ Test theCardSendsTheDevicesTextWhateverTheSwitchAndAndroidsCopyArrivesOnlyWhereTheRunTakesIt(syncOffered:on:) recorded an issue with 2 arguments syncOffered → false, on → false at ClipboardRunTests.swift:92:13: Expectation failed: await until { run.hasBegun }
+✘ Test theCardSendsTheDevicesTextWhateverTheSwitchAndAndroidsCopyArrivesOnlyWhereTheRunTakesIt(syncOffered:on:) recorded an issue with 2 arguments syncOffered → false, on → true at ClipboardRunTests.swift:92:13: Expectation failed: await until { run.hasBegun }
+✘ Test theCardSendsTheDevicesTextWhateverTheSwitchAndAndroidsCopyArrivesOnlyWhereTheRunTakesIt(syncOffered:on:) recorded an issue with 2 arguments syncOffered → true, on → false at ClipboardRunTests.swift:92:13: Expectation failed: await until { run.hasBegun }
+✘ Test theCardSendsTheDevicesTextWhateverTheSwitchAndAndroidsCopyArrivesOnlyWhereTheRunTakesIt(syncOffered:on:) recorded an issue with 2 arguments syncOffered → true, on → true at ClipboardRunTests.swift:92:13: Expectation failed: await until { run.hasBegun }
+​✘ Test theCardSendsTheDevicesTextWhateverTheSwitchAndAndroidsCopyArrivesOnlyWhereTheRunTakesIt(syncOffered:on:) with 4 test cases failed after 120.215 seconds with 4 issues.
+✘ Test aSwitchChangedDuringARunChangesNothingUntilTheNextStart(first:) recorded an issue with 1 argument first → false at ClipboardRunTests.swift:92:13: Expectation failed: await until { run.hasBegun }
+✘ Test aSwitchChangedDuringARunChangesNothingUntilTheNextStart(first:) recorded an issue with 1 argument first → true at ClipboardRunTests.swift:92:13: Expectation failed: await until { run.hasBegun }
+​✘ Test aSwitchChangedDuringARunChangesNothingUntilTheNextStart(first:) with 2 test cases failed after 60.090 seconds with 2 issues.
+✘ Test aReleaseThatDoesNotOfferTheClipboardGivesTheRunNoneEvenWithTheSwitchStored() recorded an issue at ClipboardRunTests.swift:92:13: Expectation failed: await until { run.hasBegun }
+✘ Test aReleaseThatDoesNotOfferTheClipboardGivesTheRunNoneEvenWithTheSwitchStored() failed after 30.060 seconds with 1 issue.
+✘ Test theKeysReachAndroidThroughTheKeyboardAndNeverThroughTheBridge() recorded an issue at ClipboardRunTests.swift:92:13: Expectation failed: await until { run.hasBegun }
+✘ Test theKeysReachAndroidThroughTheKeyboardAndNeverThroughTheBridge() failed after 30.049 seconds with 1 issue.
+✘ Test theResignationNotificationSettlesTheClipboardBeforeTheKeyboardLetsGo() recorded an issue at ClipboardRunTests.swift:92:13: Expectation failed: await until { run.hasBegun }
+✘ Test theResignationNotificationSettlesTheClipboardBeforeTheKeyboardLetsGo() failed after 30.040 seconds with 1 issue.
+✘ Test aRefusedPasteAndAConfirmedTapEachShowOneNoticeAndTheEndOfTheRunShowsNone() recorded an issue at ClipboardRunTests.swift:92:13: Expectation failed: await until { run.hasBegun }
+✘ Test aRefusedPasteAndAConfirmedTapEachShowOneNoticeAndTheEndOfTheRunShowsNone() failed after 30.034 seconds with 1 issue.
+✘ Test theSessionStartsWithTheGuestConnectsAfterBootAndStartsAgainAtARestart() recorded an issue at ClipboardRunTests.swift:92:13: Expectation failed: await until { run.hasBegun }
+✘ Test theSessionStartsWithTheGuestConnectsAfterBootAndStartsAgainAtARestart() failed after 30.026 seconds with 1 issue.
+✘ Test anAndroidClipFromBeforeTheFirstConnectionIsWrittenWhenTheDeviceHasNotCopiedSinceTheStart() recorded an issue at ClipboardRunTests.swift:92:13: Expectation failed: await until { run.hasBegun }
+✘ Test anAndroidClipFromBeforeTheFirstConnectionIsWrittenWhenTheDeviceHasNotCopiedSinceTheStart() failed after 30.025 seconds with 1 issue.
+✘ Test anAndroidClipFromBeforeTheFirstConnectionOfARestartedGuestIsWrittenToo() recorded an issue at ClipboardRunTests.swift:92:13: Expectation failed: await until { run.hasBegun }
+✘ Test anAndroidClipFromBeforeTheFirstConnectionOfARestartedGuestIsWrittenToo() failed after 30.026 seconds with 1 issue.
+✘ Test aCopyOnTheDeviceAfterTheStartOfTheGuestSurvivesAnOlderAndroidClip() recorded an issue at ClipboardRunTests.swift:92:13: Expectation failed: await until { run.hasBegun }
+✘ Test aCopyOnTheDeviceAfterTheStartOfTheGuestSurvivesAnOlderAndroidClip() failed after 30.022 seconds with 1 issue.
+✘ Test aCopyOnTheDeviceAfterARestartOfTheGuestSurvivesAnOlderAndroidClip() recorded an issue at ClipboardRunTests.swift:92:13: Expectation failed: await until { run.hasBegun }
+✘ Test aCopyOnTheDeviceAfterARestartOfTheGuestSurvivesAnOlderAndroidClip() failed after 30.025 seconds with 1 issue.
+✘ Test theApplicationsEdgesReachTheBridge() recorded an issue at ClipboardRunTests.swift:92:13: Expectation failed: await until { run.hasBegun }
+✘ Test theApplicationsEdgesReachTheBridge() failed after 30.018 seconds with 1 issue.
+✘ Test theRuntimesPauseControllerReachesTheBridgeAtEveryChangeOfWhetherTheGuestCanBeAsked() recorded an issue at ClipboardRunTests.swift:92:13: Expectation failed: await until { run.hasBegun }
+✘ Test theRuntimesPauseControllerReachesTheBridgeAtEveryChangeOfWhetherTheGuestCanBeAsked() failed after 30.041 seconds with 1 issue.
+✘ Suite ClipboardRunTests failed after 540.735 seconds with 18 issues.
+✘ Test aToldBootThatEndsInACrashLeavesTheMarkAndTheNextProcessTellsNoneOnce() recorded an issue at EdgesBootStartTests.swift:458:13: Expectation failed: await eventually(15) { rig.gate.hasBegun }
+✘ Test aToldBootThatEndsInACrashLeavesTheMarkAndTheNextProcessTellsNoneOnce() failed after 15.072 seconds with 1 issue.
+✘ Test aToldBootThatPowersOffBeforeAndroidIsUpLeavesTheMark() recorded an issue at EdgesBootStartTests.swift:458:13: Expectation failed: await eventually(15) { rig.gate.hasBegun }
+✘ Test aToldBootThatPowersOffBeforeAndroidIsUpLeavesTheMark() failed after 15.055 seconds with 1 issue.
+✘ Test theMarkIsThereWhileTheBootRunsAndAndroidsCompletionClearsIt() recorded an issue at EdgesBootStartTests.swift:458:13: Expectation failed: await eventually(15) { rig.gate.hasBegun }
+✘ Test theMarkIsThereWhileTheBootRunsAndAndroidsCompletionClearsIt() failed after 15.038 seconds with 1 issue.
+✘ Test aRestartInPlaceThatTellsAShapeArmsTheMarkAgainAndOneThatTellsNoneDoesNot() recorded an issue at EdgesBootStartTests.swift:458:13: Expectation failed: await eventually(15) { rig.gate.hasBegun }
+✘ Test aRestartInPlaceThatTellsAShapeArmsTheMarkAgainAndOneThatTellsNoneDoesNot() failed after 15.043 seconds with 1 issue.
+✘ Test aLaunchWhoseDisplayIsNotTheLayoutsTellsNothingAndSaysSoAndArmsNothing() recorded an issue at EdgesBootStartTests.swift:458:13: Expectation failed: await eventually(15) { rig.gate.hasBegun }
+✘ Test aLaunchWhoseDisplayIsNotTheLayoutsTellsNothingAndSaysSoAndArmsNothing() failed after 15.050 seconds with 1 issue.
+✘ Test aRestartIntoRecoveryCarriesNoShapeAndTheGuestStandsInTheSafeArea() recorded an issue at EdgesBootStartTests.swift:458:13: Expectation failed: await eventually(15) { rig.gate.hasBegun }
+✘ Test aRestartIntoRecoveryCarriesNoShapeAndTheGuestStandsInTheSafeArea() failed after 15.049 seconds with 1 issue.
+✘ Test theNextBootsValueFollowsTheDisplaysSizeAsWellAsTheShapeAndIsMadeOnlyForAReleaseThatTakesIt() recorded an issue at EdgesBootStartTests.swift:458:13: Expectation failed: await eventually(15) { rig.gate.hasBegun }
+✘ Test theNextBootsValueFollowsTheDisplaysSizeAsWellAsTheShapeAndIsMadeOnlyForAReleaseThatTakesIt() failed after 15.028 seconds with 1 issue.
+✘ Test aCrashedToldBootThenARecoveryFromHomeLeavesTheMarkForTheNextNormalStart() recorded an issue at EdgesBootStartTests.swift:458:13: Expectation failed: await eventually(15) { rig.gate.hasBegun }
+✘ Test aCrashedToldBootThenARecoveryFromHomeLeavesTheMarkForTheNextNormalStart() failed after 15.045 seconds with 1 issue.
+✘ Test aToldBootThatNeverCompletesAndIsRescuedIntoRecoveryLeavesTheMark() recorded an issue at EdgesBootStartTests.swift:458:13: Expectation failed: await eventually(15) { rig.gate.hasBegun }
+✘ Test aToldBootThatNeverCompletesAndIsRescuedIntoRecoveryLeavesTheMark() failed after 15.035 seconds with 1 issue.
+✘ Test anUntoldBootThatCompletesLeavesWhatAnEarlierBootOwes() recorded an issue at EdgesBootStartTests.swift:458:13: Expectation failed: await eventually(15) { rig.gate.hasBegun }
+✘ Test anUntoldBootThatCompletesLeavesWhatAnEarlierBootOwes() failed after 15.061 seconds with 1 issue.
+✘ Test aSizeAResizePassesThroughIsNotHandedOnAndTheSizeItEndsAtIs() recorded an issue at EdgesBootStartTests.swift:458:13: Expectation failed: await eventually(15) { rig.gate.hasBegun }
+✘ Test aSizeAResizePassesThroughIsNotHandedOnAndTheSizeItEndsAtIs() failed after 15.024 seconds with 1 issue.
+✘ Test anExchangeThatAndroidsPowerOffOvertakesRaisesNoNoticeAndShrinksNothing() recorded an issue at EdgesBootStartTests.swift:458:13: Expectation failed: await eventually(15) { rig.gate.hasBegun }
+✘ Test anExchangeThatAndroidsPowerOffOvertakesRaisesNoNoticeAndShrinksNothing() failed after 15.023 seconds with 1 issue.
+✘ Test aRestartInPlaceThatAndroidsPowerOffOvertookAnExchangeOfIsStillToldTheShapeItHeld() recorded an issue at EdgesBootStartTests.swift:458:13: Expectation failed: await eventually(15) { rig.gate.hasBegun }
+✘ Test aRestartInPlaceThatAndroidsPowerOffOvertookAnExchangeOfIsStillToldTheShapeItHeld() failed after 15.027 seconds with 1 issue.
+✘ Test aDisplayRotationThatAndroidsPowerOffOvertakesRaisesNoAlertAndIsNotAskedAgain() recorded an issue at EdgesBootStartTests.swift:458:13: Expectation failed: await eventually(15) { rig.gate.hasBegun }
+✘ Test aDisplayRotationThatAndroidsPowerOffOvertakesRaisesNoAlertAndIsNotAskedAgain() failed after 15.030 seconds with 1 issue.
+✘ Test aPowerRequestThatInitRefusesLeavesTheLiveSessionAsking() recorded an issue at EdgesBootStartTests.swift:458:13: Expectation failed: await eventually(15) { rig.gate.hasBegun }
+✘ Test aPowerRequestThatInitRefusesLeavesTheLiveSessionAsking() failed after 15.039 seconds with 1 issue.
+✘ Test aFailureBeforeAndroidsPowerOffKeepsItsNoticeInTheHostedRuntimeToo() recorded an issue at EdgesBootStartTests.swift:458:13: Expectation failed: await eventually(15) { rig.gate.hasBegun }
+✘ Test aFailureBeforeAndroidsPowerOffKeepsItsNoticeInTheHostedRuntimeToo() failed after 15.041 seconds with 1 issue.
+✘ Suite EdgesBootStartTests failed after 240.672 seconds with 16 issues.
+✘ Test theRealStartKeepsTheEngineItStatedToTheRuntimeUntilTheRunEnds() recorded an issue at JitRunMarkTests.swift:199:13: Expectation failed: began
+✘ Test theRealStartKeepsTheEngineItStatedToTheRuntimeUntilTheRunEnds() failed after 20.034 seconds with 1 issue.
+✘ Suite JitRunMarkTests failed after 20.034 seconds with 1 issue.
+✘ Test aStartByAPersonWhoTurnedJitOnAsksBeforeTheFilesAreTouchedAndRecordsTheAnswer() recorded an issue at JitStartQuestionTests.swift:141:9: Expectation failed: await until { run.hasBegun }
+✘ Test aStartByAPersonWhoTurnedJitOnAsksBeforeTheFilesAreTouchedAndRecordsTheAnswer() recorded an issue at JitStartQuestionTests.swift:142:9: Expectation failed: rig.runtime.statedEngine == .gadgets
+✘ Test aStartByAPersonWhoTurnedJitOnAsksBeforeTheFilesAreTouchedAndRecordsTheAnswer() recorded an issue at JitStartQuestionTests.swift:143:26: Expectation failed: StartRecord.read(at: rig.directory.appendingPathComponent(BugReportAttachments.startRecord))
+✘ Test aStartByAPersonWhoTurnedJitOnAsksBeforeTheFilesAreTouchedAndRecordsTheAnswer() failed after 8.399 seconds with 3 issues.
+✘ Test theAnswerHoldsForTheNextStartOfTheLaunch() recorded an issue at JitStartQuestionTests.swift:162:13: Expectation failed: await until { run.hasBegun }
+✘ Test theAnswerHoldsForTheNextStartOfTheLaunch() failed after 8.062 seconds with 1 issue.
+✘ Test aLaunchThatStatesItsEngineIsNeverAsked() recorded an issue at JitStartQuestionTests.swift:217:13: Expectation failed: await until { run.hasBegun }
+✘ Test aLaunchThatStatesItsEngineIsNeverAsked() failed after 8.043 seconds with 1 issue.
+✘ Test aLaunchThatNeverSawADebuggerIsNeverAsked() recorded an issue at JitStartQuestionTests.swift:234:13: Expectation failed: await until { run.hasBegun }
+✘ Test aLaunchThatNeverSawADebuggerIsNeverAsked() failed after 8.035 seconds with 1 issue.
+✘ Test stopAtTheQuestionReleasesTheStartSoThatTheNextOneReachesTheRuntime() recorded an issue at JitStartQuestionTests.swift:271:9: Expectation failed: await until { run.hasBegun }
+✘ Test stopAtTheQuestionReleasesTheStartSoThatTheNextOneReachesTheRuntime() failed after 8.088 seconds with 1 issue.
+✘ Test aStartStoppedBeforeItsDecisionShowsNoQuestion() recorded an issue at JitStartQuestionTests.swift:300:9: Expectation failed: await until { run.hasBegun }
+✘ Test aStartStoppedBeforeItsDecisionShowsNoQuestion() failed after 8.462 seconds with 1 issue.
+✘ Test aProcessThatEndsWhileTheQuestionShowsLeavesTheCardTheStartAnswered(_:) recorded an issue with 1 argument answer → .tryRootAgain at JitStartQuestionTests.swift:421:9: Expectation failed: await until { run.hasBegun }
+✘ Test aProcessThatEndsWhileTheQuestionShowsLeavesTheCardTheStartAnswered(_:) recorded an issue with 1 argument answer → .startInSafeMode at JitStartQuestionTests.swift:421:9: Expectation failed: await until { run.hasBegun }
+✘ Test aProcessThatEndsWhileTheQuestionShowsLeavesTheCardTheStartAnswered(_:) recorded an issue with 1 argument answer → .startWithoutRoot at JitStartQuestionTests.swift:421:9: Expectation failed: await until { run.hasBegun }
+✘ Test aProcessThatEndsWhileTheQuestionShowsLeavesTheCardTheStartAnswered(_:) recorded an issue with 1 argument answer → .reinstallMagiskApp at JitStartQuestionTests.swift:421:9: Expectation failed: await until { run.hasBegun }
+​✘ Test aProcessThatEndsWhileTheQuestionShowsLeavesTheCardTheStartAnswered(_:) with 4 test cases failed after 32.302 seconds with 4 issues.
+↳ /// after the failed one, and the stopped start's card is still there. The
+✘ Test theGuestDoesNotBootWhileARequestOfTheDebuggerIsInFlight() recorded an issue at JitStartQuestionTests.swift:590:9: Expectation failed: await until { run.hasBegun }
+✘ Test theGuestDoesNotBootWhileARequestOfTheDebuggerIsInFlight() recorded an issue at JitStartQuestionTests.swift:591:9: Expectation failed: rig.runtime.statedEngine == .gadgets
+✘ Test theGuestDoesNotBootWhileARequestOfTheDebuggerIsInFlight() failed after 8.509 seconds with 2 issues.
+✘ Suite JitStartQuestionTests failed after 89.907 seconds with 14 issues.
+✘ Test withTheModesOffAnActiveRunWithAStoredPictureInPictureChoiceWantsNoWindow() recorded an issue at LiveMediaGateTests.swift:202:13: Expectation failed: await until { rig.runtime.runActive }
+✘ Test withTheModesOffAnActiveRunWithAStoredPictureInPictureChoiceWantsNoWindow() failed after 10.035 seconds with 1 issue.
+✘ Suite LiveMediaGateTests failed after 10.039 seconds with 1 issue.
+✘ Test theLoadersCallsReachTheRealRuntimeAndSaveWhatTheyAreGiven() recorded an issue at LivePortForwardingTests.swift:1250:13: Expectation failed: kernarium_runtime_loader_select(1) == 0
+✘ Test theLoadersCallsReachTheRealRuntimeAndSaveWhatTheyAreGiven() failed after 0.031 seconds with 1 issue.
+✘ Test noOrderingOfFourOperationsLeavesTheRuntimeAndTheSavedForwardsApart() recorded an issue at LivePortForwardingTests.swift:1686:9: Expectation failed: result.failures.isEmpty
+✘ Test noOrderingOfFourOperationsLeavesTheRuntimeAndTheSavedForwardsApart() failed after 112.173 seconds with 1 issue.
+✘ Suite LivePortForwardingTests failed after 144.381 seconds with 2 issues.
+✘ Test theFixturesAreTheLoadersBoundsAndTheCoreLimitIsEightAtMost() recorded an issue at LiveTests.swift:422:13: Expectation failed: (1...8).map { policy.maximumMiB(vCPUs: $0) } == bounds
+✘ Test theFixturesAreTheLoadersBoundsAndTheCoreLimitIsEightAtMost() failed after 0.011 seconds with 1 issue.
+✘ Suite DefaultGuestTests failed after 0.012 seconds with 1 issue.
+✘ Test thisBuildNamesTheKernelOfItsOwnRuntime() recorded an issue at PackagedKernelHostTests.swift:61:27: Expectation failed: PackagedKernel.release(inFrameworks: Bundle.main.privateFrameworksURL)
+✘ Test thisBuildNamesTheKernelOfItsOwnRuntime() failed after 0.084 seconds with 1 issue.
+✘ Suite PackagedKernelHostTests failed after 0.090 seconds with 1 issue.
+✘ Test aGuestThatCouldNotPauseHasItsWindowAgainWhenTheSpaceIsThere() recorded an issue at SpaceRecoveryWindowTests.swift:74:13: Expectation failed: await until { runtime.runActive && window.currentController != nil }
+✘ Test aGuestThatCouldNotPauseHasItsWindowAgainWhenTheSpaceIsThere() failed after 10.139 seconds with 1 issue.
+✘ Suite SpaceRecoveryWindowTests failed after 10.142 seconds with 1 issue.
+✘ Test runtimeOffersSpeechOnlyForCapableReleaseAndFollowsRestartAndPause(offered:) recorded an issue with 1 argument offered → false at SpeechBridgeTests.swift:431:13: Expectation failed: condition()
+✘ Test runtimeOffersSpeechOnlyForCapableReleaseAndFollowsRestartAndPause(offered:) recorded an issue with 1 argument offered → true at SpeechBridgeTests.swift:431:13: Expectation failed: condition()
+​✘ Test runtimeOffersSpeechOnlyForCapableReleaseAndFollowsRestartAndPause(offered:) with 2 test cases failed after 10.053 seconds with 2 issues.
+✘ Suite SpeechBridgeTests failed after 10.053 seconds with 2 issues.
+✘ Test aStartThatReachesTheRuntimeBehindTheScreenBootsAtTheReturn() recorded an issue at StartHandoverTests.swift:148:9: Expectation failed: await until { run.hasBegun }
+✘ Test aStartThatReachesTheRuntimeBehindTheScreenBootsAtTheReturn() failed after 8.876 seconds with 1 issue.
+✘ Test aLaunchThatKeepsTheGadgetsStatesThemToTheRuntimeBeforeItRuns() recorded an issue at StartHandoverTests.swift:198:9: Expectation failed: await until { run.hasBegun }
+✘ Test aLaunchThatKeepsTheGadgetsStatesThemToTheRuntimeBeforeItRuns() recorded an issue at StartHandoverTests.swift:199:9: Expectation failed: rig.runtime.statedEngine == .gadgets
+✘ Test aLaunchThatKeepsTheGadgetsStatesThemToTheRuntimeBeforeItRuns() failed after 8.042 seconds with 2 issues.
+✘ Test aLaunchThatLeavesTheEngineOpenStatesTheGadgetsWhenNothingIsPrepared() recorded an issue at StartHandoverTests.swift:222:9: Expectation failed: await until { run.hasBegun }
+✘ Test aLaunchThatLeavesTheEngineOpenStatesTheGadgetsWhenNothingIsPrepared() recorded an issue at StartHandoverTests.swift:223:9: Expectation failed: rig.runtime.statedEngine == .gadgets
+✘ Test aLaunchThatLeavesTheEngineOpenStatesTheGadgetsWhenNothingIsPrepared() recorded an issue at StartHandoverTests.swift:224:9: Expectation failed: rig.runtime.statedEngine?.statement == 2
+✘ Test aLaunchThatLeavesTheEngineOpenStatesTheGadgetsWhenNothingIsPrepared() failed after 8.075 seconds with 3 issues.
+✘ Test whereTheJitIsNotOfferedARequiredJitStatesTheGadgetsAndSaysWhy() recorded an issue at StartHandoverTests.swift:248:9: Expectation failed: await until { run.hasBegun }
+✘ Test whereTheJitIsNotOfferedARequiredJitStatesTheGadgetsAndSaysWhy() recorded an issue at StartHandoverTests.swift:249:9: Expectation failed: rig.runtime.statedEngine == .gadgets
+✘ Test whereTheJitIsNotOfferedARequiredJitStatesTheGadgetsAndSaysWhy() failed after 8.041 seconds with 2 issues.
+✘ Test aLaunchThatAsksForTheJitWhereTheBuildHasNoneStatesTheGadgetsAndAsksNoDebugger() recorded an issue at StartHandoverTests.swift:283:9: Expectation failed: await until { run.hasBegun }
+✘ Test aLaunchThatAsksForTheJitWhereTheBuildHasNoneStatesTheGadgetsAndAsksNoDebugger() recorded an issue at StartHandoverTests.swift:284:9: Expectation failed: rig.runtime.statedEngine == .gadgets
+✘ Test aLaunchThatAsksForTheJitWhereTheBuildHasNoneStatesTheGadgetsAndAsksNoDebugger() failed after 8.036 seconds with 2 issues.
+✘ Suite StartHandoverTests failed after 41.087 seconds with 10 issues.
+✘ Test run with 66 tests in 14 suites failed after 1432.218 seconds with 86 issues.
+...
+	EdgesBootStartTests.anUntoldBootThatCompletesLeavesWhatAnEarlierBootOwes()
+	EdgesBootStartTests.aSizeAResizePassesThroughIsNotHandedOnAndTheSizeItEndsAtIs()
+	EdgesBootStartTests.anExchangeThatAndroidsPowerOffOvertakesRaisesNoNoticeAndShrinksNothing()
+	EdgesBootStartTests.aRestartInPlaceThatAndroidsPowerOffOvertookAnExchangeOfIsStillToldTheShapeItHeld()
+	EdgesBootStartTests.aDisplayRotationThatAndroidsPowerOffOvertakesRaisesNoAlertAndIsNotAskedAgain()
+	EdgesBootStartTests.aPowerRequestThatInitRefusesLeavesTheLiveSessionAsking()
+	EdgesBootStartTests.aFailureBeforeAndroidsPowerOffKeepsItsNoticeInTheHostedRuntimeToo()
+	JitRunMarkTests.theRealStartKeepsTheEngineItStatedToTheRuntimeUntilTheRunEnds()
+	JitStartQuestionTests.aStartByAPersonWhoTurnedJitOnAsksBeforeTheFilesAreTouchedAndRecordsTheAnswer()
+	JitStartQuestionTests.aStartByAPersonWhoTurnedJitOnAsksBeforeTheFilesAreTouchedAndRecordsTheAnswer()
+	JitStartQuestionTests.aStartByAPersonWhoTurnedJitOnAsksBeforeTheFilesAreTouchedAndRecordsTheAnswer()
+	JitStartQuestionTests.theAnswerHoldsForTheNextStartOfTheLaunch()
+	JitStartQuestionTests.aLaunchThatStatesItsEngineIsNeverAsked()
+	JitStartQuestionTests.aLaunchThatNeverSawADebuggerIsNeverAsked()
+	JitStartQuestionTests.stopAtTheQuestionReleasesTheStartSoThatTheNextOneReachesTheRuntime()
+	JitStartQuestionTests.aStartStoppedBeforeItsDecisionShowsNoQuestion()
+	-[JitStartQuestionTests aProcessThatEndsWhileTheQuestionShowsLeavesTheCardTheStartAnswered(_:)]
+	JitStartQuestionTests.theGuestDoesNotBootWhileARequestOfTheDebuggerIsInFlight()
+	JitStartQuestionTests.theGuestDoesNotBootWhileARequestOfTheDebuggerIsInFlight()
+	LiveMediaGateTests.withTheModesOffAnActiveRunWithAStoredPictureInPictureChoiceWantsNoWindow()
+	LivePortForwardingTests.theLoadersCallsReachTheRealRuntimeAndSaveWhatTheyAreGiven()
+	LivePortForwardingTests.noOrderingOfFourOperationsLeavesTheRuntimeAndTheSavedForwardsApart()
+	DefaultGuestTests.theFixturesAreTheLoadersBoundsAndTheCoreLimitIsEightAtMost()
+	PackagedKernelHostTests.thisBuildNamesTheKernelOfItsOwnRuntime()
+	SpaceRecoveryWindowTests.aGuestThatCouldNotPauseHasItsWindowAgainWhenTheSpaceIsThere()
+	-[SpeechBridgeTests runtimeOffersSpeechOnlyForCapableReleaseAndFollowsRestartAndPause(offered:)]
+	StartHandoverTests.aStartThatReachesTheRuntimeBehindTheScreenBootsAtTheReturn()
+	StartHandoverTests.aLaunchThatKeepsTheGadgetsStatesThemToTheRuntimeBeforeItRuns()
+	StartHandoverTests.aLaunchThatKeepsTheGadgetsStatesThemToTheRuntimeBeforeItRuns()
+	StartHandoverTests.aLaunchThatLeavesTheEngineOpenStatesTheGadgetsWhenNothingIsPrepared()
+	StartHandoverTests.aLaunchThatLeavesTheEngineOpenStatesTheGadgetsWhenNothingIsPrepared()
+	StartHandoverTests.aLaunchThatLeavesTheEngineOpenStatesTheGadgetsWhenNothingIsPrepared()
+	StartHandoverTests.whereTheJitIsNotOfferedARequiredJitStatesTheGadgetsAndSaysWhy()
+	StartHandoverTests.whereTheJitIsNotOfferedARequiredJitStatesTheGadgetsAndSaysWhy()
+	StartHandoverTests.aLaunchThatAsksForTheJitWhereTheBuildHasNoneStatesTheGadgetsAndAsksNoDebugger()
+	StartHandoverTests.aLaunchThatAsksForTheJitWhereTheBuildHasNoneStatesTheGadgetsAndAsksNoDebugger()
+
+** TEST EXECUTE FAILED **
+
+Testing started
