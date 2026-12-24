@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
-// Modified for Orbe, 2026-12-22: the refresh rate and the profiles.
+// Modified for oneUI for iOS, 2026-12-24: the refresh rate, the profiles, the density, the orientation, the performance
+// report and the prepared code's switch.
 
 import AndariumCore
 import GuestHostCore
@@ -762,18 +763,22 @@ final class AppModel {
     var showStatsToKeep: Bool? { statsDecidedByLaunch ? nil : session.showStats }
     // AOT: Android's system libraries run from the code translated from them
     // ahead of time, at every start, in a build that carries the translated-code
-    // framework. There is no switch.
+    // framework, unless the person turned them off (Home's Prepared code).
     /// This build carries the translated-code framework (what Acknowledgements
     /// reads, `Acknowledgements.carries`).
     var translatedLibrariesAvailable = false
     /// An automation launch keeps the libraries out of its starts
     /// (`ANDARIUM_AOT=0`, `TranslatedLibrariesLaunch`); nothing else does.
     var translatedLibrariesKeptOut = false
+    /// Home's "Use the prepared code". On is the default. Kept for the install
+    /// (`PreparedCodePreference`).
+    var preparedCodeOn = true
     /// What a start does about the translated libraries, for the runtime's boot
     /// request and the start record. Both engines use them, so the engine the
     /// start runs on is no part of it.
     func translatedLibrariesStart() -> TranslatedLibrariesStart {
-        TranslatedLibrariesStart(buildCarries: translatedLibrariesAvailable, keptOut: translatedLibrariesKeptOut)
+        TranslatedLibrariesStart(
+            buildCarries: translatedLibrariesAvailable, keptOut: translatedLibrariesKeptOut || !preparedCodeOn)
     }
     // JIT (Home's JIT row): the guest runs on the JIT engine when a debugger
     // the person attached (StikDebug) has prepared the executable memory. It
@@ -1111,6 +1116,8 @@ final class AppModel {
     /// each restart of the guest in place. nil before the first start.
     @ObservationIgnored var bootRecord: BootRecordBinding?
     @ObservationIgnored var startTimeline: StartTimeline?
+    /// The measurements of how Android runs on this device (Settings' performance report).
+    let performance = PerformanceReports()
     /// The time the boot screen counts a start by, in seconds: a monotonic
     /// reading that does not run while the guest is held (a background span, a
     /// pause for space). A runtime supplies its pause-aware clock; a test
@@ -1585,6 +1592,23 @@ final class AppModel {
     /// What is kept of the two across launches; nil where the launch decided.
     var thirtyFramesToKeep: Bool? { refreshRateDecidedByLaunch ? nil : thirtyFramesOn }
     var presetToKeep: StartPreset? { refreshRateDecidedByLaunch ? nil : pickedPreset }
+    /// How large Android draws things from the next start, and which way up it
+    /// starts. Kept for the install (`DisplayDensityPreference`,
+    /// `GuestOrientationPreference`).
+    var density = DisplayDensity.standard
+    var guestOrientation = GuestOrientation.auto
+    /// The settings the person saved as their own profile; nil until they do.
+    /// Kept for the install (`OwnPresetPreference`).
+    var ownPreset: OwnPreset?
+    /// Whether these three are the person's, and so are kept: a harness's
+    /// launch decides them for its run alone.
+    var keepsOwnSettings: Bool { !refreshRateDecidedByLaunch }
+    /// The display's shorter side in points, which the densities on offer
+    /// follow; nil until Home has read the window.
+    var displayShorterSide: Double? { displayPoints.map { Double(min($0.width, $0.height)) } }
+    /// The density the next start has: the chosen one, as this display offers
+    /// it.
+    var shownDensity: DisplayDensity { density.shown(points: displayShorterSide) }
     /// The rate as it was chosen, whatever the display can show.
     var chosenRefreshRate: RefreshRate {
         RefreshRate.chosen(highRefreshOn: highRefreshOn, heldToThirty: thirtyFramesOn)
@@ -1632,11 +1656,61 @@ final class AppModel {
         setRefreshRate(new.rate)
         pickedPreset = preset
     }
+    /// The settings of the next start as a profile of the person's own holds
+    /// them; nil without a guest.
+    var settingsAsOwnPreset: OwnPreset? {
+        guard let guest else { return nil }
+        return OwnPreset(
+            cores: guest.cores, memoryMiB: guest.memoryMiB, scale: resolution, rate: chosenRefreshRate,
+            density: density, orientation: guestOrientation)
+    }
+    /// Whether the settings in force are those of the person's own profile. A
+    /// profile of the application's with the same values is the one ticked
+    /// where it is the one that was picked.
+    var ownPresetInForce: Bool {
+        guard let own = ownPreset?.admitted(on: host), let now = settingsAsOwnPreset else { return false }
+        let choices = resolutionChoices
+        guard own.cores == now.cores, own.memoryMiB == now.memoryMiB,
+              choices.index(nearest: own.scale) == choices.index(nearest: now.scale), own.rate == now.rate,
+              own.density == now.density, own.orientation == now.orientation
+        else { return false }
+        return pickedPreset == nil || presetInForce != pickedPreset
+    }
+    /// Saves the settings in force as the person's own profile, in place of the
+    /// one they had.
+    func saveOwnPreset() {
+        guard let now = settingsAsOwnPreset else { return }
+        ownPreset = now
+        pickedPreset = nil
+    }
+    func removeOwnPreset() { ownPreset = nil }
+    /// Applies the person's own profile for the next start. The storage, and
+    /// everything in it, is not touched.
+    func applyOwnPreset() {
+        guard let own = ownPreset?.admitted(on: host), var changed = guest else { return }
+        changed.cores = own.cores
+        changed.memoryMiB = own.memoryMiB
+        guest = changed
+        chooseResolution(own.scale)
+        setRefreshRate(own.rate)
+        density = own.density
+        guestOrientation = own.orientation
+        pickedPreset = nil
+    }
+    /// What the settings in force may make unstable or slow (`StartCaution`).
+    var startCautions: [StartCaution] {
+        guard let guest else { return [] }
+        let layout = resolutionLayout
+        return StartCaution.list(
+            guest: guest, host: host, pixels: layout.map { $0.width * $0.height }, rate: refreshRate,
+            heldBytes: guest.usedBytes)
+    }
     /// What the start that is about to run tells Android, given whether it asks
     /// for the 120 Hz display at the size it boots at.
     func startWords(asksForHighRefresh: Bool) -> [String] {
         StartFolder.words(
-            preset: presetInForce, rate: chosenRefreshRate.shown(highRefreshOffered: asksForHighRefresh))
+            preset: presetInForce, rate: chosenRefreshRate.shown(highRefreshOffered: asksForHighRefresh),
+            orientation: guestOrientation)
     }
 
     /// What this run's display is: the runtime granted the 120 Hz display, or
@@ -1644,6 +1718,7 @@ final class AppModel {
     /// whatever the start asked).
     func runStarted(withHighRefresh granted: Bool) {
         runHasHighRefresh = granted
+        if !granted { performance.runBegan() }
         // The runtime runs the guest now: the root choices the start made stand.
         rootBeforeStart = nil
     }

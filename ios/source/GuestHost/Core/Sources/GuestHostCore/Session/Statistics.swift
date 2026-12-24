@@ -1,4 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
+//
+// Modified for oneUI for iOS, 2026-12-23: the frames offered and the graphics refusals are read too.
 
 import Foundation
 
@@ -25,11 +27,18 @@ public struct StatsSample: Equatable, Sendable {
     /// against it; both 0 while there is no budget.
     public var gpuMemoryBudgetBytes: UInt64
     public var gpuMemoryUsedBytes: UInt64
+    /// Frames the guest offered since the display was made: with the ones that
+    /// reached the screen, how many it drew for nothing.
+    public var offeredFrames: UInt64
+    /// How many times the guest was told that the host's GPU had no room for
+    /// it, since the display was made.
+    public var graphicsRefusals: UInt64
 
     public init(
         bootIndex: UInt32, processorCount: UInt32, timestampNanoseconds: UInt64,
         processorTimeNanoseconds: UInt64, presentedFrames: UInt64, ramBytes: UInt64 = 0,
-        ramHeldBytes: UInt64 = 0, gpuMemoryBudgetBytes: UInt64 = 0, gpuMemoryUsedBytes: UInt64 = 0
+        ramHeldBytes: UInt64 = 0, gpuMemoryBudgetBytes: UInt64 = 0, gpuMemoryUsedBytes: UInt64 = 0,
+        offeredFrames: UInt64 = 0, graphicsRefusals: UInt64 = 0
     ) {
         self.bootIndex = bootIndex
         self.processorCount = processorCount
@@ -40,6 +49,8 @@ public struct StatsSample: Equatable, Sendable {
         self.ramHeldBytes = ramHeldBytes
         self.gpuMemoryBudgetBytes = gpuMemoryBudgetBytes
         self.gpuMemoryUsedBytes = gpuMemoryUsedBytes
+        self.offeredFrames = offeredFrames
+        self.graphicsRefusals = graphicsRefusals
     }
 }
 

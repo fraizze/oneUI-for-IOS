@@ -13,7 +13,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Fermez Andarium, puis ouvrez-le depuis StikDebug avec le script universel."
+            "value" : "Fermez Orbe, puis ouvrez-le depuis StikDebug avec le script universel."
           }
         },
         "ja" : {
@@ -573,7 +573,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Le processeur ou la mémoire a changé. Fermez Andarium, puis ouvrez-le depuis StikDebug."
+            "value" : "Le processeur ou la mémoire a changé. Fermez Orbe, puis ouvrez-le depuis StikDebug."
           }
         },
         "ja" : {
@@ -608,7 +608,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Cette copie d’Andarium ne peut pas utiliser le JIT."
+            "value" : "Cette copie d’Orbe ne peut pas utiliser le JIT."
           }
         },
         "ja" : {
@@ -643,7 +643,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pour utiliser le JIT, ouvrez Andarium depuis StikDebug."
+            "value" : "Pour utiliser le JIT, ouvrez Orbe depuis StikDebug."
           }
         },
         "ja" : {

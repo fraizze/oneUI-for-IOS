@@ -1,5 +1,5 @@
-oneUI for iOS 1.1 (formerly Orbe) - unofficial, modified version of Andarium 1.3 (20)
-Changes made in December 2026.
+oneUI for iOS 1.2 (formerly Orbe) - independent project based on Andarium / Kernarium
+Unofficial, modified version of Andarium 1.3 (20). Changes made in December 2026.
 
 Andarium and Kernarium are Copyright their authors (https://github.com/imxieyi/Kernarium) and licensed under
 the GNU General Public License, version 2 or (at your option) any later version. Their Android-tree code is
@@ -8,7 +8,12 @@ under the Apache License 2.0. This version is not published, reviewed or support
 What is different from the original app:
 - the "product" partition of the Android disk: a home screen, a settings hub, two quick settings tiles,
   resource overlays (colours, shapes, text), a wallpaper and system properties, all original works made for
-  this version and licensed under the Apache License 2.0;
+  this version and licensed under the Apache License 2.0; and Android's own keyboard, compiled ahead by
+  Android's own compiler;
+- the description of that disk as a release of its own (release-manifest.json), so that the app moves the
+  data of an earlier version to it;
+- the code prepared ahead of time (UmlArm64Aot.framework): the original's files, and more of Android's own files
+  translated by Kernarium's own tool (tools/aot). Each keeps its licence; the texts are under Acknowledgements;
 - the app's name, identifier, build number and icon;
 - French texts, and the notes on this version under Info > What's New;
 - the addresses for updates and feedback were removed, because those of the original are not for this version.

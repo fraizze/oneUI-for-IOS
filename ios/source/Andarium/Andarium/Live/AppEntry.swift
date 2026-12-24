@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
-// Modified for Orbe, 2026-12-22: restores the 30 Hz choice and the profile.
+// Modified for oneUI for iOS, 2026-12-23: restores the 30 Hz choice, the profile, the density, the orientation, the person's own profile and the prepared code's switch.
 
 import AndariumCore
 import Foundation
@@ -361,6 +361,10 @@ struct AppEntry {
         // harness's launch, which states neither, starts with none.
         model.thirtyFramesOn = ThirtyFramesPreference().launch(automated: !refresh.keepsChanges)
         model.pickedPreset = StartPresetPreference().launch(automated: !refresh.keepsChanges)
+        model.density = DisplayDensityPreference().launch(automated: !refresh.keepsChanges)
+        model.guestOrientation = GuestOrientationPreference().launch(automated: !refresh.keepsChanges)
+        model.ownPreset = OwnPresetPreference().launch(automated: !refresh.keepsChanges)
+        model.preparedCodeOn = PreparedCodePreference().launch(automated: !refresh.keepsChanges)
         model.refreshRateDecidedByLaunch = !refresh.keepsChanges
         // The translated libraries run wherever the build carries the
         // translated-code framework (what Acknowledgements reads); only a

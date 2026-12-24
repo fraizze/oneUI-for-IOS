@@ -1,4 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
+//
+// Modified for oneUI for iOS, 2026-12-23: the frames offered and the graphics refusals are read too.
 
 import Foundation
 import GuestHostCore
@@ -83,7 +85,8 @@ struct GuestReadings {
             timestampNanoseconds: reading.timestamp_ns, processorTimeNanoseconds: reading.processor_time_ns,
             presentedFrames: reading.presented_frames, ramBytes: reading.memory_bytes,
             ramHeldBytes: reading.memory_held_bytes, gpuMemoryBudgetBytes: reading.gpu_memory_budget_bytes,
-            gpuMemoryUsedBytes: reading.gpu_memory_used_bytes
+            gpuMemoryUsedBytes: reading.gpu_memory_used_bytes, offeredFrames: reading.offered_frames,
+            graphicsRefusals: reading.gpu_memory_refusals
         )
     }
 

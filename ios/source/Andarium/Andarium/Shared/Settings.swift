@@ -1,4 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
+//
+// Modified for oneUI for iOS, 2026-12-23: the performance report.
 
 import AndariumCore
 import SwiftUI
@@ -35,6 +37,8 @@ struct SessionSettingsSheet: View {
     @State private var addToHomeOpen = false
     /// The Port forwarding page is pushed.
     @State private var portForwardingOpen = false
+    /// The performance report is pushed.
+    @State private var performanceOpen = false
 
     init(large: Bool, voiceOver: Bool = false) {
         self.voiceOver = voiceOver
@@ -74,6 +78,13 @@ struct SessionSettingsSheet: View {
                     oldAppsOpen = true
                 }
                 .task {
+                    // A measurement ended: Settings came back to show it.
+                    guard model.performance.opensReport else { return }
+                    model.performance.opensReport = false
+                    detent = .large
+                    performanceOpen = true
+                }
+                .task {
                     guard model.sessionPreset.portForwardPage, model.offersPortForwarding else { return }
                     try? await Task.sleep(for: .milliseconds(400))
                     portForwardingOpen = true
@@ -100,6 +111,7 @@ struct SessionSettingsSheet: View {
             }
             .navigationDestination(isPresented: $oldAppsOpen) { OldAppsPage() }
             .navigationDestination(isPresented: $portForwardingOpen) { PortForwardingPage() }
+            .navigationDestination(isPresented: $performanceOpen) { PerformanceReportPage() }
             .navigationDestination(isPresented: $addToHomeOpen) {
                 AddToHomeScreenPage(query: model.sessionPreset.addToHomeQuery ?? "")
             }
@@ -590,6 +602,7 @@ struct SessionSettingsSheet: View {
             Toggle(isOn: $session.showStats.animation(.snappy)) {
                 rowLabel("Show on screen", symbol: "rectangle.topthird.inset.filled")
             }
+            if normalSession { PerformanceReportRow { performanceOpen = true } }
         }
         .id("stats")
     }

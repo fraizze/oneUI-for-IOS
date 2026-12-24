@@ -1,16 +1,17 @@
-Changes made for Orbe to the sources of Andarium 1.3 (tag andarium-1.3), 22 December 2026. GPL-2.0-or-later.
-The translation catalogs (.xcstrings) are left out: they only gain French and the new texts of ios/fr/new-texts.json.
+Changes made for oneUI for iOS (first named Orbe) to the sources of Andarium 1.3 (tag andarium-1.3), 22 to 24 December 2026.
+GPL-2.0-or-later. The translation catalogs (.xcstrings) are left out: they only gain French and the new texts of
+ios/fr/new-texts.json.
 
 diff --git a/Andarium/Andarium/Live/AppEntry.swift b/Andarium/Andarium/Live/AppEntry.swift
 --- a/Andarium/Andarium/Live/AppEntry.swift
 +++ b/Andarium/Andarium/Live/AppEntry.swift
 @@ -1,4 +1,5 @@
  // SPDX-License-Identifier: GPL-2.0-or-later
-+// Modified for Orbe, 2026-12-22: restores the 30 Hz choice and the profile.
++// Modified for oneUI for iOS, 2026-12-23: restores the 30 Hz choice, the profile, the density, the orientation, the person's own profile and the prepared code's switch.
  
  import AndariumCore
  import Foundation
-@@ -356,6 +357,11 @@
+@@ -356,6 +357,15 @@
              stated: HighRefreshLaunch.stated(in: environment))
          model.highRefreshOn = refresh.isOn
          model.highRefreshDecidedByLaunch = !refresh.keepsChanges
@@ -18,11 +19,15 @@ diff --git a/Andarium/Andarium/Live/AppEntry.swift b/Andarium/Andarium/Live/AppE
 +        // harness's launch, which states neither, starts with none.
 +        model.thirtyFramesOn = ThirtyFramesPreference().launch(automated: !refresh.keepsChanges)
 +        model.pickedPreset = StartPresetPreference().launch(automated: !refresh.keepsChanges)
++        model.density = DisplayDensityPreference().launch(automated: !refresh.keepsChanges)
++        model.guestOrientation = GuestOrientationPreference().launch(automated: !refresh.keepsChanges)
++        model.ownPreset = OwnPresetPreference().launch(automated: !refresh.keepsChanges)
++        model.preparedCodeOn = PreparedCodePreference().launch(automated: !refresh.keepsChanges)
 +        model.refreshRateDecidedByLaunch = !refresh.keepsChanges
          // The translated libraries run wherever the build carries the
          // translated-code framework (what Acknowledgements reads); only a
          // harness launch keeps them out of its run (`ANDARIUM_AOT=0`).
-@@ -510,6 +516,7 @@
+@@ -510,6 +520,7 @@
          model.highRefreshOn = HighRefreshPreference().launch(
              automated: true, stated: HighRefreshLaunch.stated(in: environment)).isOn
          model.highRefreshDecidedByLaunch = true
@@ -33,13 +38,40 @@ diff --git a/Andarium/Andarium/Live/AppEntry.swift b/Andarium/Andarium/Live/AppE
 diff --git a/Andarium/Andarium/Live/LiveRuntime.swift b/Andarium/Andarium/Live/LiveRuntime.swift
 --- a/Andarium/Andarium/Live/LiveRuntime.swift
 +++ b/Andarium/Andarium/Live/LiveRuntime.swift
-@@ -1,4 +1,5 @@
+@@ -1,4 +1,6 @@
  // SPDX-License-Identifier: GPL-2.0-or-later
-+// Modified for Orbe, 2026-12-22: a start tells Android the refresh rate and the profile.
++// Modified for oneUI for iOS, 2026-12-23: a start tells Android the refresh rate, the profile, the orientation and the chosen density,
++// and an update keeps the data from before it.
  
  import AndariumCore
  import Foundation
-@@ -1035,7 +1036,6 @@
+@@ -835,6 +837,13 @@
+         }
+         #endif
+         await settleSnapshotOperation()
++        // A newer Android is about to take the data over: a copy of it stays in the person's list (`UpdateKeepsake`).
++        // It measures the copy, which takes a moment for a large guest, so not on the main actor.
++        let storage = self.storage
++        let name = String(localized: "Before oneUI for iOS \(Self.ownVersion)")
++        if await Task.detached(operation: { storage.keepBeforeUpdate(named: name) != nil }).value {
++            print("Andarium: kept the data from before the update")
++        }
+         do {
+             try await storage.prepareStart(guest, progress: progress)
+             rollForwardFailure = nil
+@@ -844,6 +853,11 @@
+         }
+     }
+ 
++    /// This version's number, which make-ipa.py writes ("1.2").
++    private static var ownVersion: String {
++        Bundle.main.object(forInfoDictionaryKey: "OrbeVersion") as? String ?? ""
++    }
++
+     /// What a start decided about the JIT, with the words its record carries.
+     private struct JitStartDecision {
+         /// The coordinator's result, which writes the start's line when the
+@@ -1035,7 +1049,6 @@
          UIApplication.shared.isIdleTimerDisabled = true
  
          let dataDiskPath = storage.dataDiskPath
@@ -47,7 +79,7 @@ diff --git a/Andarium/Andarium/Live/LiveRuntime.swift b/Andarium/Andarium/Live/L
          let dataGiB = storage.dataGiB(for: run.guest)
          reachedBootCompleted = false
          androidIsGoingDown = false
-@@ -1105,6 +1105,11 @@
+@@ -1105,10 +1118,18 @@
          // The person's safe start: the run's first boot asks Android for safe mode,
          // and the runtime adds the argument to that boot alone.
          let safeBoot = rootBoot && run.guest.root.startSafe
@@ -59,7 +91,15 @@ diff --git a/Andarium/Andarium/Live/LiveRuntime.swift b/Andarium/Andarium/Live/L
          let memoryMiB = UInt32(run.guest.memoryMiB)
          runMemoryMiB = run.guest.memoryMiB
          let processorCount = UInt32(run.guest.cores)
-@@ -1175,6 +1180,27 @@
+-        let dotsPerInch = geometry.dotsPerInch
++        // The density of the resolution, times the one chosen for how large
++        // Android draws things.
++        let dotsPerInch = model.map { UInt32($0.shownDensity.applied(to: Int(geometry.dotsPerInch))) }
++            ?? geometry.dotsPerInch
+         let adbKeyLine = adbIdentity?.publicKeyLine
+         // The zone the host is in now, read at every start: the guest follows
+         // it while its own automatic time zone is on.
+@@ -1175,6 +1196,27 @@
          worker.start()
      }
  
@@ -92,7 +132,7 @@ diff --git a/Andarium/Andarium/Live/PreferenceKeeper.swift b/Andarium/Andarium/L
 +++ b/Andarium/Andarium/Live/PreferenceKeeper.swift
 @@ -1,11 +1,12 @@
  // SPDX-License-Identifier: GPL-2.0-or-later
-+// Modified for Orbe, 2026-12-22: keeps the 30 Hz choice and the profile.
++// Modified for oneUI for iOS, 2026-12-23: keeps the 30 Hz choice, the profile, the density, the orientation, the person's own profile and the prepared code's switch.
  
  import AndariumCore
  import Foundation
@@ -105,29 +145,86 @@ diff --git a/Andarium/Andarium/Live/PreferenceKeeper.swift b/Andarium/Andarium/L
  /// sheet, and Settings' "Show on screen", "Use the pointer as touch", "Side
  /// keys opacity when idle" and "When hot".
  /// Each is written when it changes. A value the launch decided for its own run
-@@ -39,6 +40,8 @@
+@@ -39,6 +40,19 @@
          if let opacity = model.sideKeysIdleOpacityToKeep, keys.idleOpacity != opacity { keys.keep(opacity) }
          if let on = model.heatLimitToKeep { HeatLimitPreference(defaults: defaults).keep(on) }
          if let on = model.highRefreshToKeep { HighRefreshPreference(defaults: defaults).keep(on) }
 +        if let on = model.thirtyFramesToKeep { ThirtyFramesPreference(defaults: defaults).keep(on) }
 +        if let preset = model.presetToKeep { StartPresetPreference(defaults: defaults).keep(preset) }
++        if model.keepsOwnSettings {
++            // Only what differs from what is read is written, as for the keys above.
++            let density = DisplayDensityPreference(defaults: defaults)
++            if density.density != model.density { density.keep(model.density) }
++            let orientation = GuestOrientationPreference(defaults: defaults)
++            if orientation.orientation != model.guestOrientation { orientation.keep(model.guestOrientation) }
++            let own = OwnPresetPreference(defaults: defaults)
++            if own.preset != model.ownPreset { own.keep(model.ownPreset) }
++            let prepared = PreparedCodePreference(defaults: defaults)
++            if prepared.isOn != model.preparedCodeOn { prepared.keep(model.preparedCodeOn) }
++        }
          // Only a value that differs from what is read is written, so an install that never
          // chose keeps no value and follows the default (`ScreenAreaPreference.defaultArea`).
          let screenArea = ScreenAreaPreference(defaults: defaults)
-@@ -51,6 +54,7 @@
+@@ -51,6 +65,8 @@
              _ = model.sideKeysIdleOpacityToKeep
              _ = (model.displayOptionsToKeep, model.showStatsToKeep, model.pointerAsTouchToKeep, model.heatLimitToKeep)
              _ = model.highRefreshToKeep
 +            _ = (model.thirtyFramesToKeep, model.presetToKeep)
++            _ = (model.keepsOwnSettings, model.density, model.guestOrientation, model.ownPreset, model.preparedCodeOn)
              _ = model.screenAreaToKeep
          } onChange: { [weak self] in
              // The model belongs to the main actor, so the change begins there;
+diff --git a/Andarium/Andarium/Shared/CautionWords.swift b/Andarium/Andarium/Shared/CautionWords.swift
+--- a/Andarium/Andarium/Shared/CautionWords.swift
++++ b/Andarium/Andarium/Shared/CautionWords.swift
+@@ -0,0 +1,41 @@
++// SPDX-License-Identifier: GPL-2.0-or-later
++//
++// Added for oneUI for iOS (2026-12-23); not part of Andarium.
++
++import AndariumCore
++import Foundation
++
++/// What Home says of the settings that may make Android unstable or slow
++/// (`StartCaution`): one card with a line for each.
++enum CautionWords {
++    static let title = String(localized: "Check these settings")
++
++    @MainActor
++    static func text(of cautions: [StartCaution], model: AppModel) -> String {
++        cautions.map { line(of: $0, model: model) }.joined(separator: "\n")
++    }
++
++    @MainActor
++    private static func line(of caution: StartCaution, model: AppModel) -> String {
++        let guest = model.guest
++        switch caution {
++        case .storage:
++            let capacity = Formats.size(gib: guest?.pendingCapacityGiB ?? guest?.capacityGiB ?? 0)
++            let free = Formats.size(bytes: model.host.freeStorageBytes)
++            return String(
++                localized: "Storage: Android may grow to \(capacity) and only \(free) are free here. If this device fills up, Android stops and can lose data.")
++        case .oneProcessor:
++            return String(localized: "Processor: with one vCPU, Android is slow and says that apps are not responding.")
++        case .littleMemory:
++            let comfortable = Formats.size(mib: StartCaution.comfortableMemoryMiB)
++            return String(
++                localized: "Memory: below \(comfortable), Android closes apps by itself and large ones may not open.")
++        case .graphicsMemory:
++            let line = Formats.size(mib: model.host.memory.graphicsLineMiB(vCPUs: guest?.cores ?? 1))
++            return String(localized: "Memory: above \(line), little is left for graphics, and games or videos may close.")
++        case .pixels:
++            return String(
++                localized: "Resolution: this many pixels at this refresh rate heat the device, and motion may be less smooth.")
++        }
++    }
++}
 diff --git a/Andarium/Andarium/Shared/DisplaySheet.swift b/Andarium/Andarium/Shared/DisplaySheet.swift
 --- a/Andarium/Andarium/Shared/DisplaySheet.swift
 +++ b/Andarium/Andarium/Shared/DisplaySheet.swift
-@@ -1,34 +1,35 @@
+@@ -1,45 +1,61 @@
  // SPDX-License-Identifier: GPL-2.0-or-later
-+// Modified for Orbe, 2026-12-22: the refresh rates right below the screen area, in place of the 120 Hz switch.
++// Modified for oneUI for iOS, 2026-12-23: the refresh rates right below the screen area, in place of the 120 Hz switch; the display density and the orientation.
  
  import AndariumCore
  import SwiftUI
@@ -147,30 +244,49 @@ diff --git a/Andarium/Andarium/Shared/DisplaySheet.swift b/Andarium/Andarium/Sha
 -    /// while the next start asks for it (`AppModel.asksForHighRefresh`).
 +    /// The row's line under its title: "804 × 1748 · Whole screen · 60 Hz",
 +    /// the screen area only where the device offers the choice and the refresh
-+    /// rate the next start has (`AppModel.refreshRate`).
++    /// rate the next start has (`AppModel.refreshRate`), then the density and
++    /// the orientation where they are not the ones a new installation has.
      /// Nothing known: a blank that holds the line's height. A narrow line
      /// breaks after a dot, never inside a name.
 -    static func summary(layout: GuestDisplayLayout?, area: ScreenArea?, highRefresh: Bool) -> String {
-+    static func summary(layout: GuestDisplayLayout?, area: ScreenArea?, rate: RefreshRate?) -> String {
-         let name = area.map { ScreenAreaWords.name(of: $0).replacingOccurrences(of: " ", with: "\u{00A0}") }
+-        let name = area.map { ScreenAreaWords.name(of: $0).replacingOccurrences(of: " ", with: "\u{00A0}") }
 -        let rate = highRefresh ? HighRefreshWords.title.replacingOccurrences(of: " ", with: "\u{00A0}") : nil
 -        let parts = [layout.map { ResolutionWords.pixels($0) }, name, rate].compactMap { $0 }
-+        let hertz = rate.map { RefreshRateWords.name(of: $0).replacingOccurrences(of: " ", with: "\u{00A0}") }
-+        let parts = [layout.map { ResolutionWords.pixels($0) }, name, hertz].compactMap { $0 }
++    static func summary(
++        layout: GuestDisplayLayout?, area: ScreenArea?, rate: RefreshRate?, density: DisplayDensity = .standard,
++        orientation: GuestOrientation = .auto
++    ) -> String {
++        let names = names(area: area, rate: rate, density: density, orientation: orientation)
++            .map { $0.replacingOccurrences(of: " ", with: "\u{00A0}") }
++        let parts = [layout.map { ResolutionWords.pixels($0) }].compactMap { $0 } + names
          return parts.isEmpty ? "\u{00A0}" : ResolutionWords.joined(parts)
      }
  
      /// What VoiceOver reads for the row.
 -    static func spokenSummary(layout: GuestDisplayLayout?, area: ScreenArea?, highRefresh: Bool) -> String {
-+    static func spokenSummary(layout: GuestDisplayLayout?, area: ScreenArea?, rate: RefreshRate?) -> String {
-         let parts = [
-             layout.map { ResolutionWords.spokenPixels($0) }, area.map { ScreenAreaWords.name(of: $0) },
+-        let parts = [
+-            layout.map { ResolutionWords.spokenPixels($0) }, area.map { ScreenAreaWords.name(of: $0) },
 -            highRefresh ? HighRefreshWords.title : nil,
-+            rate.map { RefreshRateWords.name(of: $0) },
++    static func spokenSummary(
++        layout: GuestDisplayLayout?, area: ScreenArea?, rate: RefreshRate?, density: DisplayDensity = .standard,
++        orientation: GuestOrientation = .auto
++    ) -> String {
++        ([title] + [layout.map { ResolutionWords.spokenPixels($0) }].compactMap { $0 }
++            + names(area: area, rate: rate, density: density, orientation: orientation)).joined(separator: ", ")
++    }
++
++    private static func names(
++        area: ScreenArea?, rate: RefreshRate?, density: DisplayDensity, orientation: GuestOrientation
++    ) -> [String] {
++        let all: [String?] = [
++            area.map { ScreenAreaWords.name(of: $0) }, rate.map { RefreshRateWords.name(of: $0) },
++            density == .standard ? nil : DensityWords.summary(of: density),
++            orientation == .auto ? nil : OrientationWords.name(of: orientation),
          ]
-         return ([title] + parts.compactMap { $0 }).joined(separator: ", ")
+-        return ([title] + parts.compactMap { $0 }).joined(separator: ", ")
++        return all.compactMap { $0 }
      }
-@@ -36,10 +37,10 @@
+ }
  
  /// The guest's display, as a row of Virtual machine in the shape of its others:
  /// the pixels the guest will get, where the device offers the choice
@@ -185,7 +301,7 @@ diff --git a/Andarium/Andarium/Shared/DisplaySheet.swift b/Andarium/Andarium/Sha
  struct DisplayRow: View {
      static let symbol = "rectangle.inset.filled"
  
-@@ -48,16 +49,16 @@
+@@ -48,16 +64,20 @@
      var body: some View {
          let layout = model.resolutionLayout
          let area = model.offersScreenArea ? model.screenAreaTicked : nil
@@ -196,8 +312,12 @@ diff --git a/Andarium/Andarium/Shared/DisplaySheet.swift b/Andarium/Andarium/Sha
              symbol: Self.symbol, title: DisplayWords.title,
 -            subtitle: DisplayWords.summary(layout: layout, area: area, highRefresh: highRefresh),
 -            spoken: DisplayWords.spokenSummary(layout: layout, area: area, highRefresh: highRefresh),
-+            subtitle: DisplayWords.summary(layout: layout, area: area, rate: rate),
-+            spoken: DisplayWords.spokenSummary(layout: layout, area: area, rate: rate),
++            subtitle: DisplayWords.summary(
++                layout: layout, area: area, rate: rate, density: model.shownDensity,
++                orientation: model.guestOrientation),
++            spoken: DisplayWords.spokenSummary(
++                layout: layout, area: area, rate: rate, density: model.shownDensity,
++                orientation: model.guestOrientation),
              button: SystemRowButton(
                  title: DisplayWords.change, identifier: "home-display-change",
                  accessibilityName: DisplayWords.changeAccessibility,
@@ -206,7 +326,7 @@ diff --git a/Andarium/Andarium/Shared/DisplaySheet.swift b/Andarium/Andarium/Sha
                  action: { model.sheet = .display }
              )
          )
-@@ -98,11 +99,38 @@
+@@ -98,11 +118,99 @@
      static let note = String(localized: "Smoother motion, more battery use.")
  }
  
@@ -236,6 +356,67 @@ diff --git a/Andarium/Andarium/Shared/DisplaySheet.swift b/Andarium/Andarium/Sha
 +    static func spokenChoice(_ rate: RefreshRate) -> String { [name(of: rate), line(of: rate)].joined(separator: ", ") }
 +}
 +
++/// What the sheet says of the display density: the heading, a density's name
++/// and the line under it.
++enum DensityWords {
++    static let title = String(localized: "Display density")
++    static let note = String(
++        localized: "A display size chosen inside Android stays as it is, whatever is chosen here.")
++
++    static func name(of density: DisplayDensity) -> String {
++        switch density {
++        case .small: String(localized: "Small")
++        case .standard: String(localized: "Standard")
++        case .large: String(localized: "Large")
++        case .largest: String(localized: "Largest")
++        }
++    }
++
++    /// How Home's row names it, where the word alone would not say of what.
++    static func summary(of density: DisplayDensity) -> String {
++        String(localized: "Density: \(name(of: density))")
++    }
++
++    static func line(of density: DisplayDensity) -> String {
++        switch density {
++        case .small: String(localized: "More fits on the screen.")
++        case .standard: String(localized: "The size this screen is made for.")
++        case .large: String(localized: "Close to the size of a large Android phone.")
++        case .largest: String(localized: "Easier to read and to touch.")
++        }
++    }
++
++    /// "272 dpi · 462 dp wide · More fits on the screen."
++    static func caption(of density: DisplayDensity, dotsPerInch: Int?, width: Int?) -> String {
++        let parts: [String?] = [
++            dotsPerInch.map { ResolutionWords.dpi($0) }, width.map { String(localized: "\($0) dp wide") },
++            line(of: density),
++        ]
++        return ResolutionWords.joined(parts.compactMap { $0 })
++    }
++}
++
++/// What the sheet says of the orientation.
++enum OrientationWords {
++    static let title = String(localized: "Screen orientation")
++
++    static func name(of orientation: GuestOrientation) -> String {
++        switch orientation {
++        case .auto: String(localized: "Automatic")
++        case .portrait: String(localized: "Portrait")
++        case .landscape: String(localized: "Landscape")
++        }
++    }
++
++    static func line(of orientation: GuestOrientation) -> String {
++        switch orientation {
++        case .auto: String(localized: "Android turns with the device.")
++        case .portrait: String(localized: "Android stays upright.")
++        case .landscape: String(localized: "Android stays on its side, for videos and games.")
++        }
++    }
++}
++
  /// Change on the Display row: the screen area's choices for the display, each
 -/// with a picture of where Android goes and a line, then every resolution, the
 -/// sharpest first, with its pixels for the area ticked and its density, then
@@ -249,7 +430,7 @@ diff --git a/Andarium/Andarium/Shared/DisplaySheet.swift b/Andarium/Andarium/Sha
  /// changed and nothing else; all take effect when the guest next starts (the
  /// sheet opens from Home, which shows only while no guest runs).
  struct DisplaySheet: View {
-@@ -119,8 +147,8 @@
+@@ -119,8 +227,11 @@
      /// The resolution picked; nil until a row is. A scale and not a row, as the screen's choices can change under
      /// the sheet (a phone that unfolds).
      @State private var resolution: GuestDisplayScale?
@@ -257,10 +438,13 @@ diff --git a/Andarium/Andarium/Shared/DisplaySheet.swift b/Andarium/Andarium/Sha
 -    @State private var highRefresh: Bool?
 +    /// The refresh rate picked; nil until a row is.
 +    @State private var rate: RefreshRate?
++    /// The density and the orientation picked; nil until a row is.
++    @State private var density: DisplayDensity?
++    @State private var orientation: GuestOrientation?
      @State private var detent = PresentationDetent.large
      /// VoiceOver has run with the sheet up.
      @State private var voiceOverRan = false
-@@ -139,31 +167,42 @@
+@@ -139,31 +250,52 @@
          resolution.map { model.resolutionChoices.index(nearest: $0) } ?? model.resolutionIndex
      }
  
@@ -296,7 +480,16 @@ diff --git a/Andarium/Andarium/Shared/DisplaySheet.swift b/Andarium/Andarium/Sha
 +    private var saysScreenShowsSixty: Bool {
 +        !highRefreshOffered && model.screenMaximumFramesPerSecond < HighRefresh.minimumFramesPerSecond
 +    }
-+    private var changed: Bool { areaChanged || resolutionChanged || rateChanged }
++    /// The display's shorter side as the ticked choices give it, which the densities on offer follow.
++    private var shownShorterSide: Double? { shownPoints.map { Double(min($0.width, $0.height)) } }
++    private var shownDensity: DisplayDensity { (density ?? model.density).shown(points: shownShorterSide) }
++    private var shownOrientation: GuestOrientation { orientation ?? model.guestOrientation }
++    /// As for the rate: a stored density whose row is not drawn reads as the largest that is, and stays stored.
++    private var densityChanged: Bool { shownDensity != model.density.shown(points: shownShorterSide) }
++    private var orientationChanged: Bool { shownOrientation != model.guestOrientation }
++    private var changed: Bool {
++        areaChanged || resolutionChanged || rateChanged || densityChanged || orientationChanged
++    }
  
      var body: some View {
          let isPad = UIDevice.current.userInterfaceIdiom == .pad
@@ -304,14 +497,15 @@ diff --git a/Andarium/Andarium/Shared/DisplaySheet.swift b/Andarium/Andarium/Sha
          // An iPad's sheet keeps the whole screen once VoiceOver ran with it up, as a phone's stays at full height.
          let page = voiceOver || (isPad && voiceOverRan)
 +        let rates = RefreshRate.choices(highRefreshOffered: highRefreshOffered)
++        let densities = DisplayDensity.choices(points: shownShorterSide)
          let height = Self.height(
 -            areas: areas.count, resolutions: model.resolutionChoices.count, highRefresh: highRefreshOffered)
 +            areas: areas.count, rates: rates.count, rateNote: saysScreenShowsSixty,
-+            resolutions: model.resolutionChoices.count)
++            resolutions: model.resolutionChoices.count, others: densities.count + GuestOrientation.allCases.count)
          NavigationStack {
              ScrollView {
                  VStack(alignment: .leading, spacing: 8) {
-@@ -172,12 +211,19 @@
+@@ -172,12 +304,30 @@
                          group { areaRows(areas, on: display, shown: shown) }
                              .padding(.bottom, 14)
                      }
@@ -332,38 +526,55 @@ diff --git a/Andarium/Andarium/Shared/DisplaySheet.swift b/Andarium/Andarium/Sha
 -                        group { highRefreshRow() }
 -                            .padding(.top, 6)
 -                    }
++                        .padding(.bottom, 14)
++                    heading(DensityWords.title)
++                    group { densityRows(densities) }
++                    Text(DensityWords.note)
++                        .font(.footnote)
++                        .foregroundStyle(.secondary)
++                        .frame(maxWidth: .infinity, alignment: .leading)
++                        .padding(.horizontal, 16)
++                        .padding(.bottom, 14)
++                    heading(OrientationWords.title)
++                    group { orientationRows() }
                      Text(DisplayWords.footer)
                          .font(.footnote)
                          .foregroundStyle(.secondary)
-@@ -226,20 +272,20 @@
+@@ -226,20 +376,26 @@
          // Read before any is kept: keeping one changes what is shown.
          let choices = model.resolutionChoices
          let picked = resolutionChanged ? choices.scale(at: shownResolution) : nil
 -        let refresh = highRefreshChanged ? shownHighRefresh : nil
 +        let refresh = rateChanged ? shownRate : nil
++        let newDensity = densityChanged ? shownDensity : nil
++        let newOrientation = orientationChanged ? shownOrientation : nil
          if let area, let baseline, let stored = ScreenArea.stored(picked: area, opened: baseline) {
              model.setScreenArea(stored)
          }
          if let picked { model.chooseResolution(picked) }
 -        if let refresh { model.setHighRefresh(refresh) }
 +        if let refresh { model.setRefreshRate(refresh) }
++        if let newDensity { model.density = newDensity }
++        if let newOrientation { model.guestOrientation = newOrientation }
      }
  
 -    /// The bar and the margins are 72 points, a heading 30, a screen area's row 84 and a resolution's 61, the
 -    /// "120 Hz" row and its gap 66, and the footer with the bottom margin 50.
 -    private static func height(areas: Int, resolutions: Int, highRefresh: Bool) -> CGFloat {
-+    /// The bar and the margins are 72 points, a heading 30, a screen area's row 84, a refresh rate's and a
-+    /// resolution's 61, the note under the rates 26, and the footer with the bottom margin 50.
-+    private static func height(areas: Int, rates: Int, rateNote: Bool, resolutions: Int) -> CGFloat {
++    /// The bar and the margins are 72 points, a heading 30, a screen area's row 84, a refresh rate's, a
++    /// resolution's, a density's and an orientation's 61, the note under the rates and the one under the densities
++    /// 26, and the footer with the bottom margin 50.
++    private static func height(areas: Int, rates: Int, rateNote: Bool, resolutions: Int, others: Int) -> CGFloat {
          let areaPart: CGFloat = areas > 0 ? 30 + CGFloat(areas) * 84 + 14 + 8 : 0
 -        let refreshPart: CGFloat = highRefresh ? 66 : 0
 -        return min(72 + areaPart + 30 + CGFloat(resolutions) * 61 + refreshPart + 50, 820)
 +        let ratePart: CGFloat = 30 + CGFloat(rates) * 61 + 14 + 8 + (rateNote ? 26 : 0)
-+        return min(72 + areaPart + ratePart + 30 + CGFloat(resolutions) * 61 + 50, 820)
++        let otherPart: CGFloat = 2 * (30 + 14 + 8) + 26 + CGFloat(others) * 61
++        return min(72 + areaPart + ratePart + 30 + CGFloat(resolutions) * 61 + otherPart + 50, 820)
      }
  
      private func heading(_ text: String) -> some View {
-@@ -308,17 +354,25 @@
+@@ -308,17 +464,25 @@
          .contentShape(.rect)
      }
  
@@ -398,7 +609,7 @@ diff --git a/Andarium/Andarium/Shared/DisplaySheet.swift b/Andarium/Andarium/Sha
      }
  
      // MARK: The resolution
-@@ -335,7 +389,10 @@
+@@ -335,7 +499,10 @@
              let dotsPerInch = GuestDisplayLayout.dotsPerInch(
                  factor: choices.scale(at: index).resolved(nativeScale: choices.nativeScale) ?? 1)
              Button { resolution = choices.scale(at: index) } label: {
@@ -410,13 +621,58 @@ diff --git a/Andarium/Andarium/Shared/DisplaySheet.swift b/Andarium/Andarium/Sha
              }
              .buttonStyle(.plain)
              .accessibilityLabel(
-@@ -345,18 +402,17 @@
+@@ -345,18 +512,62 @@
          }
      }
  
 -    private func resolutionRow(
 -        layout: GuestDisplayLayout?, dotsPerInch: Int, end: ResolutionChoices.End?, selected: Bool
 -    ) -> some View {
++    // MARK: The density and the orientation
++
++    private func densityRows(_ choices: [DisplayDensity]) -> some View {
++        let chosen = shownDensity
++        let screen = model.resolutionChoices
++        // The density of the resolution ticked above, which these multiply.
++        let own = GuestDisplayLayout.dotsPerInch(
++            factor: screen.scale(at: shownResolution).resolved(nativeScale: screen.nativeScale) ?? 1)
++        let side = shownShorterSide
++        return ForEach(choices, id: \.self) { choice in
++            if choice != choices.first { Divider().padding(.leading, 54) }
++            Button { density = choice } label: {
++                choiceRow(
++                    title: DensityWords.name(of: choice),
++                    caption: DensityWords.caption(
++                        of: choice, dotsPerInch: choice.applied(to: own), width: side.map { choice.width(points: $0) }),
++                    selected: choice == chosen)
++            }
++            .buttonStyle(.plain)
++            .accessibilityLabel([DensityWords.name(of: choice), DensityWords.line(of: choice)].joined(separator: ", "))
++            .accessibilityInputLabels([DensityWords.name(of: choice)])
++            .accessibilityAddTraits(choice == chosen ? .isSelected : [])
++            .accessibilityIdentifier("density-choice-\(choice.rawValue)")
++        }
++    }
++
++    private func orientationRows() -> some View {
++        let choices = GuestOrientation.allCases
++        let chosen = shownOrientation
++        return ForEach(choices, id: \.self) { choice in
++            if choice != choices.first { Divider().padding(.leading, 54) }
++            Button { orientation = choice } label: {
++                choiceRow(
++                    title: OrientationWords.name(of: choice), caption: OrientationWords.line(of: choice),
++                    selected: choice == chosen)
++            }
++            .buttonStyle(.plain)
++            .accessibilityLabel(
++                [OrientationWords.name(of: choice), OrientationWords.line(of: choice)].joined(separator: ", "))
++            .accessibilityInputLabels([OrientationWords.name(of: choice)])
++            .accessibilityAddTraits(choice == chosen ? .isSelected : [])
++            .accessibilityIdentifier("orientation-choice-\(choice.rawValue)")
++        }
++    }
++
 +    /// A row of one choice among several: the tick, the choice and a line under it.
 +    private func choiceRow(title: String, caption: String, selected: Bool) -> some View {
          HStack(spacing: 12) {
@@ -433,12 +689,33 @@ diff --git a/Andarium/Andarium/Shared/DisplaySheet.swift b/Andarium/Andarium/Sha
                      .font(.footnote)
                      .foregroundStyle(.secondary)
              }
+diff --git a/Andarium/Andarium/Shared/HomeSections.swift b/Andarium/Andarium/Shared/HomeSections.swift
+--- a/Andarium/Andarium/Shared/HomeSections.swift
++++ b/Andarium/Andarium/Shared/HomeSections.swift
+@@ -1,4 +1,5 @@
+ // SPDX-License-Identifier: GPL-2.0-or-later
++// Modified for oneUI for iOS, 2026-12-24: a comment on the prepared code's switch.
+ 
+ import AndariumCore
+ import SwiftUI
+@@ -823,8 +824,9 @@
+ /// turns on by itself when a debugger the person attached prepares it
+ /// (`JitStatusGroup`), and where StikDebug can be opened its panel has the
+ /// control that asks StikDebug to attach (`AppModel.jitTurnOnOffered`); its note
+-/// says that JIT is experimental, in every state. AOT has no row: the
+-/// translated libraries are always on. "120 Hz" is in the Display sheet.
++/// says that JIT is experimental, in every state. AOT has no row here: its
++/// switch is a section of its own (`PreparedCodeSection`). "120 Hz" is in the
++/// Display sheet.
+ struct HomePerformanceSection: View {
+     @Environment(AppModel.self) private var model
+     #if !NO_JIT
 diff --git a/Andarium/Andarium/Shared/HomeView.swift b/Andarium/Andarium/Shared/HomeView.swift
 --- a/Andarium/Andarium/Shared/HomeView.swift
 +++ b/Andarium/Andarium/Shared/HomeView.swift
 @@ -1,4 +1,5 @@
  // SPDX-License-Identifier: GPL-2.0-or-later
-+// Modified for Orbe, 2026-12-22: the performance profiles, below Virtual machine.
++// Modified for oneUI for iOS, 2026-12-23: the performance profiles, the card on settings to check and the prepared code.
  
  import AndariumCore
  import SwiftUI
@@ -478,10 +755,11 @@ diff --git a/Andarium/Andarium/Shared/HomeView.swift b/Andarium/Andarium/Shared/
                  developmentSections
              }
              .frame(maxWidth: 520)
-@@ -262,6 +263,13 @@
+@@ -262,11 +263,20 @@
          .frame(maxWidth: .infinity)
      }
  
+-    /// Performance (JIT), right below Virtual machine, and Background
 +    /// Virtual machine, and the profiles that set its rows.
 +    @ViewBuilder
 +    private var systemSections: some View {
@@ -489,19 +767,77 @@ diff --git a/Andarium/Andarium/Shared/HomeView.swift b/Andarium/Andarium/Shared/
 +        PresetSection()
 +    }
 +
-     /// Performance (JIT), right below Virtual machine, and Background
++    /// Performance (JIT), right below Virtual machine, the prepared code's
++    /// switch, and Background
      /// (what Android does when Andarium is left) below it.
      @ViewBuilder
+     private var developmentSections: some View {
+         HomePerformanceSection()
++        PreparedCodeSection()
+         BackgroundSection()
+     }
+ 
+@@ -329,6 +339,15 @@
+                 text: MemoryWarning.explanation(safeMiB: model.host.memory.safeMemoryMiB(vCPUs: guest.cores))
+             )
+         }
++        // What else the settings in force may make unstable or slow.
++        let cautions = model.startCautions
++        if !cautions.isEmpty {
++            NoticeCard(
++                symbol: "gauge.with.dots.needle.67percent", color: .orange,
++                title: CautionWords.title, text: CautionWords.text(of: cautions, model: model)
++            )
++            .accessibilityIdentifier("home-settings-caution")
++        }
+         if let denial = model.networkDenialShowing {
+             NoticeCard(
+                 symbol: NetworkWords.symbol(for: denial), color: .orange,
 diff --git a/Andarium/Andarium/Shared/Model.swift b/Andarium/Andarium/Shared/Model.swift
 --- a/Andarium/Andarium/Shared/Model.swift
 +++ b/Andarium/Andarium/Shared/Model.swift
-@@ -1,4 +1,5 @@
+@@ -1,4 +1,6 @@
  // SPDX-License-Identifier: GPL-2.0-or-later
-+// Modified for Orbe, 2026-12-22: the refresh rate and the profiles.
++// Modified for oneUI for iOS, 2026-12-24: the refresh rate, the profiles, the density, the orientation, the performance
++// report and the prepared code's switch.
  
  import AndariumCore
  import GuestHostCore
-@@ -1570,6 +1571,74 @@
+@@ -761,18 +763,22 @@
+     var showStatsToKeep: Bool? { statsDecidedByLaunch ? nil : session.showStats }
+     // AOT: Android's system libraries run from the code translated from them
+     // ahead of time, at every start, in a build that carries the translated-code
+-    // framework. There is no switch.
++    // framework, unless the person turned them off (Home's Prepared code).
+     /// This build carries the translated-code framework (what Acknowledgements
+     /// reads, `Acknowledgements.carries`).
+     var translatedLibrariesAvailable = false
+     /// An automation launch keeps the libraries out of its starts
+     /// (`ANDARIUM_AOT=0`, `TranslatedLibrariesLaunch`); nothing else does.
+     var translatedLibrariesKeptOut = false
++    /// Home's "Use the prepared code". On is the default. Kept for the install
++    /// (`PreparedCodePreference`).
++    var preparedCodeOn = true
+     /// What a start does about the translated libraries, for the runtime's boot
+     /// request and the start record. Both engines use them, so the engine the
+     /// start runs on is no part of it.
+     func translatedLibrariesStart() -> TranslatedLibrariesStart {
+-        TranslatedLibrariesStart(buildCarries: translatedLibrariesAvailable, keptOut: translatedLibrariesKeptOut)
++        TranslatedLibrariesStart(
++            buildCarries: translatedLibrariesAvailable, keptOut: translatedLibrariesKeptOut || !preparedCodeOn)
+     }
+     // JIT (Home's JIT row): the guest runs on the JIT engine when a debugger
+     // the person attached (StikDebug) has prepared the executable memory. It
+@@ -1110,6 +1116,8 @@
+     /// each restart of the guest in place. nil before the first start.
+     @ObservationIgnored var bootRecord: BootRecordBinding?
+     @ObservationIgnored var startTimeline: StartTimeline?
++    /// The measurements of how Android runs on this device (Settings' performance report).
++    let performance = PerformanceReports()
+     /// The time the boot screen counts a start by, in seconds: a monotonic
+     /// reading that does not run while the guest is held (a background span, a
+     /// pause for space). A runtime supplies its pause-aware clock; a test
+@@ -1570,11 +1578,147 @@
          guard on != highRefreshOn else { return }
          highRefreshOn = on
      }
@@ -519,6 +855,23 @@ diff --git a/Andarium/Andarium/Shared/Model.swift b/Andarium/Andarium/Shared/Mod
 +    /// What is kept of the two across launches; nil where the launch decided.
 +    var thirtyFramesToKeep: Bool? { refreshRateDecidedByLaunch ? nil : thirtyFramesOn }
 +    var presetToKeep: StartPreset? { refreshRateDecidedByLaunch ? nil : pickedPreset }
++    /// How large Android draws things from the next start, and which way up it
++    /// starts. Kept for the install (`DisplayDensityPreference`,
++    /// `GuestOrientationPreference`).
++    var density = DisplayDensity.standard
++    var guestOrientation = GuestOrientation.auto
++    /// The settings the person saved as their own profile; nil until they do.
++    /// Kept for the install (`OwnPresetPreference`).
++    var ownPreset: OwnPreset?
++    /// Whether these three are the person's, and so are kept: a harness's
++    /// launch decides them for its run alone.
++    var keepsOwnSettings: Bool { !refreshRateDecidedByLaunch }
++    /// The display's shorter side in points, which the densities on offer
++    /// follow; nil until Home has read the window.
++    var displayShorterSide: Double? { displayPoints.map { Double(min($0.width, $0.height)) } }
++    /// The density the next start has: the chosen one, as this display offers
++    /// it.
++    var shownDensity: DisplayDensity { density.shown(points: displayShorterSide) }
 +    /// The rate as it was chosen, whatever the display can show.
 +    var chosenRefreshRate: RefreshRate {
 +        RefreshRate.chosen(highRefreshOn: highRefreshOn, heldToThirty: thirtyFramesOn)
@@ -566,23 +919,481 @@ diff --git a/Andarium/Andarium/Shared/Model.swift b/Andarium/Andarium/Shared/Mod
 +        setRefreshRate(new.rate)
 +        pickedPreset = preset
 +    }
++    /// The settings of the next start as a profile of the person's own holds
++    /// them; nil without a guest.
++    var settingsAsOwnPreset: OwnPreset? {
++        guard let guest else { return nil }
++        return OwnPreset(
++            cores: guest.cores, memoryMiB: guest.memoryMiB, scale: resolution, rate: chosenRefreshRate,
++            density: density, orientation: guestOrientation)
++    }
++    /// Whether the settings in force are those of the person's own profile. A
++    /// profile of the application's with the same values is the one ticked
++    /// where it is the one that was picked.
++    var ownPresetInForce: Bool {
++        guard let own = ownPreset?.admitted(on: host), let now = settingsAsOwnPreset else { return false }
++        let choices = resolutionChoices
++        guard own.cores == now.cores, own.memoryMiB == now.memoryMiB,
++              choices.index(nearest: own.scale) == choices.index(nearest: now.scale), own.rate == now.rate,
++              own.density == now.density, own.orientation == now.orientation
++        else { return false }
++        return pickedPreset == nil || presetInForce != pickedPreset
++    }
++    /// Saves the settings in force as the person's own profile, in place of the
++    /// one they had.
++    func saveOwnPreset() {
++        guard let now = settingsAsOwnPreset else { return }
++        ownPreset = now
++        pickedPreset = nil
++    }
++    func removeOwnPreset() { ownPreset = nil }
++    /// Applies the person's own profile for the next start. The storage, and
++    /// everything in it, is not touched.
++    func applyOwnPreset() {
++        guard let own = ownPreset?.admitted(on: host), var changed = guest else { return }
++        changed.cores = own.cores
++        changed.memoryMiB = own.memoryMiB
++        guest = changed
++        chooseResolution(own.scale)
++        setRefreshRate(own.rate)
++        density = own.density
++        guestOrientation = own.orientation
++        pickedPreset = nil
++    }
++    /// What the settings in force may make unstable or slow (`StartCaution`).
++    var startCautions: [StartCaution] {
++        guard let guest else { return [] }
++        let layout = resolutionLayout
++        return StartCaution.list(
++            guest: guest, host: host, pixels: layout.map { $0.width * $0.height }, rate: refreshRate,
++            heldBytes: guest.usedBytes)
++    }
 +    /// What the start that is about to run tells Android, given whether it asks
 +    /// for the 120 Hz display at the size it boots at.
 +    func startWords(asksForHighRefresh: Bool) -> [String] {
 +        StartFolder.words(
-+            preset: presetInForce, rate: chosenRefreshRate.shown(highRefreshOffered: asksForHighRefresh))
++            preset: presetInForce, rate: chosenRefreshRate.shown(highRefreshOffered: asksForHighRefresh),
++            orientation: guestOrientation)
 +    }
 +
      /// What this run's display is: the runtime granted the 120 Hz display, or
      /// did not (it checks the screen, the host and the size once at the start,
      /// whatever the start asked).
+     func runStarted(withHighRefresh granted: Bool) {
+         runHasHighRefresh = granted
++        if !granted { performance.runBegan() }
+         // The runtime runs the guest now: the root choices the start made stand.
+         rootBeforeStart = nil
+     }
+diff --git a/Andarium/Andarium/Shared/PerformanceReports.swift b/Andarium/Andarium/Shared/PerformanceReports.swift
+--- a/Andarium/Andarium/Shared/PerformanceReports.swift
++++ b/Andarium/Andarium/Shared/PerformanceReports.swift
+@@ -0,0 +1,359 @@
++// SPDX-License-Identifier: GPL-2.0-or-later
++//
++// Added for oneUI for iOS (2026-12-23); not part of Andarium.
++
++import AndariumCore
++import GuestHostCore
++import Observation
++import SwiftUI
++import UIKit
++
++/// The performance report: a measurement the person starts in Settings, made
++/// while they use Android, and the last ones it is compared with. Nothing is
++/// read before they ask, except the battery's charge as a run begins.
++@MainActor
++@Observable
++final class PerformanceReports {
++    /// The last measurements, the newest first.
++    private(set) var reports: [PerformanceReport]
++    /// How long the measurement under way still lasts; nil while there is none.
++    private(set) var secondsLeft: Int?
++    /// The last measurement was cut short, and said nothing.
++    private(set) var wasTooShort = false
++    /// Settings, which comes back when a measurement ends, opens on the report.
++    var opensReport = false
++
++    @ObservationIgnored private let store: PerformanceReportStore
++    @ObservationIgnored private var battery: BatteryUse?
++
++    init(defaults: UserDefaults = .standard) {
++        let kept = PerformanceReportStore(defaults: defaults)
++        store = kept
++        reports = kept.reports
++    }
++
++    var isMeasuring: Bool { secondsLeft != nil }
++
++    /// A run begins: what it takes from the battery counts from here.
++    func runBegan() {
++        let device = UIDevice.current
++        device.isBatteryMonitoringEnabled = true
++        battery = BatteryUse(
++            level: Double(device.batteryLevel), charging: Self.isCharging(device),
++            at: MonotonicClock.suspendingSeconds())
++    }
++
++    func canMeasure(in model: AppModel) -> Bool {
++        !isMeasuring && model.capabilities.statistics && model.driver != nil && Self.runs(model)
++    }
++
++    /// Measures for `duration`, from a moment after Settings has gone, and then
++    /// opens the report. The times are the application's; a test has its own.
++    func measure(
++        in model: AppModel, for duration: Duration = PerformanceMeasurement.duration,
++        every interval: Duration = PerformanceMeasurement.interval, after settling: Duration = .seconds(1)
++    ) {
++        guard canMeasure(in: model) else { return }
++        wasTooShort = false
++        secondsLeft = Int(duration.components.seconds)
++        model.sessionSettingsOpen = false
++        Task { [weak model] in
++            // Settings slides away first: its motion is none of Android's.
++            try? await Task.sleep(for: settling)
++            let heat = HostThermalState(ProcessInfo.processInfo.thermalState)
++            var measurement = PerformanceMeasurement()
++            let clock = ContinuousClock()
++            let end = clock.now.advanced(by: duration)
++            while clock.now < end, let model, Self.runs(model), let driver = model.driver {
++                if let sample = await driver.readStatistics() { measurement.record(sample) }
++                let left = max(Int((end - clock.now).components.seconds), 0)
++                if secondsLeft != left { secondsLeft = left }
++                try? await Task.sleep(for: interval)
++            }
++            await finish(measurement, heatBefore: heat, model: model)
++        }
++    }
++
++    func remove(_ report: PerformanceReport) {
++        reports.removeAll { $0.id == report.id }
++        store.keep(reports)
++    }
++
++    private func finish(_ measurement: PerformanceMeasurement, heatBefore: HostThermalState, model: AppModel?) async {
++        defer { secondsLeft = nil }
++        guard let model else { return }
++        let rate = model.chosenRefreshRate.shown(highRefreshOffered: model.runHasHighRefresh)
++        guard let figures = measurement.figures(rate: rate), let settings = Self.settings(of: model, rate: rate) else {
++            wasTooShort = true
++            return
++        }
++        let memory = await model.driver?.readGuestMemory()
++        let device = UIDevice.current
++        let report = PerformanceReport(
++            date: .now, version: model.system.appVersion, release: model.system.release, settings: settings,
++            figures: figures, memoryInUseBytes: memory.flatMap { $0.totalBytes > 0 ? $0.inUseBytes : nil },
++            startSeconds: model.startTimeline?.seconds[.ready], heatBefore: heatBefore,
++            heatAfter: HostThermalState(ProcessInfo.processInfo.thermalState),
++            batteryPerHour: battery?.perHour(
++                level: Double(device.batteryLevel), charging: Self.isCharging(device),
++                at: MonotonicClock.suspendingSeconds()))
++        reports = Array(([report] + reports).prefix(PerformanceReportStore.most))
++        store.keep(reports)
++        guard Self.runs(model) else { return }
++        opensReport = true
++        model.sessionSettingsOpen = true
++    }
++
++    private static func runs(_ model: AppModel) -> Bool {
++        if case .running(.normal) = model.phase { return true }
++        return false
++    }
++
++    private static func isCharging(_ device: UIDevice) -> Bool {
++        device.batteryState == .charging || device.batteryState == .full
++    }
++
++    private static func settings(of model: AppModel, rate: RefreshRate) -> PerformanceReport.Settings? {
++        guard let guest = model.guest, let layout = model.resolutionLayout else { return nil }
++        return PerformanceReport.Settings(
++            cores: guest.cores, memoryMiB: guest.memoryMiB, width: layout.width, height: layout.height,
++            dotsPerInch: model.shownDensity.applied(to: layout.dotsPerInch), rate: rate.rawValue,
++            preset: model.ownPresetInForce ? PerformanceWords.ownPreset : model.presetInForce?.rawValue,
++            jit: model.runOnJit)
++    }
++}
++
++/// What the report says.
++enum PerformanceWords {
++    /// How `PerformanceReport.Settings.preset` names the person's own profile.
++    static let ownPreset = "own"
++
++    static let title = String(localized: "Performance report")
++    static let measure = String(localized: "Measure for 30 seconds")
++    static let how = String(
++        localized: "Settings closes: use Android as usual, scroll or play a video. The report comes up by itself.")
++    static let tooShort = String(localized: "The measurement was cut short. Try again, and stay in Android.")
++    static let last = String(localized: "Last measurement")
++    static let earlier = String(localized: "Earlier measurements")
++    static let share = String(localized: "Share the report")
++    static let still = String(localized: "Nothing moved")
++    static let note = String(
++        localized: "Android draws only when something changes: the frame rates are those of the moments in which something moved all along.")
++
++    static func measuring(_ seconds: Int) -> String {
++        String(localized: "Measuring: \(seconds) s left")
++    }
++
++    struct Line: Identifiable, Equatable {
++        let title: String
++        let value: String
++        var id: String { title }
++    }
++
++    static func lines(of report: PerformanceReport) -> [Line] {
++        let figures = report.figures
++        var lines = [
++            Line(title: String(localized: "Smooth motion"), value: smooth(figures)),
++            Line(title: String(localized: "Frame rate in motion"), value: rates(figures)),
++            Line(
++                title: String(localized: "Frames never shown"),
++                value: String(localized: "\(number(figures.unshownFrames)) of \(number(figures.offeredFrames))")),
++            Line(
++                title: String(localized: "CPU"),
++                value: String(
++                    localized: "\(percent(figures.processorShare)), up to \(percent(figures.processorPeak))")),
++            Line(
++                title: String(localized: "Memory held by Android"), value: Formats.size(bytes: figures.ramHeldBytes)),
++        ]
++        if let used = report.memoryInUseBytes {
++            lines.append(Line(title: String(localized: "Memory used in Android"), value: Formats.size(bytes: used)))
++        }
++        lines.append(Line(title: String(localized: "Graphics memory"), value: graphics(figures)))
++        if let seconds = report.startSeconds {
++            lines.append(Line(title: String(localized: "Start of Android"), value: String(localized: "\(seconds) s")))
++        }
++        lines.append(Line(title: String(localized: "Heat"), value: heat(report)))
++        lines.append(Line(
++            title: String(localized: "Battery"),
++            value: report.batteryPerHour.map {
++                String(localized: "\(percent($0 / 100)) an hour")
++            } ?? String(localized: "Too early to say")))
++        return lines
++    }
++
++    /// "4 vCPUs · 2.5 GiB · 786 × 1704 · 320 dpi · 60 Hz · Balanced · JIT".
++    static func settings(_ settings: PerformanceReport.Settings) -> String {
++        let preset: String? = settings.preset.flatMap { name in
++            name == ownPreset ? PresetWords.own : StartPreset(rawValue: name).map { PresetWords.name(of: $0) }
++        }
++        let parts: [String?] = [
++            CountWords.vcpus(settings.cores), Formats.size(mib: settings.memoryMiB),
++            "\(settings.width)\u{00A0}\u{00D7}\u{00A0}\(settings.height)", ResolutionWords.dpi(settings.dotsPerInch),
++            RefreshRate(rawValue: settings.rate).map { RefreshRateWords.name(of: $0) }, preset,
++            settings.jit == true ? "JIT" : nil,
++        ]
++        return ResolutionWords.joined(parts.compactMap { $0 })
++    }
++
++    /// One line for a report among the earlier ones.
++    static func summary(_ report: PerformanceReport) -> String {
++        ResolutionWords.joined([smooth(report.figures), rates(report.figures)])
++    }
++
++    static func date(_ report: PerformanceReport) -> String {
++        report.date.formatted(date: .abbreviated, time: .shortened)
++    }
++
++    /// The report as it is shared: everything the page shows, in plain text.
++    static func text(of report: PerformanceReport) -> String {
++        let head = [
++            "oneUI for iOS \(report.version) (\(report.release))", date(report), settings(report.settings),
++            String(localized: "\(Int(report.figures.seconds.rounded())) s measured, \(Int(report.figures.motionSeconds.rounded())) s in motion"),
++        ]
++        return (head + lines(of: report).map { "\($0.title): \($0.value)" }).joined(separator: "\n")
++    }
++
++    private static func smooth(_ figures: PerformanceFigures) -> String {
++        guard let share = figures.smoothShare else { return still }
++        return String(localized: "\(percent(share)) of the time")
++    }
++
++    private static func rates(_ figures: PerformanceFigures) -> String {
++        guard let median = figures.medianRate, let slow = figures.slowRate else { return "\u{2013}" }
++        return String(localized: "\(median) fps, \(slow) at the slowest")
++    }
++
++    private static func graphics(_ figures: PerformanceFigures) -> String {
++        let size = Formats.size(bytes: figures.graphicsBytes)
++        guard figures.graphicsRefusals > 0 else { return size }
++        return String(localized: "\(size), full \(number(figures.graphicsRefusals)) times")
++    }
++
++    private static func heat(_ report: PerformanceReport) -> String {
++        let before = name(ofHeat: report.heatBefore)
++        let after = name(ofHeat: report.heatAfter)
++        return before == after ? after : "\(before) \u{2192} \(after)"
++    }
++
++    private static func name(ofHeat state: Int) -> String {
++        switch HostThermalState(rawValue: state) {
++        case .nominal, nil: String(localized: "Cool")
++        case .fair: String(localized: "Warm")
++        case .serious: String(localized: "Hot")
++        case .critical: String(localized: "Too hot")
++        }
++    }
++
++    private static func percent(_ share: Double) -> String {
++        share.formatted(.percent.precision(.fractionLength(0)))
++    }
++
++    private static func number(_ count: UInt64) -> String { count.formatted() }
++}
++
++/// The row of Settings that opens the report.
++struct PerformanceReportRow: View {
++    @Environment(AppModel.self) private var model
++    let open: () -> Void
++
++    var body: some View {
++        Button(action: open) {
++            HStack(spacing: 12) {
++                IconTile(symbol: "gauge.with.dots.needle.67percent")
++                Text(PerformanceWords.title)
++                    .foregroundStyle(Color.primary)
++                    .fixedSize(horizontal: false, vertical: true)
++                Spacer(minLength: 8)
++                if let left = model.performance.secondsLeft {
++                    Text(PerformanceWords.measuring(left))
++                        .font(.footnote)
++                        .foregroundStyle(.secondary)
++                }
++                Image(systemName: "chevron.forward")
++                    .font(.footnote.weight(.semibold))
++                    .foregroundStyle(Color(.tertiaryLabel))
++                    .accessibilityHidden(true)
++            }
++            .contentShape(.rect)
++        }
++        .accessibilityIdentifier("settings-performance-report")
++    }
++}
++
++/// The report: the button that measures, what the last measurement found with
++/// a way to share it, and the earlier ones.
++struct PerformanceReportPage: View {
++    @Environment(AppModel.self) private var model
++
++    var body: some View {
++        let performance = model.performance
++        List {
++            Section {
++                Button {
++                    performance.measure(in: model)
++                } label: {
++                    HStack(spacing: 12) {
++                        IconTile(symbol: "record.circle")
++                        Text(performance.secondsLeft.map { PerformanceWords.measuring($0) } ?? PerformanceWords.measure)
++                            .foregroundStyle(
++                                performance.canMeasure(in: model) ? Color.accentColor : Color(.secondaryLabel))
++                    }
++                }
++                .disabled(!performance.canMeasure(in: model))
++                .accessibilityIdentifier("performance-measure")
++            } footer: {
++                Text(performance.wasTooShort ? PerformanceWords.tooShort : PerformanceWords.how)
++            }
++            if let last = performance.reports.first { latest(last) }
++            if performance.reports.count > 1 { earlier(Array(performance.reports.dropFirst())) }
++        }
++        .navigationTitle(PerformanceWords.title)
++        .navigationBarTitleDisplayMode(.inline)
++    }
++
++    private func latest(_ report: PerformanceReport) -> some View {
++        Section {
++            ForEach(PerformanceWords.lines(of: report)) { line in
++                LabeledContent {
++                    Text(line.value)
++                        .monospacedDigit()
++                        .multilineTextAlignment(.trailing)
++                } label: {
++                    Text(line.title)
++                }
++            }
++            ShareLink(item: PerformanceWords.text(of: report)) {
++                Label(PerformanceWords.share, systemImage: "square.and.arrow.up")
++            }
++            .accessibilityIdentifier("performance-share")
++        } header: {
++            Text(PerformanceWords.last)
++        } footer: {
++            VStack(alignment: .leading, spacing: 6) {
++                Text(PerformanceWords.settings(report.settings))
++                Text(PerformanceWords.date(report))
++                Text(PerformanceWords.note)
++            }
++        }
++    }
++
++    private func earlier(_ reports: [PerformanceReport]) -> some View {
++        Section(PerformanceWords.earlier) {
++            ForEach(reports) { report in
++                VStack(alignment: .leading, spacing: 2) {
++                    Text(PerformanceWords.summary(report))
++                        .monospacedDigit()
++                    Text(PerformanceWords.settings(report.settings))
++                        .font(.footnote)
++                        .foregroundStyle(.secondary)
++                    Text(PerformanceWords.date(report))
++                        .font(.footnote)
++                        .foregroundStyle(.secondary)
++                }
++                .swipeActions {
++                    Button("Delete", systemImage: "trash", role: .destructive) { model.performance.remove(report) }
++                }
++            }
++        }
++    }
++}
+diff --git a/Andarium/Andarium/Shared/PreparedCodeSection.swift b/Andarium/Andarium/Shared/PreparedCodeSection.swift
+--- a/Andarium/Andarium/Shared/PreparedCodeSection.swift
++++ b/Andarium/Andarium/Shared/PreparedCodeSection.swift
+@@ -0,0 +1,35 @@
++// SPDX-License-Identifier: GPL-2.0-or-later
++//
++// Added for oneUI for iOS (2026-12-24); not part of Andarium.
++
++import AndariumCore
++import SwiftUI
++
++/// Home's "Prepared code", below Performance: a way out for a start that the
++/// translated code would spoil (`PreparedCodePreference`). It is there where a
++/// build carries the code, and applies at the next start.
++struct PreparedCodeSection: View {
++    @Environment(AppModel.self) private var model
++
++    var body: some View {
++        @Bindable var model = model
++        if model.guest != nil, model.translatedLibrariesAvailable {
++            HomeSection(title: "Prepared code") {
++                OptionRow(title: String(localized: "Use the prepared code"), symbol: "bolt.fill") {
++                    Toggle("Use the prepared code", isOn: $model.preparedCodeOn)
++                        .labelsHidden()
++                        .accessibilityIdentifier("prepared-code")
++                }
++            } footer: {
++                SectionNote(Self.note(isOn: model.preparedCodeOn))
++            }
++            .id("prepared-code")
++        }
++    }
++
++    static func note(isOn: Bool) -> String {
++        isOn
++            ? String(localized: "Android\u{2019}s libraries and interface run as code prepared for this chip, which is much faster. Turn it off only if Android no longer starts or its screen misbehaves.")
++            : String(localized: "Off: Android interprets everything and is much slower. Turn it on again once you know where the problem comes from.")
++    }
++}
 diff --git a/Andarium/Andarium/Shared/PresetSection.swift b/Andarium/Andarium/Shared/PresetSection.swift
 --- a/Andarium/Andarium/Shared/PresetSection.swift
 +++ b/Andarium/Andarium/Shared/PresetSection.swift
-@@ -0,0 +1,127 @@
+@@ -0,0 +1,235 @@
 +// SPDX-License-Identifier: GPL-2.0-or-later
 +//
-+// Added for Orbe (2026-12-22); not part of Andarium.
++// Added for Orbe (2026-12-22), with the person's own profile since 2026-12-23; not part of Andarium.
 +
 +import AndariumCore
 +import GuestHostCore
@@ -593,6 +1404,30 @@ diff --git a/Andarium/Andarium/Shared/PresetSection.swift b/Andarium/Andarium/Sh
 +    static let note = String(
 +        localized: "A profile sets the vCPUs, the memory, the resolution and the refresh rate of the next start. Your apps and files stay as they are.")
 +    static let custom = String(localized: "Your own settings: they are none of the three profiles.")
++
++    /// The person's own profile (`OwnPreset`).
++    static let own = String(localized: "My profile")
++    static let ownEmpty = String(localized: "Saves the settings in force, to come back to them with one tap.")
++    static let ownSave = String(localized: "Save the current settings")
++    static let ownReplace = String(localized: "Replace with the current settings")
++    static let ownRemove = String(localized: "Delete my profile")
++    static let ownOptions = String(localized: "Options of my profile")
++    static let ownSymbol = "person.fill"
++
++    /// "4 vCPUs · 3 GiB · 786 × 1704 · 60 Hz · Density: Large": what the
++    /// profile sets, with the density and the orientation where they are not
++    /// the ones a new installation has.
++    static func values(of own: OwnPreset, layout: GuestDisplayLayout?) -> String {
++        let settings = StartPreset.Settings(
++            cores: own.cores, memoryMiB: own.memoryMiB, scale: own.scale, rate: own.rate)
++        let more: [String?] = [
++            own.density == .standard ? nil : DensityWords.summary(of: own.density),
++            own.orientation == .auto ? nil : OrientationWords.name(of: own.orientation),
++        ]
++        return ResolutionWords.joined(
++            [values(of: settings, layout: layout)]
++                + more.compactMap { $0?.replacingOccurrences(of: " ", with: "\u{00A0}") })
++    }
 +
 +    static func name(of preset: StartPreset) -> String {
 +        switch preset {
@@ -658,17 +1493,101 @@ diff --git a/Andarium/Andarium/Shared/PresetSection.swift b/Andarium/Andarium/Sh
 +
 +    var body: some View {
 +        if model.guest != nil {
-+            let inForce = model.presetInForce
++            let ownInForce = model.ownPresetInForce
++            let inForce = ownInForce ? nil : model.presetInForce
 +            HomeSection(title: "Performance profile") {
 +                ForEach(StartPreset.allCases, id: \.self) { preset in
 +                    if preset != StartPreset.allCases.first { RowDivider() }
 +                    row(preset, selected: preset == inForce)
 +                }
++                RowDivider()
++                if let own = model.ownPreset {
++                    ownRow(own.admitted(on: model.host), selected: ownInForce)
++                } else {
++                    emptyOwnRow
++                }
 +            } footer: {
-+                SectionNote(inForce == nil ? PresetWords.custom : PresetWords.note)
++                SectionNote(inForce == nil && !ownInForce ? PresetWords.custom : PresetWords.note)
 +            }
 +            .id("preset")
 +        }
++    }
++
++    /// The person's own profile, and what can be done with it.
++    private func ownRow(_ own: OwnPreset, selected: Bool) -> some View {
++        let layout = model.resolutionLayout(of: own.scale, points: model.displayPoints)
++        let values = PresetWords.values(of: own, layout: layout)
++        return HStack(spacing: 0) {
++            Button { model.applyOwnPreset() } label: {
++                HStack(spacing: 12) {
++                    IconTile(symbol: PresetWords.ownSymbol, color: .purple)
++                    VStack(alignment: .leading, spacing: 1) {
++                        Text(PresetWords.own)
++                        Text(values)
++                            .font(.footnote)
++                            .foregroundStyle(.secondary)
++                    }
++                    .multilineTextAlignment(.leading)
++                    .fixedSize(horizontal: false, vertical: true)
++                    Spacer(minLength: 8)
++                    Image(systemName: "checkmark")
++                        .fontWeight(.semibold)
++                        .foregroundStyle(Color.accentColor)
++                        .opacity(selected ? 1 : 0)
++                        .accessibilityHidden(true)
++                }
++                .padding(.leading, 16)
++                .padding(.vertical, 12)
++                .contentShape(.rect)
++            }
++            .buttonStyle(.plain)
++            .accessibilityLabel("\(PresetWords.own), \(values)")
++            .accessibilityInputLabels([PresetWords.own])
++            .accessibilityAddTraits(selected ? .isSelected : [])
++            .accessibilityIdentifier("home-preset-own")
++            Menu {
++                Button(PresetWords.ownReplace, systemImage: "square.and.arrow.down") { model.saveOwnPreset() }
++                    .disabled(selected)
++                Button(PresetWords.ownRemove, systemImage: "trash", role: .destructive) { model.removeOwnPreset() }
++            } label: {
++                Image(systemName: "ellipsis.circle")
++                    .font(.title3)
++                    .foregroundStyle(Color.accentColor)
++                    .frame(width: 44, height: 44)
++                    .contentShape(.rect)
++            }
++            .accessibilityLabel(PresetWords.ownOptions)
++            .accessibilityIdentifier("home-preset-own-options")
++            .padding(.trailing, 6)
++        }
++    }
++
++    /// The place of the person's own profile while none is saved.
++    private var emptyOwnRow: some View {
++        Button { model.saveOwnPreset() } label: {
++            HStack(spacing: 12) {
++                IconTile(symbol: PresetWords.ownSymbol, color: .purple)
++                VStack(alignment: .leading, spacing: 1) {
++                    Text(PresetWords.own)
++                    Text(PresetWords.ownEmpty)
++                        .font(.footnote)
++                        .foregroundStyle(.secondary)
++                    Text(PresetWords.ownSave)
++                        .font(.footnote.weight(.semibold))
++                        .foregroundStyle(Color.accentColor)
++                }
++                .multilineTextAlignment(.leading)
++                .fixedSize(horizontal: false, vertical: true)
++                Spacer(minLength: 0)
++            }
++            .padding(.horizontal, 16)
++            .padding(.vertical, 12)
++            .contentShape(.rect)
++        }
++        .buttonStyle(.plain)
++        .accessibilityLabel("\(PresetWords.own), \(PresetWords.ownSave)")
++        .accessibilityInputLabels([PresetWords.own, PresetWords.ownSave])
++        .accessibilityIdentifier("home-preset-own-save")
 +    }
 +
 +    private func row(_ preset: StartPreset, selected: Bool) -> some View {
@@ -707,6 +1626,55 @@ diff --git a/Andarium/Andarium/Shared/PresetSection.swift b/Andarium/Andarium/Sh
 +        .accessibilityIdentifier("home-preset-\(preset.rawValue)")
 +    }
 +}
+diff --git a/Andarium/Andarium/Shared/Settings.swift b/Andarium/Andarium/Shared/Settings.swift
+--- a/Andarium/Andarium/Shared/Settings.swift
++++ b/Andarium/Andarium/Shared/Settings.swift
+@@ -1,4 +1,6 @@
+ // SPDX-License-Identifier: GPL-2.0-or-later
++//
++// Modified for oneUI for iOS, 2026-12-23: the performance report.
+ 
+ import AndariumCore
+ import SwiftUI
+@@ -35,6 +37,8 @@
+     @State private var addToHomeOpen = false
+     /// The Port forwarding page is pushed.
+     @State private var portForwardingOpen = false
++    /// The performance report is pushed.
++    @State private var performanceOpen = false
+ 
+     init(large: Bool, voiceOver: Bool = false) {
+         self.voiceOver = voiceOver
+@@ -74,6 +78,13 @@
+                     oldAppsOpen = true
+                 }
+                 .task {
++                    // A measurement ended: Settings came back to show it.
++                    guard model.performance.opensReport else { return }
++                    model.performance.opensReport = false
++                    detent = .large
++                    performanceOpen = true
++                }
++                .task {
+                     guard model.sessionPreset.portForwardPage, model.offersPortForwarding else { return }
+                     try? await Task.sleep(for: .milliseconds(400))
+                     portForwardingOpen = true
+@@ -100,6 +111,7 @@
+             }
+             .navigationDestination(isPresented: $oldAppsOpen) { OldAppsPage() }
+             .navigationDestination(isPresented: $portForwardingOpen) { PortForwardingPage() }
++            .navigationDestination(isPresented: $performanceOpen) { PerformanceReportPage() }
+             .navigationDestination(isPresented: $addToHomeOpen) {
+                 AddToHomeScreenPage(query: model.sessionPreset.addToHomeQuery ?? "")
+             }
+@@ -590,6 +602,7 @@
+             Toggle(isOn: $session.showStats.animation(.snappy)) {
+                 rowLabel("Show on screen", symbol: "rectangle.topthird.inset.filled")
+             }
++            if normalSession { PerformanceReportRow { performanceOpen = true } }
+         }
+         .id("stats")
+     }
 diff --git a/Andarium/Andarium.xcodeproj/project.xcproj b/Andarium/Andarium.xcodeproj/project.xcproj
 --- a/Andarium/Andarium.xcodeproj/project.xcproj
 +++ b/Andarium/Andarium.xcodeproj/project.xcproj
@@ -718,6 +1686,526 @@ diff --git a/Andarium/Andarium.xcodeproj/project.xcproj b/Andarium/Andarium.xcod
        "ja",
        "zh-Hans",
        "zh-Hant",
+diff --git a/Andarium/AndariumCore/Sources/AndariumCore/DisplayDensity.swift b/Andarium/AndariumCore/Sources/AndariumCore/DisplayDensity.swift
+--- a/Andarium/AndariumCore/Sources/AndariumCore/DisplayDensity.swift
++++ b/Andarium/AndariumCore/Sources/AndariumCore/DisplayDensity.swift
+@@ -0,0 +1,83 @@
++// SPDX-License-Identifier: GPL-2.0-or-later
++//
++// Added for oneUI for iOS (2026-12-23); not part of Andarium.
++
++import Foundation
++import GuestHostCore
++
++/// The Display sheet's "Display density": how large Android draws text, icons
++/// and buttons, whatever the resolution is. It multiplies the density the
++/// engine tells Android for the resolution (160 dots an inch for each guest
++/// pixel to a point), so it changes how much fits on the screen and not one
++/// pixel of what is drawn. Android reads the density when it starts.
++public enum DisplayDensity: String, CaseIterable, Equatable, Sendable {
++    case small
++    case standard
++    case large
++    case largest
++
++    /// The narrowest display Android's interface is made for, in its own
++    /// density-independent pixels: a density that leaves less is not offered.
++    public static let leastWidth = 320.0
++
++    /// What the density of the resolution is multiplied by.
++    public var factor: Double {
++        switch self {
++        case .small: 0.85
++        case .standard: 1
++        case .large: 1.1
++        case .largest: 1.2
++        }
++    }
++
++    /// The density Android is told where the resolution's own is
++    /// `dotsPerInch`.
++    public func applied(to dotsPerInch: Int) -> Int {
++        Int((Double(dotsPerInch) * factor).rounded())
++    }
++
++    /// How many density-independent pixels a side of `points` has.
++    public func width(points: Double) -> Int {
++        Int((points / factor).rounded())
++    }
++
++    /// The densities a display offers whose shorter side has `points`: those
++    /// that leave Android's interface room, and the standard one always. With
++    /// no size known yet, all of them.
++    public static func choices(points: Double?) -> [DisplayDensity] {
++        guard let points else { return allCases }
++        return allCases.filter { $0 == .standard || points / $0.factor >= leastWidth }
++    }
++
++    /// The density a display gets from this choice: one it does not offer is
++    /// the largest it does, and the choice itself stays as it was made.
++    public func shown(points: Double?) -> DisplayDensity {
++        let offered = Self.choices(points: points)
++        return offered.contains(self) ? self : offered.last ?? .standard
++    }
++}
++
++/// The density the person chose; the standard one until they do.
++public struct DisplayDensityPreference {
++    /// The stored value's key in the defaults database: a string, the raw
++    /// value of a `DisplayDensity`.
++    public static let key = "orbe.density"
++
++    private let defaults: UserDefaults
++
++    public init(defaults: UserDefaults = .standard) {
++        self.defaults = defaults
++    }
++
++    public var density: DisplayDensity {
++        defaults.string(forKey: Self.key).flatMap(DisplayDensity.init(rawValue:)) ?? .standard
++    }
++
++    public func keep(_ density: DisplayDensity) {
++        defaults.set(density.rawValue, forKey: Self.key)
++    }
++
++    /// The value a launch begins with: the kept one on a launch of the
++    /// person's own, the standard one on a harness's, which keeps nothing.
++    public func launch(automated: Bool) -> DisplayDensity { automated ? .standard : density }
++}
+diff --git a/Andarium/AndariumCore/Sources/AndariumCore/GuestOrientation.swift b/Andarium/AndariumCore/Sources/AndariumCore/GuestOrientation.swift
+--- a/Andarium/AndariumCore/Sources/AndariumCore/GuestOrientation.swift
++++ b/Andarium/AndariumCore/Sources/AndariumCore/GuestOrientation.swift
+@@ -0,0 +1,42 @@
++// SPDX-License-Identifier: GPL-2.0-or-later
++//
++// Added for oneUI for iOS (2026-12-23); not part of Andarium.
++
++import Foundation
++
++/// The Display sheet's "Orientation": which way up Android starts. The engine
++/// tells Android how the iPhone is held; what Android does with it is its own
++/// setting, which the image this application carries sets from the start's
++/// words (`StartFolder`) at every start. The person can still turn on
++/// Auto-rotate inside Android, and has it until the next start.
++public enum GuestOrientation: String, CaseIterable, Equatable, Sendable {
++    /// Android turns with the device.
++    case auto
++    case portrait
++    case landscape
++}
++
++/// The orientation the person chose; automatic until they do.
++public struct GuestOrientationPreference {
++    /// The stored value's key in the defaults database: a string, the raw
++    /// value of a `GuestOrientation`.
++    public static let key = "orbe.orientation"
++
++    private let defaults: UserDefaults
++
++    public init(defaults: UserDefaults = .standard) {
++        self.defaults = defaults
++    }
++
++    public var orientation: GuestOrientation {
++        defaults.string(forKey: Self.key).flatMap(GuestOrientation.init(rawValue:)) ?? .auto
++    }
++
++    public func keep(_ orientation: GuestOrientation) {
++        defaults.set(orientation.rawValue, forKey: Self.key)
++    }
++
++    /// The value a launch begins with: the kept one on a launch of the
++    /// person's own, automatic on a harness's, which keeps nothing.
++    public func launch(automated: Bool) -> GuestOrientation { automated ? .auto : orientation }
++}
+diff --git a/Andarium/AndariumCore/Sources/AndariumCore/OwnPreset.swift b/Andarium/AndariumCore/Sources/AndariumCore/OwnPreset.swift
+--- a/Andarium/AndariumCore/Sources/AndariumCore/OwnPreset.swift
++++ b/Andarium/AndariumCore/Sources/AndariumCore/OwnPreset.swift
+@@ -0,0 +1,94 @@
++// SPDX-License-Identifier: GPL-2.0-or-later
++//
++// Added for oneUI for iOS (2026-12-23); not part of Andarium.
++
++import Foundation
++import GuestHostCore
++
++/// Home's "My profile": the settings the person saved as their own, beside the
++/// three that come with the application (`StartPreset`). It has everything the
++/// next start is made of but the storage, which no profile touches.
++public struct OwnPreset: Codable, Equatable, Sendable {
++    public var cores: Int
++    public var memoryMiB: Int
++    public var scale: GuestDisplayScale
++    public var rate: RefreshRate
++    public var density: DisplayDensity
++    public var orientation: GuestOrientation
++
++    public init(
++        cores: Int, memoryMiB: Int, scale: GuestDisplayScale, rate: RefreshRate, density: DisplayDensity,
++        orientation: GuestOrientation
++    ) {
++        self.cores = cores
++        self.memoryMiB = memoryMiB
++        self.scale = scale
++        self.rate = rate
++        self.density = density
++        self.orientation = orientation
++    }
++
++    /// The same settings as this device admits them: a profile can have been
++    /// saved before the device's bounds changed (iOS lets the application hold
++    /// less memory once it is signed another way).
++    public func admitted(on host: HostDevice) -> OwnPreset {
++        var admitted = self
++        admitted.cores = min(max(cores, 1), max(host.processorCount, 1))
++        admitted.memoryMiB = host.memory.clamped(memoryMiB, vCPUs: admitted.cores)
++        return admitted
++    }
++
++    private enum CodingKeys: String, CodingKey {
++        case cores, memoryMiB, scale, rate, density, orientation
++    }
++
++    /// A rate, a density or an orientation of no known name reads as the
++    /// standard one, so that a profile is never lost over one of them.
++    public init(from decoder: any Decoder) throws {
++        let values = try decoder.container(keyedBy: CodingKeys.self)
++        cores = try values.decode(Int.self, forKey: .cores)
++        memoryMiB = try values.decode(Int.self, forKey: .memoryMiB)
++        scale = try values.decode(GuestDisplayScale.self, forKey: .scale)
++        rate = (try? values.decode(Int.self, forKey: .rate)).flatMap(RefreshRate.init(rawValue:)) ?? .standard
++        density = (try? values.decode(String.self, forKey: .density)).flatMap(DisplayDensity.init(rawValue:)) ?? .standard
++        orientation = (try? values.decode(String.self, forKey: .orientation))
++            .flatMap(GuestOrientation.init(rawValue:)) ?? .auto
++    }
++
++    public func encode(to encoder: any Encoder) throws {
++        var values = encoder.container(keyedBy: CodingKeys.self)
++        try values.encode(cores, forKey: .cores)
++        try values.encode(memoryMiB, forKey: .memoryMiB)
++        try values.encode(scale, forKey: .scale)
++        try values.encode(rate.rawValue, forKey: .rate)
++        try values.encode(density.rawValue, forKey: .density)
++        try values.encode(orientation.rawValue, forKey: .orientation)
++    }
++}
++
++/// The profile the person saved; nil until they save one.
++public struct OwnPresetPreference {
++    /// The stored value's key in the defaults database: the profile as JSON.
++    public static let key = "orbe.ownPreset"
++
++    private let defaults: UserDefaults
++
++    public init(defaults: UserDefaults = .standard) {
++        self.defaults = defaults
++    }
++
++    public var preset: OwnPreset? {
++        defaults.data(forKey: Self.key).flatMap { try? JSONDecoder().decode(OwnPreset.self, from: $0) }
++    }
++
++    /// Nil takes the saved profile away.
++    public func keep(_ preset: OwnPreset?) {
++        guard let preset else { return defaults.removeObject(forKey: Self.key) }
++        guard let data = try? JSONEncoder().encode(preset) else { return }
++        defaults.set(data, forKey: Self.key)
++    }
++
++    /// The value a launch begins with: the saved one on a launch of the
++    /// person's own, none on a harness's, which keeps nothing.
++    public func launch(automated: Bool) -> OwnPreset? { automated ? nil : preset }
++}
+diff --git a/Andarium/AndariumCore/Sources/AndariumCore/PerformanceMeasurement.swift b/Andarium/AndariumCore/Sources/AndariumCore/PerformanceMeasurement.swift
+--- a/Andarium/AndariumCore/Sources/AndariumCore/PerformanceMeasurement.swift
++++ b/Andarium/AndariumCore/Sources/AndariumCore/PerformanceMeasurement.swift
+@@ -0,0 +1,247 @@
++// SPDX-License-Identifier: GPL-2.0-or-later
++//
++// Added for oneUI for iOS (2026-12-23); not part of Andarium.
++
++import Foundation
++import GuestHostCore
++
++/// A measurement of Android while the person uses it: the runtime's counters
++/// read a few times a second, and what they say of how smooth it was.
++///
++/// Android draws a frame only when something on the screen changes, so the
++/// frames of a second say nothing by themselves: a still screen has none. The
++/// rates here are those of the moments in which something moved all along, a
++/// moment being the time between two readings: the guest offered frames in it,
++/// in the one before and in the one after.
++public struct PerformanceMeasurement: Sendable {
++    /// How long a measurement lasts, and how far apart its readings are.
++    public static let duration = Duration.seconds(30)
++    public static let interval = Duration.milliseconds(250)
++    /// Under this, there is nothing to say of a measurement that was cut short.
++    public static let leastSeconds = 5.0
++    /// A longer time between two readings is a pause, and not measured.
++    static let longestMoment = 1.0
++    /// The fewest frames a second a moment in motion has the guest offer.
++    static let leastMotionRate = 8.0
++
++    struct Moment: Equatable, Sendable {
++        var seconds: Double
++        var offered: UInt64
++        var presented: UInt64
++        /// The share of the guest's vCPUs that computed, 0 to 1.
++        var processor: Double
++
++        var offeredRate: Double { Double(offered) / seconds }
++        var presentedRate: Double { Double(presented) / seconds }
++    }
++
++    private(set) var moments: [Moment] = []
++    private var last: StatsSample?
++    private var ramHeld: UInt64 = 0
++    private var graphics: UInt64 = 0
++    private var refusals: UInt64 = 0
++
++    public init() {}
++
++    public mutating func record(_ sample: StatsSample) {
++        ramHeld = max(ramHeld, sample.ramHeldBytes)
++        graphics = max(graphics, sample.gpuMemoryUsedBytes)
++        defer { last = sample }
++        guard let before = last, before.bootIndex == sample.bootIndex,
++              sample.timestampNanoseconds > before.timestampNanoseconds,
++              sample.processorTimeNanoseconds >= before.processorTimeNanoseconds,
++              sample.presentedFrames >= before.presentedFrames, sample.offeredFrames >= before.offeredFrames,
++              sample.graphicsRefusals >= before.graphicsRefusals, sample.processorCount > 0
++        else { return }
++        let seconds = Double(sample.timestampNanoseconds - before.timestampNanoseconds) / 1e9
++        guard seconds <= Self.longestMoment else { return }
++        let busy = Double(sample.processorTimeNanoseconds - before.processorTimeNanoseconds) / 1e9
++        refusals += sample.graphicsRefusals - before.graphicsRefusals
++        moments.append(Moment(
++            seconds: seconds, offered: sample.offeredFrames - before.offeredFrames,
++            presented: sample.presentedFrames - before.presentedFrames,
++            processor: min(busy / (seconds * Double(sample.processorCount)), 1)))
++    }
++
++    public var seconds: Double { moments.reduce(0) { $0 + $1.seconds } }
++
++    /// What the readings say, for a display of `rate` frames a second; nil
++    /// where the measurement is too short to say anything.
++    public func figures(rate: RefreshRate) -> PerformanceFigures? {
++        guard seconds >= Self.leastSeconds else { return nil }
++        let motion = moments.indices.filter { index in
++            index > moments.startIndex && index < moments.endIndex - 1
++                && [index - 1, index, index + 1].allSatisfy { moments[$0].offeredRate >= Self.leastMotionRate }
++        }.map { moments[$0] }
++        // The rates of the moments in motion, the slowest first. A moment is
++        // no whole number of frames long, so the count is held to the display's.
++        let rates = motion.map { min($0.presentedRate, Double(rate.rawValue)) }.sorted()
++        // Smooth: at least nine frames of ten reached the screen in their time.
++        let smooth = rates.filter { $0 >= Double(rate.rawValue) * 0.9 }.count
++        let processor = moments.reduce(0) { $0 + $1.processor * $1.seconds } / seconds
++        let offered = moments.reduce(0) { $0 + $1.offered }
++        let presented = moments.reduce(0) { $0 + $1.presented }
++        return PerformanceFigures(
++            seconds: seconds, motionSeconds: motion.reduce(0) { $0 + $1.seconds },
++            medianRate: Self.value(at: 0.5, of: rates), slowRate: Self.value(at: 0.1, of: rates),
++            smoothShare: rates.isEmpty ? nil : Double(smooth) / Double(rates.count),
++            offeredFrames: offered, unshownFrames: offered > presented ? offered - presented : 0,
++            processorShare: processor, processorPeak: moments.map(\.processor).max() ?? 0,
++            ramHeldBytes: ramHeld, graphicsBytes: graphics, graphicsRefusals: refusals)
++    }
++
++    private static func value(at share: Double, of sorted: [Double]) -> Int? {
++        guard !sorted.isEmpty else { return nil }
++        let index = Int((Double(sorted.count - 1) * share).rounded())
++        return Int(sorted[index].rounded())
++    }
++}
++
++/// What one measurement found.
++public struct PerformanceFigures: Codable, Equatable, Sendable {
++    public var seconds: Double
++    /// How much of it something moved, which the three rates are of; they are
++    /// nil where nothing did.
++    public var motionSeconds: Double
++    /// Frames a second on the screen: half of the time in motion was faster,
++    /// and nine tenths of it were.
++    public var medianRate: Int?
++    public var slowRate: Int?
++    /// The share of the time in motion at nine tenths of the display's rate or
++    /// more, 0 to 1.
++    public var smoothShare: Double?
++    public var offeredFrames: UInt64
++    /// Frames Android drew that never reached the screen.
++    public var unshownFrames: UInt64
++    /// The share of the guest's vCPUs that computed, 0 to 1, over the whole
++    /// measurement and in its busiest moment.
++    public var processorShare: Double
++    public var processorPeak: Double
++    /// The most of the guest's memory this device held, and the most graphics
++    /// memory in use.
++    public var ramHeldBytes: UInt64
++    public var graphicsBytes: UInt64
++    /// How many times an application was refused graphics memory.
++    public var graphicsRefusals: UInt64
++}
++
++/// A measurement with the settings it was made with, as it is kept and shared.
++public struct PerformanceReport: Codable, Equatable, Sendable, Identifiable {
++    public struct Settings: Codable, Equatable, Sendable {
++        public var cores: Int
++        public var memoryMiB: Int
++        public var width: Int
++        public var height: Int
++        public var dotsPerInch: Int
++        public var rate: Int
++        /// The profile in force, as `StartPreset` names it, "own" for the
++        /// person's own; nil for settings of no profile.
++        public var preset: String?
++        /// Whether applications ran on the just-in-time engine; nil where there
++        /// is none to run on.
++        public var jit: Bool?
++
++        public init(
++            cores: Int, memoryMiB: Int, width: Int, height: Int, dotsPerInch: Int, rate: Int, preset: String?,
++            jit: Bool?
++        ) {
++            self.cores = cores
++            self.memoryMiB = memoryMiB
++            self.width = width
++            self.height = height
++            self.dotsPerInch = dotsPerInch
++            self.rate = rate
++            self.preset = preset
++            self.jit = jit
++        }
++    }
++
++    public var id: UUID
++    public var date: Date
++    /// The application's version, and the release of Android it carries.
++    public var version: String
++    public var release: String
++    public var settings: Settings
++    public var figures: PerformanceFigures
++    /// Android's own count of its memory in use.
++    public var memoryInUseBytes: UInt64?
++    /// From the tap on Start to Android being ready.
++    public var startSeconds: Int?
++    /// How hot iOS said the device was, when the measurement began and ended
++    /// (`HostThermalState`).
++    public var heatBefore: Int
++    public var heatAfter: Int
++    /// The battery the run used, in points of its charge for an hour; nil where
++    /// the run is too short to say, or the device was charging.
++    public var batteryPerHour: Double?
++
++    public init(
++        id: UUID = UUID(), date: Date, version: String, release: String, settings: Settings,
++        figures: PerformanceFigures, memoryInUseBytes: UInt64?, startSeconds: Int?,
++        heatBefore: HostThermalState, heatAfter: HostThermalState, batteryPerHour: Double?
++    ) {
++        self.id = id
++        self.date = date
++        self.version = version
++        self.release = release
++        self.settings = settings
++        self.figures = figures
++        self.memoryInUseBytes = memoryInUseBytes
++        self.startSeconds = startSeconds
++        self.heatBefore = heatBefore.rawValue
++        self.heatAfter = heatAfter.rawValue
++        self.batteryPerHour = batteryPerHour
++    }
++}
++
++/// What a run took from the battery since it began.
++public struct BatteryUse: Equatable, Sendable {
++    /// iOS says the charge in steps of a point or more: under these, the steps
++    /// weigh more than the use.
++    public static let leastSeconds = 600.0
++    public static let leastDrop = 0.02
++
++    private let level: Double
++    private let began: TimeInterval
++
++    /// Nil where the device does not say its charge (-1) or is charging.
++    public init?(level: Double, charging: Bool, at reading: TimeInterval) {
++        guard level >= 0, !charging else { return nil }
++        self.level = level
++        began = reading
++    }
++
++    /// Points of the charge for an hour; nil while it is too early to say, and
++    /// for a device that has been charged since.
++    public func perHour(level now: Double, charging: Bool, at reading: TimeInterval) -> Double? {
++        let seconds = reading - began
++        guard now >= 0, !charging, seconds >= Self.leastSeconds, level - now >= Self.leastDrop else { return nil }
++        return (level - now) * 100 * 3600 / seconds
++    }
++}
++
++/// The last measurements, the newest first, kept for the install so that the
++/// settings can be compared.
++public struct PerformanceReportStore {
++    public static let key = "orbe.performanceReports"
++    public static let most = 10
++
++    private let defaults: UserDefaults
++
++    public init(defaults: UserDefaults = .standard) { self.defaults = defaults }
++
++    /// Empty where none was made, and where what is kept cannot be read.
++    public var reports: [PerformanceReport] {
++        guard let data = defaults.data(forKey: Self.key) else { return [] }
++        return (try? JSONDecoder().decode([PerformanceReport].self, from: data)) ?? []
++    }
++
++    public func keep(_ reports: [PerformanceReport]) {
++        let kept = Array(reports.prefix(Self.most))
++        guard !kept.isEmpty, let data = try? JSONEncoder().encode(kept) else {
++            defaults.removeObject(forKey: Self.key)
++            return
++        }
++        defaults.set(data, forKey: Self.key)
++    }
++}
+diff --git a/Andarium/AndariumCore/Sources/AndariumCore/PreparedCode.swift b/Andarium/AndariumCore/Sources/AndariumCore/PreparedCode.swift
+--- a/Andarium/AndariumCore/Sources/AndariumCore/PreparedCode.swift
++++ b/Andarium/AndariumCore/Sources/AndariumCore/PreparedCode.swift
+@@ -0,0 +1,34 @@
++// SPDX-License-Identifier: GPL-2.0-or-later
++//
++// Added for oneUI for iOS (2026-12-24); not part of Andarium.
++
++import Foundation
++
++/// Home's "Use the prepared code": whether Android's libraries and interface
++/// run from the machine code translated from them ahead of time
++/// (`TranslatedLibrariesStart`). Andarium has no such switch: its list of
++/// translated files was run on devices before it shipped. This version's list
++/// is longer, so a person whose Android no longer comes up, or misbehaves, can
++/// start without it, and tell whether it is the reason.
++public struct PreparedCodePreference {
++    /// The stored value's key in the defaults database: a Boolean, there only
++    /// while the code is off.
++    public static let key = "orbe.preparedCode"
++
++    private let defaults: UserDefaults
++
++    public init(defaults: UserDefaults = .standard) {
++        self.defaults = defaults
++    }
++
++    /// On until the person turns it off.
++    public var isOn: Bool { defaults.object(forKey: Self.key) as? Bool ?? true }
++
++    public func keep(_ on: Bool) {
++        if on { defaults.removeObject(forKey: Self.key) } else { defaults.set(false, forKey: Self.key) }
++    }
++
++    /// The value a launch begins with: the kept one on a launch of the
++    /// person's own, on on a harness's, which states its own (`ANDARIUM_AOT`).
++    public func launch(automated: Bool) -> Bool { automated || isOn }
++}
 diff --git a/Andarium/AndariumCore/Sources/AndariumCore/RefreshRate.swift b/Andarium/AndariumCore/Sources/AndariumCore/RefreshRate.swift
 --- a/Andarium/AndariumCore/Sources/AndariumCore/RefreshRate.swift
 +++ b/Andarium/AndariumCore/Sources/AndariumCore/RefreshRate.swift
@@ -785,10 +2273,64 @@ diff --git a/Andarium/AndariumCore/Sources/AndariumCore/RefreshRate.swift b/Anda
 +    /// person's own, and the default on a harness's, which keeps nothing.
 +    public func launch(automated: Bool) -> Bool { automated ? false : isOn }
 +}
+diff --git a/Andarium/AndariumCore/Sources/AndariumCore/StartCaution.swift b/Andarium/AndariumCore/Sources/AndariumCore/StartCaution.swift
+--- a/Andarium/AndariumCore/Sources/AndariumCore/StartCaution.swift
++++ b/Andarium/AndariumCore/Sources/AndariumCore/StartCaution.swift
+@@ -0,0 +1,50 @@
++// SPDX-License-Identifier: GPL-2.0-or-later
++//
++// Added for oneUI for iOS (2026-12-23); not part of Andarium.
++
++import Foundation
++
++/// What the settings in force may make of the next start, beyond the memory
++/// that iOS is likely to end the application over, which Home already says
++/// (`MemoryWarning`). None of them keeps a start from being made: each is a
++/// setting the person may have good reasons for.
++public enum StartCaution: Equatable, Sendable {
++    /// One vCPU: Android waits for itself, and says that applications do not
++    /// answer.
++    case oneProcessor
++    /// Less memory than Android and one large application need together.
++    case littleMemory
++    /// More memory than leaves the graphics theirs (`MemoryPolicy.graphicsLineMiB`).
++    case graphicsMemory
++    /// Android's storage may still grow by more than this device has free.
++    case storage
++    /// More pixels a second than the device draws without getting hot.
++    case pixels
++
++    /// Below this, Android closes the application behind the one in use.
++    public static let comfortableMemoryMiB = 2048
++    /// The pixels a second of a full-screen iPhone at a scale of 2 and 60
++    /// frames a second, and a quarter more.
++    public static let comfortablePixelsPerSecond = 786 * 1704 * 60 * 5 / 4
++
++    /// The cautions of the settings in force, the one that matters most first.
++    /// - `pixels` is the size of the guest's display; nil while it is not
++    ///   known.
++    /// - `heldBytes` is what the guest's storage takes on this device now.
++    public static func list(
++        guest: Guest, host: HostDevice, pixels: Int?, rate: RefreshRate, heldBytes: UInt64
++    ) -> [StartCaution] {
++        var cautions: [StartCaution] = []
++        let capacity = UInt64(max(guest.pendingCapacityGiB ?? guest.capacityGiB, 0)) * Limits.bytesPerGiB
++        let left = capacity > heldBytes ? capacity - heldBytes : 0
++        if left > host.freeStorageBytes { cautions.append(.storage) }
++        if guest.cores == 1 { cautions.append(.oneProcessor) }
++        if guest.memoryMiB < comfortableMemoryMiB { cautions.append(.littleMemory) }
++        if host.memory.isShortOfGraphicsMemory(guest.memoryMiB, vCPUs: guest.cores),
++           !host.memory.isAboveSafe(guest.memoryMiB, vCPUs: guest.cores) {
++            cautions.append(.graphicsMemory)
++        }
++        if let pixels, pixels * rate.rawValue > comfortablePixelsPerSecond { cautions.append(.pixels) }
++        return cautions
++    }
++}
 diff --git a/Andarium/AndariumCore/Sources/AndariumCore/StartFolder.swift b/Andarium/AndariumCore/Sources/AndariumCore/StartFolder.swift
 --- a/Andarium/AndariumCore/Sources/AndariumCore/StartFolder.swift
 +++ b/Andarium/AndariumCore/Sources/AndariumCore/StartFolder.swift
-@@ -0,0 +1,127 @@
+@@ -0,0 +1,132 @@
 +// SPDX-License-Identifier: GPL-2.0-or-later
 +//
 +// Added for Orbe (2026-12-22); not part of Andarium.
@@ -837,14 +2379,19 @@ diff --git a/Andarium/AndariumCore/Sources/AndariumCore/StartFolder.swift b/Anda
 +        case path(String)
 +    }
 +
-+    /// What a start tells Android: the refresh rate, and the profile where the
-+    /// settings in force are one's. Android keeps what it was told and applies
-+    /// a value only when it changes, so what the person sets inside Android
-+    /// stays until something else is picked here.
-+    public static func words(preset: StartPreset?, rate: RefreshRate) -> [String] {
++    /// What a start tells Android: the refresh rate, the profile where the
++    /// settings in force are one's, and the orientation where it is not the
++    /// automatic one, which is what Android takes a start for that says none.
++    /// Android keeps what it was told and applies a value only when it
++    /// changes, so what the person sets inside Android stays until something
++    /// else is picked here.
++    public static func words(
++        preset: StartPreset?, rate: RefreshRate, orientation: GuestOrientation = .auto
++    ) -> [String] {
 +        var words: [String] = []
 +        if let preset { words.append("androidboot.orbe.profile=\(preset.rawValue)") }
 +        words.append("androidboot.orbe.refresh=\(rate.rawValue)")
++        if orientation != .auto { words.append("androidboot.orbe.orientation=\(orientation.rawValue)") }
 +        return words
 +    }
 +
@@ -1034,6 +2581,161 @@ diff --git a/Andarium/AndariumCore/Sources/AndariumCore/StartPreset.swift b/Anda
 +    /// person's own, none on a harness's.
 +    public func launch(automated: Bool) -> StartPreset? { automated ? nil : preset }
 +}
+diff --git a/Andarium/AndariumCore/Sources/AndariumCore/TranslatedLibraries.swift b/Andarium/AndariumCore/Sources/AndariumCore/TranslatedLibraries.swift
+--- a/Andarium/AndariumCore/Sources/AndariumCore/TranslatedLibraries.swift
++++ b/Andarium/AndariumCore/Sources/AndariumCore/TranslatedLibraries.swift
+@@ -1,10 +1,12 @@
+ // SPDX-License-Identifier: GPL-2.0-or-later
++// Modified for oneUI for iOS, 2026-12-24: comments on the prepared code's switch.
+ 
+ /// What one start of Android does about the translated libraries: Android's own
+ /// libraries (and the compiled Java of its boot image) run from the machine
+ /// code translated from them ahead of time, which a build that carries the
+-/// translated-code framework has. They are always used there; only an
+-/// automation launch keeps them out of a run (`ANDARIUM_AOT=0`). The facts
++/// translated-code framework has. They are used there unless the person turned
++/// them off (`PreparedCodePreference`) or an automation launch keeps them out
++/// of a run (`ANDARIUM_AOT=0`). The facts
+ /// that decide a start, and what the launch states and the session record
+ /// says. Both engines use them, the gadget engine and the JIT alike, so the
+ /// engine a start runs on is no part of it (`StartRecord.Engine`).
+@@ -12,7 +14,8 @@
+     /// The build carries the translated-code framework (`Acknowledgements`
+     /// reads the same fact).
+     public var buildCarries: Bool
+-    /// An automation launch keeps the libraries out of this start.
++    /// The person, or an automation launch, keeps the libraries out of this
++    /// start.
+     public var keptOut: Bool
+ 
+     public init(buildCarries: Bool, keptOut: Bool) {
+@@ -31,7 +34,7 @@
+     public enum Word: String, Equatable, Sendable, CaseIterable {
+         /// The libraries were on and the launch stated the release.
+         case on
+-        /// An automation launch kept them out.
++        /// The person or an automation launch kept them out.
+         case off
+         /// The build has no translated libraries.
+         case unavailable
+diff --git a/Andarium/AndariumCore/Sources/AndariumCore/UpdateKeepsake.swift b/Andarium/AndariumCore/Sources/AndariumCore/UpdateKeepsake.swift
+--- a/Andarium/AndariumCore/Sources/AndariumCore/UpdateKeepsake.swift
++++ b/Andarium/AndariumCore/Sources/AndariumCore/UpdateKeepsake.swift
+@@ -0,0 +1,26 @@
++// SPDX-License-Identifier: GPL-2.0-or-later
++//
++// Added for oneUI for iOS (2026-12-24); not part of Andarium.
++
++import Foundation
++
++extension TwoDiskStorage {
++    /// Before a newer Android first starts on the data: a snapshot of the
++    /// data as it is, in the person's own list, where it stays until they
++    /// delete it.
++    ///
++    /// The update's own copy (`InstanceFiles.snapshotPrefix`) puts the data
++    /// back when Android never comes up, and goes as soon as it does. This one
++    /// is for what shows later: with it the data returns to the state from
++    /// before the update, which the earlier version of the app can open. It is
++    /// a clone, so it takes no space until Android writes.
++    ///
++    /// It returns nil, and the update goes on, where no update is about to
++    /// begin and where the data cannot be kept: Android was not shut down, or
++    /// there is no room.
++    @discardableResult
++    public func keepBeforeUpdate(named name: String, now: Date = Date()) -> SnapshotSummary? {
++        guard case .update = startPlan() else { return nil }
++        return try? createSnapshot(named: name, now: now)
++    }
++}
+diff --git a/Andarium/AndariumCore/Tests/AndariumCoreTests/DisplayChoicesTests.swift b/Andarium/AndariumCore/Tests/AndariumCoreTests/DisplayChoicesTests.swift
+--- a/Andarium/AndariumCore/Tests/AndariumCoreTests/DisplayChoicesTests.swift
++++ b/Andarium/AndariumCore/Tests/AndariumCoreTests/DisplayChoicesTests.swift
+@@ -0,0 +1,84 @@
++// SPDX-License-Identifier: GPL-2.0-or-later
++//
++// Added for oneUI for iOS (2026-12-23); not part of Andarium.
++
++import Foundation
++import Testing
++@testable import AndariumCore
++
++/// The Display sheet's density and orientation: what each is worth, which ones
++/// a display offers and what is kept.
++struct DisplayChoicesTests {
++    private func withDefaults(_ body: (UserDefaults) throws -> Void) throws {
++        let name = "orbe-display-\(UUID().uuidString)"
++        let defaults = try #require(UserDefaults(suiteName: name))
++        defer { defaults.removePersistentDomain(forName: name) }
++        try body(defaults)
++    }
++
++    @Test func aDensityMultipliesTheResolutionsOwnAndTheStandardOneLeavesIt() {
++        #expect(DisplayDensity.allCases.map { $0.applied(to: 320) } == [272, 320, 352, 384])
++        #expect(DisplayDensity.allCases.map { $0.applied(to: 240) } == [204, 240, 264, 288])
++        #expect(DisplayDensity.standard.applied(to: 419) == 419)
++        // A larger density leaves fewer of Android's own pixels to a side.
++        #expect(DisplayDensity.allCases.map { $0.width(points: 393) } == [462, 393, 357, 328])
++    }
++
++    /// Android's interface is made for 320 of its own pixels at least: a density that leaves less is not offered,
++    /// and the standard one always is.
++    @Test func aDisplayOffersTheDensitiesThatLeaveAndroidRoom() {
++        #expect(DisplayDensity.choices(points: 393) == [.small, .standard, .large, .largest])
++        #expect(DisplayDensity.choices(points: 375) == [.small, .standard, .large])
++        #expect(DisplayDensity.choices(points: 320) == [.small, .standard])
++        #expect(DisplayDensity.choices(points: 250) == [.standard])
++        #expect(DisplayDensity.choices(points: nil) == DisplayDensity.allCases, "no size is known yet")
++        for points in stride(from: 200.0, through: 1100, by: 1) {
++            for density in DisplayDensity.choices(points: points) where density != .standard {
++                #expect(points / density.factor >= DisplayDensity.leastWidth, "\(density) at \(points)")
++            }
++        }
++    }
++
++    @Test func aDensityTheDisplayDoesNotOfferIsShownAsTheLargestItDoes() {
++        #expect(DisplayDensity.largest.shown(points: 393) == .largest)
++        #expect(DisplayDensity.largest.shown(points: 375) == .large)
++        #expect(DisplayDensity.large.shown(points: 320) == .standard)
++        #expect(DisplayDensity.small.shown(points: 250) == .standard)
++        #expect(DisplayDensity.largest.shown(points: nil) == .largest)
++    }
++
++    @Test func theDensityIsKeptAndAHarnessLaunchHasTheStandardOne() throws {
++        try withDefaults { defaults in
++            let kept = DisplayDensityPreference(defaults: defaults)
++            #expect(kept.density == .standard, "nothing chosen")
++            kept.keep(.large)
++            #expect(kept.density == .large && kept.launch(automated: false) == .large)
++            #expect(kept.launch(automated: true) == .standard)
++            defaults.set("huge", forKey: DisplayDensityPreference.key)
++            #expect(kept.density == .standard, "a word of no density is none")
++        }
++    }
++
++    @Test func theOrientationIsKeptAndAHarnessLaunchHasTheAutomaticOne() throws {
++        try withDefaults { defaults in
++            let kept = GuestOrientationPreference(defaults: defaults)
++            #expect(kept.orientation == .auto, "nothing chosen")
++            kept.keep(.landscape)
++            #expect(kept.orientation == .landscape && kept.launch(automated: false) == .landscape)
++            #expect(kept.launch(automated: true) == .auto)
++            defaults.set("sideways", forKey: GuestOrientationPreference.key)
++            #expect(kept.orientation == .auto)
++        }
++    }
++
++    /// Android is told the orientation only where one is chosen: with none it keeps what the person set inside it.
++    @Test func theStartSaysAnOrientationOnlyWhereOneIsChosen() {
++        #expect(StartFolder.words(preset: nil, rate: .sixty, orientation: .auto) == ["androidboot.orbe.refresh=60"])
++        #expect(StartFolder.words(preset: .eco, rate: .thirty, orientation: .landscape) == [
++            "androidboot.orbe.profile=eco", "androidboot.orbe.refresh=30", "androidboot.orbe.orientation=landscape",
++        ])
++        for orientation in GuestOrientation.allCases {
++            #expect(StartFolder.words(preset: .eco, rate: .sixty, orientation: orientation).allSatisfy(StartFolder.isAdmitted))
++        }
++    }
++}
 diff --git a/Andarium/AndariumCore/Tests/AndariumCoreTests/LocalizationTests.swift b/Andarium/AndariumCore/Tests/AndariumCoreTests/LocalizationTests.swift
 --- a/Andarium/AndariumCore/Tests/AndariumCoreTests/LocalizationTests.swift
 +++ b/Andarium/AndariumCore/Tests/AndariumCoreTests/LocalizationTests.swift
@@ -1061,6 +2763,309 @@ diff --git a/Andarium/AndariumCore/Tests/AndariumCoreTests/LocalizationTests.swi
      func aWordOfTheModelIsTranslated(language: String) {
          let english = Say.text("This virtual machine cannot start", in: "en")
          #expect(english == "This virtual machine cannot start")
+diff --git a/Andarium/AndariumCore/Tests/AndariumCoreTests/OwnPresetTests.swift b/Andarium/AndariumCore/Tests/AndariumCoreTests/OwnPresetTests.swift
+--- a/Andarium/AndariumCore/Tests/AndariumCoreTests/OwnPresetTests.swift
++++ b/Andarium/AndariumCore/Tests/AndariumCoreTests/OwnPresetTests.swift
+@@ -0,0 +1,80 @@
++// SPDX-License-Identifier: GPL-2.0-or-later
++//
++// Added for oneUI for iOS (2026-12-23); not part of Andarium.
++
++import AndariumCoreTestSupport
++import Foundation
++import GuestHostCore
++import Testing
++@testable import AndariumCore
++
++/// "My profile": what it holds, what a device admits of it and what is kept.
++struct OwnPresetTests {
++    private let phone = HostDevice(
++        name: "iPhone", processorCount: 6,
++        memory: MemoryPolicy(
++            maximumsMiB: Array(repeating: 3072, count: 6), defaultsMiB: Array(repeating: 2560, count: 6)),
++        freeStorageBytes: 40_000_000_000)
++    private let own = OwnPreset(
++        cores: 4, memoryMiB: 2560, scale: .factor(1.5), rate: .sixty, density: .large, orientation: .landscape)
++
++    private func withDefaults(_ body: (UserDefaults) throws -> Void) throws {
++        let name = "orbe-own-\(UUID().uuidString)"
++        let defaults = try #require(UserDefaults(suiteName: name))
++        defer { defaults.removePersistentDomain(forName: name) }
++        try body(defaults)
++    }
++
++    @Test(arguments: [GuestDisplayScale.native, .factor(1), .factor(1.5), .factor(2)])
++    func theProfileComesBackAsItWasSaved(_ scale: GuestDisplayScale) throws {
++        try withDefaults { defaults in
++            let kept = OwnPresetPreference(defaults: defaults)
++            #expect(kept.preset == nil)
++            for rate in RefreshRate.allCases {
++                for density in DisplayDensity.allCases {
++                    for orientation in GuestOrientation.allCases {
++                        let profile = OwnPreset(
++                            cores: 5, memoryMiB: 2304, scale: scale, rate: rate, density: density,
++                            orientation: orientation)
++                        kept.keep(profile)
++                        #expect(kept.preset == profile)
++                    }
++                }
++            }
++            #expect(kept.launch(automated: false) != nil && kept.launch(automated: true) == nil)
++            kept.keep(nil)
++            #expect(kept.preset == nil && defaults.object(forKey: OwnPresetPreference.key) == nil)
++        }
++    }
++
++    /// A later version may know a density this one does not: the rest of the profile is still the person's.
++    @Test func aValueOfNoKnownNameReadsAsTheStandardOneAndTheProfileIsNotLost() throws {
++        var fields = try #require(
++            try JSONSerialization.jsonObject(with: JSONEncoder().encode(own)) as? [String: Any])
++        fields["rate"] = 90
++        fields["density"] = "huge"
++        fields["orientation"] = nil
++        let read = try JSONDecoder().decode(OwnPreset.self, from: JSONSerialization.data(withJSONObject: fields))
++        #expect(read == OwnPreset(
++            cores: 4, memoryMiB: 2560, scale: .factor(1.5), rate: .standard, density: .standard, orientation: .auto))
++        try withDefaults { defaults in
++            defaults.set(Data("no profile".utf8), forKey: OwnPresetPreference.key)
++            #expect(OwnPresetPreference(defaults: defaults).preset == nil)
++        }
++    }
++
++    /// The device can admit less than when the profile was saved: iOS lets the application hold less memory once it is
++    /// signed another way.
++    @Test func aProfileIsHeldToWhatTheDeviceAdmits() {
++        #expect(own.admitted(on: phone) == own)
++        var large = own
++        large.cores = 10
++        large.memoryMiB = 8192
++        let admitted = large.admitted(on: phone)
++        #expect(admitted.cores == 6)
++        #expect(admitted.memoryMiB == phone.memory.maximumMiB(vCPUs: 6))
++        #expect(admitted.scale == large.scale && admitted.density == large.density, "more than the bounds changed")
++        large.cores = 0
++        #expect(large.admitted(on: phone).cores == 1)
++    }
++}
+diff --git a/Andarium/AndariumCore/Tests/AndariumCoreTests/PerformanceMeasurementTests.swift b/Andarium/AndariumCore/Tests/AndariumCoreTests/PerformanceMeasurementTests.swift
+--- a/Andarium/AndariumCore/Tests/AndariumCoreTests/PerformanceMeasurementTests.swift
++++ b/Andarium/AndariumCore/Tests/AndariumCoreTests/PerformanceMeasurementTests.swift
+@@ -0,0 +1,183 @@
++// SPDX-License-Identifier: GPL-2.0-or-later
++//
++// Added for oneUI for iOS (2026-12-23); not part of Andarium.
++
++import Foundation
++import GuestHostCore
++import Testing
++@testable import AndariumCore
++
++/// The performance report's arithmetic: which moments count as motion, what the
++/// rates are, and what is said of a measurement cut short.
++struct PerformanceMeasurementTests {
++    private static let start = StatsSample(
++        bootIndex: 0, processorCount: 4, timestampNanoseconds: 1_000_000_000, processorTimeNanoseconds: 0,
++        presentedFrames: 100, ramBytes: 2 << 30, ramHeldBytes: 1 << 30, gpuMemoryBudgetBytes: 1 << 30,
++        gpuMemoryUsedBytes: 300 << 20, offeredFrames: 100)
++
++    /// A measurement of `moments`, `step` milliseconds each: the frames the guest offered in it, those of them that
++    /// were shown, and the share of the four vCPUs that computed.
++    private func measured(
++        _ moments: [(offered: UInt64, shown: UInt64)], step: UInt64 = 250, busy: (Int) -> Double = { _ in 0.5 }
++    ) -> PerformanceMeasurement {
++        var measurement = PerformanceMeasurement()
++        var sample = Self.start
++        measurement.record(sample)
++        for (index, moment) in moments.enumerated() {
++            sample.timestampNanoseconds += step * 1_000_000
++            sample.processorTimeNanoseconds += UInt64(Double(step * 1_000_000) * 4 * busy(index))
++            sample.offeredFrames += moment.offered
++            sample.presentedFrames += moment.shown
++            measurement.record(sample)
++        }
++        return measurement
++    }
++
++    private func steady(_ count: Int, _ frames: UInt64 = 15) -> [(offered: UInt64, shown: UInt64)] {
++        Array(repeating: (frames, frames), count: count)
++    }
++
++    @Test func aStillScreenHasNoRateAndIsNotCalledSlow() throws {
++        let figures = try #require(measured(steady(120, 0)).figures(rate: .sixty))
++        #expect(figures.seconds == 30 && figures.motionSeconds == 0)
++        #expect(figures.medianRate == nil && figures.slowRate == nil && figures.smoothShare == nil)
++        #expect(abs(figures.processorShare - 0.5) < 0.001)
++    }
++
++    @Test func everyFrameInItsTimeIsTheDisplaysRateAndSmoothAllAlong() throws {
++        let figures = try #require(measured(steady(40)).figures(rate: .sixty))
++        #expect(figures.medianRate == 60 && figures.slowRate == 60 && figures.smoothShare == 1)
++        // The first and the last moment have no neighbour on one side.
++        #expect(figures.motionSeconds == 9.5)
++        #expect(figures.offeredFrames == 600 && figures.unshownFrames == 0)
++        // A quarter of a second is no whole number of frames: one more or one less is still smooth.
++        let uneven = (0..<40).map { index -> (offered: UInt64, shown: UInt64) in index.isMultiple(of: 2) ? (16, 16) : (14, 14) }
++        let other = try #require(measured(uneven).figures(rate: .sixty))
++        #expect(other.smoothShare == 1 && other.medianRate == 60)
++    }
++
++    @Test func halfTheRateIsSmoothOnlyOnADisplayOfThatRate() throws {
++        let half = measured(steady(20), step: 500)
++        let sixty = try #require(half.figures(rate: .sixty))
++        #expect(sixty.medianRate == 30 && sixty.smoothShare == 0)
++        let thirty = try #require(half.figures(rate: .thirty))
++        #expect(thirty.medianRate == 30 && thirty.smoothShare == 1)
++    }
++
++    /// Five moments of thirty-eight at 20 frames a second, in which Android drew the others for nothing.
++    @Test func slowMomentsAreTheSlowestTenthAndTheirLostFramesAreCounted() throws {
++        var moments = steady(40)
++        for index in [8, 9, 20, 30, 31] { moments[index] = (15, 5) }
++        let figures = try #require(measured(moments).figures(rate: .sixty))
++        #expect(figures.medianRate == 60 && figures.slowRate == 20)
++        #expect(abs((figures.smoothShare ?? 0) - 33.0 / 38) < 0.001)
++        #expect(figures.unshownFrames == 50 && figures.offeredFrames == 600)
++    }
++
++    /// A caret that blinks or a clock that changes is no motion, nor is the moment in which one begins or ends.
++    @Test func onlyAMomentBetweenTwoOthersInMotionCounts() throws {
++        var moments = steady(24, 0)
++        for index in 10...12 { moments[index] = (15, 15) }
++        moments[4] = (1, 1)
++        moments[18] = (15, 15)
++        let figures = try #require(measured(moments).figures(rate: .sixty))
++        #expect(figures.motionSeconds == 0.25 && figures.medianRate == 60)
++    }
++
++    @Test func aPauseAnotherBootAndCountersThatStartOverAreNotMeasured() {
++        var measurement = PerformanceMeasurement()
++        var sample = Self.start
++        measurement.record(sample)
++        sample.timestampNanoseconds += 5_000_000_000
++        measurement.record(sample)
++        #expect(measurement.seconds == 0, "the application was in the background")
++        sample.timestampNanoseconds += 250_000_000
++        measurement.record(sample)
++        #expect(measurement.seconds == 0.25)
++        sample.timestampNanoseconds += 250_000_000
++        sample.bootIndex = 1
++        measurement.record(sample)
++        #expect(measurement.seconds == 0.25, "Android restarted")
++        sample.timestampNanoseconds += 250_000_000
++        sample.presentedFrames = 0
++        measurement.record(sample)
++        #expect(measurement.seconds == 0.25, "the display was made again")
++        sample.timestampNanoseconds += 250_000_000
++        measurement.record(sample)
++        #expect(measurement.seconds == 0.5)
++    }
++
++    @Test func aMeasurementCutShortSaysNothing() {
++        #expect(measured(steady(19)).figures(rate: .sixty) == nil)
++        #expect(measured(steady(20)).figures(rate: .sixty) != nil)
++        #expect(PerformanceMeasurement().figures(rate: .sixty) == nil)
++    }
++
++    @Test func theProcessorHasItsMeanAndItsBusiestMoment() throws {
++        let figures = try #require(measured(steady(40), busy: { $0 == 7 ? 0.9 : 0.3 }).figures(rate: .sixty))
++        #expect(abs(figures.processorShare - (39 * 0.3 + 0.9) / 40) < 0.001)
++        #expect(abs(figures.processorPeak - 0.9) < 0.001)
++    }
++
++    @Test func theMemoryIsTheMostThatWasHeldAndTheRefusalsAreThoseOfTheMeasurement() throws {
++        var measurement = PerformanceMeasurement()
++        var sample = Self.start
++        sample.graphicsRefusals = 4
++        measurement.record(sample)
++        for index in 0..<40 {
++            sample.timestampNanoseconds += 250_000_000
++            sample.ramHeldBytes = index == 20 ? 3 << 30 : 1 << 30
++            sample.gpuMemoryUsedBytes = index == 30 ? 700 << 20 : 200 << 20
++            if index == 25 { sample.graphicsRefusals += 2 }
++            measurement.record(sample)
++        }
++        let figures = try #require(measurement.figures(rate: .sixty))
++        #expect(figures.ramHeldBytes == 3 << 30 && figures.graphicsBytes == 700 << 20)
++        #expect(figures.graphicsRefusals == 2)
++    }
++
++    // MARK: The battery
++
++    @Test func theBatteryIsPointsForAnHourOnceTheRunIsLongEnough() throws {
++        let use = try #require(BatteryUse(level: 0.8, charging: false, at: 1000))
++        let hour = try #require(use.perHour(level: 0.7, charging: false, at: 4600))
++        #expect(abs(hour - 10) < 0.001)
++        let half = try #require(use.perHour(level: 0.7, charging: false, at: 2800))
++        #expect(abs(half - 20) < 0.001)
++        #expect(use.perHour(level: 0.7, charging: false, at: 1500) == nil, "too early")
++        #expect(use.perHour(level: 0.79, charging: false, at: 4600) == nil, "one step of the charge says little")
++        #expect(use.perHour(level: 0.7, charging: true, at: 4600) == nil, "charging")
++        #expect(use.perHour(level: 0.9, charging: false, at: 4600) == nil, "charged since")
++        #expect(use.perHour(level: -1, charging: false, at: 4600) == nil, "not said")
++        #expect(BatteryUse(level: -1, charging: false, at: 0) == nil)
++        #expect(BatteryUse(level: 0.5, charging: true, at: 0) == nil)
++    }
++
++    // MARK: What is kept
++
++    private func report(_ number: Int) throws -> PerformanceReport {
++        PerformanceReport(
++            date: Date(timeIntervalSinceReferenceDate: 800_000_000 + Double(number)), version: "1.2", release: "r1",
++            settings: .init(
++                cores: 4, memoryMiB: 2560, width: 786, height: 1704, dotsPerInch: 320, rate: 60, preset: "balanced",
++                jit: number.isMultiple(of: 2) ? true : nil),
++            figures: try #require(measured(steady(40)).figures(rate: .sixty)),
++            memoryInUseBytes: number == 1 ? nil : 1_500_000_000, startSeconds: 41, heatBefore: .nominal,
++            heatAfter: .serious, batteryPerHour: number == 1 ? 12.5 : nil)
++    }
++
++    @Test func theLastTenAreKeptTheNewestFirst() throws {
++        let name = "orbe-report-\(UUID().uuidString)"
++        let defaults = try #require(UserDefaults(suiteName: name))
++        defer { defaults.removePersistentDomain(forName: name) }
++        let store = PerformanceReportStore(defaults: defaults)
++        #expect(store.reports.isEmpty)
++        let made = try (0..<12).map(report)
++        store.keep(made)
++        #expect(store.reports == Array(made.prefix(PerformanceReportStore.most)))
++        store.keep([])
++        #expect(store.reports.isEmpty && defaults.object(forKey: PerformanceReportStore.key) == nil)
++        defaults.set(Data("no report".utf8), forKey: PerformanceReportStore.key)
++        #expect(store.reports.isEmpty)
++    }
++}
+diff --git a/Andarium/AndariumCore/Tests/AndariumCoreTests/PreparedCodeTests.swift b/Andarium/AndariumCore/Tests/AndariumCoreTests/PreparedCodeTests.swift
+--- a/Andarium/AndariumCore/Tests/AndariumCoreTests/PreparedCodeTests.swift
++++ b/Andarium/AndariumCore/Tests/AndariumCoreTests/PreparedCodeTests.swift
+@@ -0,0 +1,28 @@
++// SPDX-License-Identifier: GPL-2.0-or-later
++//
++// Added for oneUI for iOS (2026-12-24); not part of Andarium.
++
++import Foundation
++import Testing
++@testable import AndariumCore
++
++/// Home's "Use the prepared code": on until the person turns it off.
++struct PreparedCodeTests {
++    @Test func itIsOnUntilThePersonTurnsItOffAndNothingIsStoredWhileOn() throws {
++        let name = "orbe-prepared-\(UUID().uuidString)"
++        let defaults = try #require(UserDefaults(suiteName: name))
++        defer { defaults.removePersistentDomain(forName: name) }
++        let kept = PreparedCodePreference(defaults: defaults)
++        #expect(kept.isOn)
++        kept.keep(true)
++        #expect(defaults.object(forKey: PreparedCodePreference.key) == nil)
++        kept.keep(false)
++        #expect(!PreparedCodePreference(defaults: defaults).isOn)
++        #expect(!kept.launch(automated: false))
++        // A harness's launch says itself what it wants.
++        #expect(kept.launch(automated: true))
++        kept.keep(true)
++        #expect(PreparedCodePreference(defaults: defaults).isOn)
++        #expect(defaults.object(forKey: PreparedCodePreference.key) == nil)
++    }
++}
 diff --git a/Andarium/AndariumCore/Tests/AndariumCoreTests/RefreshRateTests.swift b/Andarium/AndariumCore/Tests/AndariumCoreTests/RefreshRateTests.swift
 --- a/Andarium/AndariumCore/Tests/AndariumCoreTests/RefreshRateTests.swift
 +++ b/Andarium/AndariumCore/Tests/AndariumCoreTests/RefreshRateTests.swift
@@ -1115,6 +3120,105 @@ diff --git a/Andarium/AndariumCore/Tests/AndariumCoreTests/RefreshRateTests.swif
 +        #expect(!ThirtyFramesPreference(defaults: defaults).launch(automated: true))
 +        preference.keep(false)
 +        #expect(!ThirtyFramesPreference(defaults: defaults).isOn)
++    }
++}
+diff --git a/Andarium/AndariumCore/Tests/AndariumCoreTests/StartCautionTests.swift b/Andarium/AndariumCore/Tests/AndariumCoreTests/StartCautionTests.swift
+--- a/Andarium/AndariumCore/Tests/AndariumCoreTests/StartCautionTests.swift
++++ b/Andarium/AndariumCore/Tests/AndariumCoreTests/StartCautionTests.swift
+@@ -0,0 +1,95 @@
++// SPDX-License-Identifier: GPL-2.0-or-later
++//
++// Added for oneUI for iOS (2026-12-23); not part of Andarium.
++
++import AndariumCoreTestSupport
++import Foundation
++import GuestHostCore
++import Testing
++@testable import AndariumCore
++
++/// What Home says of settings that may make Android unstable or slow.
++struct StartCautionTests {
++    private func host(free: UInt64 = 40_000_000_000, memory: MemoryPolicy? = nil) -> HostDevice {
++        HostDevice(
++            name: "iPhone", processorCount: 6,
++            memory: memory ?? MemoryPolicy(
++                maximumsMiB: Array(repeating: 3072, count: 6), defaultsMiB: Array(repeating: 2560, count: 6)),
++            freeStorageBytes: free)
++    }
++
++    private func cautions(
++        _ change: (inout Guest) -> Void = { _ in }, on host: HostDevice? = nil, pixels: Int? = 786 * 1704,
++        rate: RefreshRate = .sixty, held: UInt64 = 0
++    ) -> [StartCaution] {
++        let host = host ?? self.host()
++        var guest = Guest.fresh(on: host)
++        change(&guest)
++        return StartCaution.list(guest: guest, host: host, pixels: pixels, rate: rate, heldBytes: held)
++    }
++
++    /// A new machine, and each of the three profiles, is warned about nothing.
++    @Test func aNewMachineAndTheThreeProfilesHaveNone() {
++        #expect(cautions().isEmpty)
++        #expect(cautions(pixels: nil).isEmpty, "the size is not known yet")
++        let host = host()
++        for preset in StartPreset.allCases {
++            let settings = preset.settings(
++                on: host, choices: ResolutionChoices(nativeScale: 3), standardScale: .factor(2),
++                offersHighRefresh: { _ in false })
++            let factor = settings.scale.resolved(nativeScale: 3) ?? 3
++            let found = cautions({
++                $0.cores = settings.cores
++                $0.memoryMiB = settings.memoryMiB
++            }, pixels: Int(393 * factor) * Int(852 * factor), rate: settings.rate)
++            #expect(found.isEmpty, "\(preset): \(found)")
++        }
++    }
++
++    @Test func oneProcessorAndLittleMemoryAreSaid() {
++        #expect(cautions({ $0.cores = 1 }) == [.oneProcessor])
++        #expect(cautions({ $0.memoryMiB = 2047 }) == [.littleMemory])
++        #expect(cautions({ $0.memoryMiB = 2048 }).isEmpty)
++    }
++
++    /// The storage grows as Android writes: what counts is what it may still take, not its whole size.
++    @Test func theStorageIsSaidWhereItMayStillGrowBeyondTheFreeSpace() {
++        let gib = Limits.bytesPerGiB
++        let host = host(free: 20 * gib)
++        #expect(cautions({ $0.capacityGiB = 21 }, on: host) == [.storage])
++        #expect(cautions({ $0.capacityGiB = 20 }, on: host).isEmpty)
++        #expect(cautions({ $0.capacityGiB = 21 }, on: host, held: gib).isEmpty, "a gibibyte of it is there already")
++        #expect(cautions({ $0.pendingCapacityGiB = 64 }, on: host) == [.storage], "a growth that waits for the start")
++        #expect(cautions({ $0.capacityGiB = 8 }, on: host, held: 9 * gib).isEmpty, "it holds more than its size")
++    }
++
++    /// Between the line of the graphics memory and the size iOS is likely to end the application over, which Home says
++    /// by itself.
++    @Test func theGraphicsMemoryIsSaidBelowTheSizeTheOtherWarningIsAbout() {
++        let memory = MemoryPolicy(
++            processorCount: 6, bound: { _ in 6144 }, defaultMemory: { _ in 4096 }, safeMemory: { _ in 5120 },
++            defaultHoldsGraphics: { _ in false }, graphicsMemory: { memory, _ in 5632 - memory })
++        let host = host(memory: memory)
++        let line = memory.graphicsLineMiB(vCPUs: 6)
++        #expect(line < 5120)
++        #expect(cautions({ $0.memoryMiB = line }, on: host).isEmpty)
++        #expect(cautions({ $0.memoryMiB = line + 1 }, on: host) == [.graphicsMemory])
++        #expect(cautions({ $0.memoryMiB = 5121 }, on: host).isEmpty, "the closing warning is the one shown")
++    }
++
++    /// 60 frames a second at the iPhone's native resolution are too many pixels, and 30 are not.
++    @Test func thePixelsOfASecondAreWhatCounts() {
++        let native = 1179 * 2556
++        #expect(cautions(pixels: native, rate: .sixty) == [.pixels])
++        #expect(cautions(pixels: native, rate: .thirty).isEmpty)
++        #expect(cautions(pixels: 786 * 1704, rate: .oneTwenty) == [.pixels])
++    }
++
++    @Test func whatMattersMostComesFirst() {
++        #expect(cautions({
++            $0.cores = 1
++            $0.memoryMiB = 1024
++            $0.capacityGiB = 256
++        }, pixels: 1179 * 2556) == [.storage, .oneProcessor, .littleMemory, .pixels])
 +    }
 +}
 diff --git a/Andarium/AndariumCore/Tests/AndariumCoreTests/StartFolderTests.swift b/Andarium/AndariumCore/Tests/AndariumCoreTests/StartFolderTests.swift
@@ -1389,6 +3493,66 @@ diff --git a/Andarium/AndariumCore/Tests/AndariumCoreTests/StartPresetTests.swif
 +        #expect(StartPresetPreference(defaults: defaults).preset == nil, "a value of no profile is none")
 +    }
 +}
+diff --git a/Andarium/AndariumCore/Tests/AndariumCoreTests/UpdateKeepsakeTests.swift b/Andarium/AndariumCore/Tests/AndariumCoreTests/UpdateKeepsakeTests.swift
+--- a/Andarium/AndariumCore/Tests/AndariumCoreTests/UpdateKeepsakeTests.swift
++++ b/Andarium/AndariumCore/Tests/AndariumCoreTests/UpdateKeepsakeTests.swift
+@@ -0,0 +1,56 @@
++// SPDX-License-Identifier: GPL-2.0-or-later
++//
++// Added for oneUI for iOS (2026-12-24); not part of Andarium.
++
++import Foundation
++import Testing
++@testable import AndariumCore
++
++/// The copy of the data that stays after an update of Android.
++@Suite(.enabled(if: temporaryVolumeClones), .serialized)
++struct UpdateKeepsakeTests {
++    /// The releases of versions 1.1 and 1.2 of this app, as their manifests name them.
++    private let before = snapshotRelease("20261214-los24-r39", build: 72)
++    private let after = snapshotRelease("20261224-oneuiforios-r40", build: 73, sha: String(repeating: "b", count: 64))
++
++    @Test func theDataOfTheEarlierVersionIsKeptOnceAndTheUpdateGoesOn() async throws {
++        let fixture = try await SnapshotFixture.make(release: before, marker: 7)
++        defer { fixture.cleanUp() }
++        let newer = fixture.app(on: after)
++        #expect(newer.startPlan() == .update(from: before.releaseID, to: after.releaseID))
++        let kept = try #require(newer.keepBeforeUpdate(named: "Before 1.2"))
++        #expect(kept.name == "Before 1.2" && kept.releaseID == before.releaseID)
++        try await newer.prepareStart(fixture.guest)
++        // The update has begun, and has its own copy: nothing more is kept.
++        #expect(newer.keepBeforeUpdate(named: "Again") == nil)
++        try newer.files.booted(release: after)
++        #expect(newer.startPlan() == .normal)
++        #expect(newer.keepBeforeUpdate(named: "Again") == nil)
++        #expect(newer.snapshotListing().items.map(\.name) == ["Before 1.2"])
++    }
++
++    @Test func goingBackFromItGivesTheEarlierVersionItsDataAgain() async throws {
++        let fixture = try await SnapshotFixture.make(release: before, marker: 7)
++        defer { fixture.cleanUp() }
++        let newer = fixture.app(on: after)
++        let kept = try #require(newer.keepBeforeUpdate(named: "Before 1.2"))
++        try await newer.prepareStart(fixture.guest)
++        try newer.files.booted(release: after)
++        try TestDisk.write(fixture.data, at: 0, count: 4096, value: 9)
++        try newer.files.complete(release: after, now: Date().addingTimeInterval(60))
++        // The earlier app refuses the data as it is now, and opens it once the copy is back.
++        #expect(fixture.storage.startPlan()?.allowsStart != true)
++        _ = try newer.restoreSnapshot(kept.id, guest: fixture.guest)
++        #expect(fixture.storage.startPlan() == .normal)
++        #expect(try TestDisk.read(fixture.data, at: 0) == [7])
++    }
++
++    @Test func dataAndroidDidNotCloseIsNotKeptAndDoesNotStopTheUpdate() async throws {
++        let fixture = try await SnapshotFixture.make(release: before, shutDown: false)
++        defer { fixture.cleanUp() }
++        let newer = fixture.app(on: after)
++        #expect(newer.keepBeforeUpdate(named: "Before 1.2") == nil)
++        try await newer.prepareStart(fixture.guest)
++        #expect(newer.snapshotListing().items.isEmpty)
++    }
++}
 diff --git a/Andarium/AndariumPreviewUITests/DisplayUITests.swift b/Andarium/AndariumPreviewUITests/DisplayUITests.swift
 --- a/Andarium/AndariumPreviewUITests/DisplayUITests.swift
 +++ b/Andarium/AndariumPreviewUITests/DisplayUITests.swift
@@ -1615,7 +3779,7 @@ diff --git a/Andarium/AndariumTests/DisplaySheetTests.swift b/Andarium/AndariumT
 +++ b/Andarium/AndariumTests/DisplaySheetTests.swift
 @@ -1,4 +1,5 @@
  // SPDX-License-Identifier: GPL-2.0-or-later
-+// Modified for Orbe, 2026-12-22: the refresh rates in place of the 120 Hz switch.
++// Modified for oneUI for iOS, 2026-12-23: the refresh rates in place of the 120 Hz switch; the density and the orientation.
  
  import AndariumCore
  import AndariumCoreTestSupport
@@ -1628,7 +3792,7 @@ diff --git a/Andarium/AndariumTests/DisplaySheetTests.swift b/Andarium/AndariumT
 -/// offered it, and one Save keeps what was changed (`FoldSessionHostingTests` has the layout in
 +/// row states the pixels, where the device offers the choice the screen area, and the refresh rate of the next
 +/// start; the sheet lists the display's areas, right below them the refresh rates, with 120 Hz where the screen is
-+/// offered it, and every resolution, and one Save keeps what was changed (`FoldSessionHostingTests` has the layout in
++/// offered it, every resolution, the densities and the orientations, and one Save keeps what was changed (`FoldSessionHostingTests` has the layout in
  /// every pose and the row following the choice, `SheetPresentationTests` the heights, `EdgesRuntimeTests` what
  /// Android is told, `ScreenAreaPreferenceTests` the rules of what is ticked and what saving stores). SwiftUI
  /// publishes its accessibility elements only while application accessibility is on (the Simulator preference
@@ -1655,7 +3819,7 @@ diff --git a/Andarium/AndariumTests/DisplaySheetTests.swift b/Andarium/AndariumT
      }
  
      /// Gives the model the size Home's probe reads: the size stated for the area in force, `window` where
-@@ -262,55 +271,60 @@
+@@ -262,55 +271,67 @@
      @Test func theRowsLineIsThePixelsTheScreenAreaAndTheRate() throws {
          let layout = try #require(GuestDisplayLayout(scale: .factor(2), points: CGSize(width: 402, height: 874), nativeScale: 3))
          let nbsp = "\u{00A0}"
@@ -1675,6 +3839,10 @@ diff --git a/Andarium/AndariumTests/DisplaySheetTests.swift b/Andarium/AndariumT
 -        #expect(DisplayWords.spokenSummary(layout: layout, area: .safeArea, highRefresh: false) == "Display, 804 by 1748, Safe area")
 -        #expect(DisplayWords.spokenSummary(layout: layout, area: .safeArea, highRefresh: true) == "Display, 804 by 1748, Safe area, 120 Hz")
 -        #expect(DisplayWords.spokenSummary(layout: layout, area: nil, highRefresh: true) == "Display, 804 by 1748, 120 Hz")
+-    }
+-
+-    /// The row adds "120 Hz" only while the next start asks for it: the setting is on and the screen is offered it.
+-    @Test func theRowSaysHundredAndTwentyHertzOnlyWhileTheNextStartAsksForIt() async throws {
 +        #expect(summary(layout, .whole, .oneTwenty) == "804\(nbsp)\u{00D7}\(nbsp)1748\(nbsp)\u{00B7} Whole\(nbsp)screen\(nbsp)\u{00B7} 120\(nbsp)Hz")
 +        #expect(summary(layout, nil, .oneTwenty) == "804\(nbsp)\u{00D7}\(nbsp)1748\(nbsp)\u{00B7} 120\(nbsp)Hz")
 +        #expect(summary(layout, nil, .thirty) == "804\(nbsp)\u{00D7}\(nbsp)1748\(nbsp)\u{00B7} 30\(nbsp)Hz")
@@ -1682,10 +3850,15 @@ diff --git a/Andarium/AndariumTests/DisplaySheetTests.swift b/Andarium/AndariumT
 +        #expect(DisplayWords.spokenSummary(layout: layout, area: .safeArea, rate: nil) == "Display, 804 by 1748, Safe area")
 +        #expect(DisplayWords.spokenSummary(layout: layout, area: .safeArea, rate: .oneTwenty) == "Display, 804 by 1748, Safe area, 120 Hz")
 +        #expect(DisplayWords.spokenSummary(layout: layout, area: nil, rate: .thirty) == "Display, 804 by 1748, 30 Hz")
-     }
- 
--    /// The row adds "120 Hz" only while the next start asks for it: the setting is on and the screen is offered it.
--    @Test func theRowSaysHundredAndTwentyHertzOnlyWhileTheNextStartAsksForIt() async throws {
++        // The density and the orientation are said only where they are not a new installation's.
++        #expect(
++            DisplayWords.summary(layout: layout, area: nil, rate: .sixty, density: .large, orientation: .landscape)
++                == "804\(nbsp)\u{00D7}\(nbsp)1748\(nbsp)\u{00B7} 60\(nbsp)Hz\(nbsp)\u{00B7} Density:\(nbsp)Large\(nbsp)\u{00B7} Landscape")
++        #expect(
++            DisplayWords.spokenSummary(layout: layout, area: nil, rate: .sixty, density: .small, orientation: .portrait)
++                == "Display, 804 by 1748, 60 Hz, Density: Small, Portrait")
++    }
++
 +    /// The row says the rate the next start has: 60 to begin with, the one chosen, and 60 again for a 120 Hz the
 +    /// screen no longer shows.
 +    @Test func theRowSaysTheRefreshRateOfTheNextStart() async throws {
@@ -1738,7 +3911,7 @@ diff --git a/Andarium/AndariumTests/DisplaySheetTests.swift b/Andarium/AndariumT
          ] {
              let home = try await HomeHost(model)
              let said = row(try await home.home())
-@@ -339,13 +353,13 @@
+@@ -339,13 +360,13 @@
              let home = try await HomeHost(model)
              let said = row(try await home.home())
              home.end()
@@ -1754,7 +3927,7 @@ diff --git a/Andarium/AndariumTests/DisplaySheetTests.swift b/Andarium/AndariumT
      }
  
      /// An island, a notch and an iPad name a screen area on any release; a Mac, a Vision Pro and a phone with a
-@@ -370,7 +384,7 @@
+@@ -370,7 +391,7 @@
                  let said = row(try await home.home())
                  home.end()
                  #expect(
@@ -1763,7 +3936,7 @@ diff --git a/Andarium/AndariumTests/DisplaySheetTests.swift b/Andarium/AndariumT
                      "\(name), release \(edges): \(String(describing: said))")
              }
          }
-@@ -401,7 +415,7 @@
+@@ -401,7 +422,7 @@
              let elements = try await home.home()
              home.end()
              #expect(
@@ -1772,7 +3945,7 @@ diff --git a/Andarium/AndariumTests/DisplaySheetTests.swift b/Andarium/AndariumT
                  "\(name): \(String(describing: row(elements)))")
              let change = try #require(elements.first { $0.label == Self.change }, "\(name): \(elements.map(\.label))")
              #expect(change.traits.contains(.button), "\(name): \(change.traits)")
-@@ -444,27 +458,22 @@
+@@ -444,27 +465,22 @@
          #expect(!before.contains(Self.change), "\(pose): \(before)")
      }
  
@@ -1808,34 +3981,36 @@ diff --git a/Andarium/AndariumTests/DisplaySheetTests.swift b/Andarium/AndariumT
          }
      }
  
-@@ -480,8 +489,9 @@
+@@ -480,8 +496,9 @@
  
      // MARK: The sheet
  
 -    /// VoiceOver reads the screen area's heading and rows, then the resolution's, then the footer once.
 -    @Test func theSheetReadsAreaThenResolutionThenTheFooter() async throws {
 +    /// VoiceOver reads the screen area's heading and rows, then the refresh rate's right below, then the
-+    /// resolution's, then the footer once.
++    /// resolution's, the density's and the orientation's, then the footer once.
 +    @Test func theSheetReadsAreaThenRateThenResolutionThenTheFooter() async throws {
          let model = model(screen: ScreenFixtures.island(), displayEdges: 1)
          measured(model)
          let sheet = try await SheetHost(model)
-@@ -490,7 +500,8 @@
+@@ -490,51 +507,51 @@
          let labels = elements.map(\.label)
          let at = { (label: String) in labels.firstIndex { $0.hasPrefix(label) } ?? Int.max }
          let order = [
 -            "Screen area", "Safe area, ", "Extend to bottom, ", "Whole screen, ", "Resolution", "1206 by 2622, ",
+-            "402 by 874, ", Self.footer,
 +            "Screen area", "Safe area, ", "Extend to bottom, ", "Whole screen, ", "Refresh rate", "30 Hz, ", "60 Hz, ",
 +            "This screen shows at most 60 frames a second.", "Resolution", "1206 by 2622, ",
-             "402 by 874, ", Self.footer,
++            "402 by 874, ", "Display density", "Small, ", "Standard, ", "Large, ", "Largest, ",
++            "Screen orientation", "Automatic, ", "Portrait, ", "Landscape, ", Self.footer,
          ]
          // The area in force is the whole screen, 402 by 874 points, at a native scale of 3.
-@@ -498,43 +509,41 @@
+         let positions = order.map(at)
          #expect(positions.allSatisfy { $0 != Int.max }, "\(labels)")
          #expect(positions == positions.sorted(), "\(labels)")
          #expect(labels.filter { $0 == Self.footer }.count == 1, "\(labels)")
 -        for heading in ["Screen area", "Resolution"] {
-+        for heading in ["Screen area", "Refresh rate", "Resolution"] {
++        for heading in ["Screen area", "Refresh rate", "Resolution", "Display density", "Screen orientation"] {
              let element = try #require(elements.first { $0.label == heading }, "\(labels)")
              #expect(element.traits.contains(.header), "\(heading)")
          }
@@ -1895,7 +4070,7 @@ diff --git a/Andarium/AndariumTests/DisplaySheetTests.swift b/Andarium/AndariumT
          let sheet = try await SheetHost(model)
          defer { sheet.end() }
          var elements = try await sheet.settled()
-@@ -542,43 +551,43 @@
+@@ -542,77 +559,125 @@
          #expect(try Self.save(in: elements).traits.contains(.notEnabled), "nothing is picked")
          #expect(!presented.isModalInPresentation)
  
@@ -1951,28 +4126,84 @@ diff --git a/Andarium/AndariumTests/DisplaySheetTests.swift b/Andarium/AndariumT
 -    /// One Save keeps the resolution and the switch together, and a Save of the resolution alone leaves the
 -    /// switch as it was, whichever way it stood.
 -    @Test func oneSaveKeepsTheResolutionAndTheSwitchAndEitherAloneLeavesTheOther() async throws {
-+    /// One Save keeps the resolution and the rate together, and a Save of the resolution alone leaves the rate as it
-+    /// was, whichever it was.
-+    @Test func oneSaveKeepsTheResolutionAndTheRateAndEitherAloneLeavesTheOther() async throws {
-         let model = showing(120)
+-        let model = showing(120)
++    /// The density and the orientation are picks like the others: touching one keeps nothing, Cancel drops it, and one
++    /// Save keeps both and nothing else.
++    @Test func theDensityAndTheOrientationAreDraftsThatSaveKeepsAndCancelDrops() async throws {
++        let model = stated(native: 3, limit: UInt64(8) << 30)
          let sheet = try await SheetHost(model)
          defer { sheet.end() }
-@@ -588,31 +597,33 @@
-         try await sheet.tap("Save")
+         var elements = try await sheet.settled()
+-        let other = try #require(Self.resolutions(elements).first { !$0.traits.contains(.selected) })
+-        try await sheet.tap(other.label)
+-        try await sheet.tap("Save")
++        #expect(elements.first { $0.label.hasPrefix("Standard, ") }?.traits.contains(.selected) == true)
++        #expect(elements.first { $0.label.hasPrefix("Automatic, ") }?.traits.contains(.selected) == true)
++        try await sheet.tap("Large, ")
++        try await sheet.tap("Landscape, ")
++        elements = try await sheet.settled()
++        #expect(elements.first { $0.label.hasPrefix("Large, ") }?.traits.contains(.selected) == true)
++        #expect(model.density == .standard && model.guestOrientation == .auto, "kept without Save")
++        try await sheet.tap("Cancel")
          #expect(await eventually { model.sheet == nil })
-         #expect(model.chosenScale != nil, "the resolution was not kept")
+-        #expect(model.chosenScale != nil, "the resolution was not kept")
 -        #expect(!model.highRefreshOn, "a Save of the resolution alone put the switch on")
-+        #expect(model.chosenRefreshRate == .sixty, "a Save of the resolution alone changed the rate")
++        #expect(model.density == .standard && model.guestOrientation == .auto, "Cancel kept a pick")
  
--        #expect(await eventually { sheet.home.presented == nil })
--        model.sheet = .display
+         #expect(await eventually { sheet.home.presented == nil })
+         model.sheet = .display
 -        elements = try await sheet.settled()
 -        let another = try #require(Self.resolutions(elements).first { !$0.traits.contains(.selected) })
 -        try await sheet.tap(another.label)
 -        try await sheet.tap(Self.refreshNote)
--        try await sheet.tap("Save")
--        #expect(await eventually { model.sheet == nil })
++        _ = try await sheet.settled()
++        try await sheet.tap("Large, ")
++        try await sheet.tap("Landscape, ")
+         try await sheet.tap("Save")
+         #expect(await eventually { model.sheet == nil })
 -        #expect(model.highRefreshOn, "the switch was not kept")
+-
+-        // On, and a Save of the resolution alone: still on.
++        #expect(model.density == .large && model.guestOrientation == .landscape)
++        #expect(model.chosenScale == nil && model.chosenRefreshRate == .sixty, "a Save changed what was not picked")
+         #expect(await eventually { sheet.home.presented == nil })
+-        model.sheet = .display
+-        elements = try await sheet.settled()
+-        let last = try #require(Self.resolutions(elements).first { !$0.traits.contains(.selected) })
+-        try await sheet.tap(last.label)
++        #expect(row(try await sheet.home.home()) == "Display, 804 by 1556, 60 Hz, Density: Large, Landscape")
++    }
++
++    /// A display too narrow for a density does not list it, and a stored one it does not list stays stored.
++    @Test func aNarrowDisplayDoesNotListTheDensitiesThatLeaveAndroidNoRoom() async throws {
++        let model = stated(native: 2, points: CGSize(width: 320, height: 480), limit: UInt64(8) << 30)
++        model.density = .largest
++        #expect(model.shownDensity == .standard)
++        let sheet = try await SheetHost(model)
++        defer { sheet.end() }
++        let elements = try await sheet.settled()
++        let labels = elements.map(\.label)
++        #expect(labels.contains { $0.hasPrefix("Small, ") } && labels.contains { $0.hasPrefix("Standard, ") }, "\(labels)")
++        #expect(!labels.contains { $0.hasPrefix("Large, ") || $0.hasPrefix("Largest, ") }, "\(labels)")
++        #expect(try Self.save(in: elements).traits.contains(.notEnabled), "nothing was picked")
++        #expect(model.density == .largest)
++    }
++
++    /// One Save keeps the resolution and the rate together, and a Save of the resolution alone leaves the rate as it
++    /// was, whichever it was.
++    @Test func oneSaveKeepsTheResolutionAndTheRateAndEitherAloneLeavesTheOther() async throws {
++        let model = showing(120)
++        let sheet = try await SheetHost(model)
++        defer { sheet.end() }
++        var elements = try await sheet.settled()
++        let other = try #require(Self.resolutions(elements).first { !$0.traits.contains(.selected) })
++        try await sheet.tap(other.label)
+         try await sheet.tap("Save")
+         #expect(await eventually { model.sheet == nil })
+-        #expect(model.highRefreshOn, "a Save of the resolution alone put the switch off")
++        #expect(model.chosenScale != nil, "the resolution was not kept")
++        #expect(model.chosenRefreshRate == .sixty, "a Save of the resolution alone changed the rate")
++
 +        for picked in [RefreshRate.oneTwenty, .thirty] {
 +            #expect(await eventually { sheet.home.presented == nil })
 +            model.sheet = .display
@@ -1983,16 +4214,7 @@ diff --git a/Andarium/AndariumTests/DisplaySheetTests.swift b/Andarium/AndariumT
 +            try await sheet.tap("Save")
 +            #expect(await eventually { model.sheet == nil })
 +            #expect(model.chosenRefreshRate == picked, "the rate was not kept")
- 
--        // On, and a Save of the resolution alone: still on.
--        #expect(await eventually { sheet.home.presented == nil })
--        model.sheet = .display
--        elements = try await sheet.settled()
--        let last = try #require(Self.resolutions(elements).first { !$0.traits.contains(.selected) })
--        try await sheet.tap(last.label)
--        try await sheet.tap("Save")
--        #expect(await eventually { model.sheet == nil })
--        #expect(model.highRefreshOn, "a Save of the resolution alone put the switch off")
++
 +            // A Save of the resolution alone: still that rate.
 +            #expect(await eventually { sheet.home.presented == nil })
 +            model.sheet = .display
@@ -2012,7 +4234,7 @@ diff --git a/Andarium/AndariumTests/DisplaySheetTests.swift b/Andarium/AndariumT
      @Test func theRowFollowsTheResolutionTickedAndNotTheOneSaved() async throws {
          let model = thirteenInch()
          try #require(model.resolutionLayout?.width == 2064 && model.resolutionLayout?.height == 2752)
-@@ -620,42 +631,39 @@
+@@ -620,42 +685,39 @@
          let sheet = try await SheetHost(model)
          defer { sheet.end() }
          var elements = try await sheet.settled()
@@ -2071,7 +4293,7 @@ diff --git a/Andarium/AndariumTests/DisplaySheetTests.swift b/Andarium/AndariumT
      @Test(arguments: [false, true])
      func aSaveWithNoRowLeavesTheStoredSetting(_ stored: Bool) async throws {
          let model = thirteenInch(chosen: .factor(1.5), on: stored)
-@@ -664,16 +672,16 @@
+@@ -664,16 +726,16 @@
          defer { sheet.end() }
          var elements = try await sheet.settled()
          try #require(Self.refresh(elements) != nil, "\(elements.map(\.label))")
@@ -2145,13 +4367,180 @@ diff --git a/Andarium/AndariumTests/LocalizationTests.swift b/Andarium/AndariumT
      ]
  
      @Test(arguments: ["en"] + LocalizationTests.languages)
+diff --git a/Andarium/AndariumTests/PerformanceReportsTests.swift b/Andarium/AndariumTests/PerformanceReportsTests.swift
+--- a/Andarium/AndariumTests/PerformanceReportsTests.swift
++++ b/Andarium/AndariumTests/PerformanceReportsTests.swift
+@@ -0,0 +1,163 @@
++// SPDX-License-Identifier: GPL-2.0-or-later
++//
++// Added for oneUI for iOS (2026-12-23); not part of Andarium.
++
++import AndariumCore
++import AndariumCoreTestSupport
++import GuestHostCore
++import SwiftUI
++import Testing
++import UIKit
++@testable import Andarium
++
++/// The performance report in the application: a measurement from the button to
++/// the page that shows it, against a scripted runtime (`PerformanceMeasurementTests`
++/// has the arithmetic).
++@MainActor
++@Suite(.serialized)
++struct PerformanceReportsTests {
++    private let host = HostDevice(
++        name: "iPhone", processorCount: 6, memory: MemoryPolicy(maximumsMiB: [4096]), freeStorageBytes: 40_000_000_000
++    )
++
++    /// A model whose guest runs, on a driver that answers `count` readings a quarter of a second apart with every
++    /// frame of a 60 Hz display.
++    private func running(_ count: Int) -> (AppModel, StubDriver) {
++        let model = AppModel(
++            guest: Guest.fresh(on: host), host: host,
++            system: SystemInfo(version: "17", release: "r9", kernel: "Linux 6.18", architecture: "arm64", appVersion: "1.2"),
++            capabilities: .device, createRequirementBytes: 1
++        )
++        let driver = StubDriver(plan: .normal)
++        driver.samples = (0..<count).map { index in
++            StatsSample(
++                bootIndex: 0, processorCount: 4, timestampNanoseconds: 1_000_000_000 + UInt64(index) * 250_000_000,
++                processorTimeNanoseconds: UInt64(index) * 500_000_000, presentedFrames: UInt64(index) * 15,
++                ramBytes: 2 << 30, ramHeldBytes: 1 << 30, gpuMemoryBudgetBytes: 1 << 30, gpuMemoryUsedBytes: 512 << 20,
++                offeredFrames: UInt64(index) * 16, graphicsRefusals: 0)
++        }
++        model.driver = driver
++        model.screenDidChange(nativeScale: 3, maximumFramesPerSecond: 60)
++        model.displayPointsDidChange(CGSize(width: 393, height: 852))
++        model.chooseResolution(.factor(2))
++        model.refreshPlan()
++        model.start(.normal)
++        model.finishBoot(.normal)
++        return (model, driver)
++    }
++
++    private func reports(_ body: (PerformanceReports, UserDefaults) async throws -> Void) async throws {
++        let name = "orbe-reports-\(UUID().uuidString)"
++        let defaults = try #require(UserDefaults(suiteName: name))
++        defer { defaults.removePersistentDomain(forName: name) }
++        try await body(PerformanceReports(defaults: defaults), defaults)
++    }
++
++    private func eventually(_ condition: () -> Bool) async -> Bool {
++        let deadline = ContinuousClock.now + .seconds(15)
++        while !condition(), ContinuousClock.now < deadline { try? await Task.sleep(for: .milliseconds(20)) }
++        return condition()
++    }
++
++    @Test func aMeasurementClosesSettingsAndComesBackWithItsReport() async throws {
++        try await reports { performance, defaults in
++            let (model, driver) = running(400)
++            model.sessionSettingsOpen = true
++            #expect(performance.canMeasure(in: model))
++            performance.measure(in: model, for: .seconds(1), every: .milliseconds(1), after: .zero)
++            #expect(performance.isMeasuring && !model.sessionSettingsOpen)
++            #expect(!performance.canMeasure(in: model), "two measurements at once")
++            #expect(await eventually { !performance.isMeasuring })
++            let report = try #require(performance.reports.first)
++            #expect(driver.statisticsAsked > 20)
++            #expect(report.version == "1.2" && report.release == "r9")
++            #expect(report.settings.width == 786 && report.settings.height == 1704 && report.settings.rate == 60)
++            #expect(report.settings.dotsPerInch == 320 && report.settings.cores == 6)
++            #expect(report.figures.medianRate == 60 && report.figures.smoothShare == 1)
++            #expect(performance.opensReport && model.sessionSettingsOpen, "Settings did not come back")
++            #expect(PerformanceReports(defaults: defaults).reports == performance.reports, "it was not kept")
++            performance.remove(report)
++            #expect(performance.reports.isEmpty && PerformanceReports(defaults: defaults).reports.isEmpty)
++        }
++    }
++
++    @Test func aMeasurementCutShortSaysSoAndMakesNoReport() async throws {
++        try await reports { performance, _ in
++            let (model, _) = running(3)
++            performance.measure(in: model, for: .milliseconds(200), every: .milliseconds(5), after: .zero)
++            #expect(await eventually { !performance.isMeasuring })
++            #expect(performance.wasTooShort && performance.reports.isEmpty && !performance.opensReport)
++        }
++    }
++
++    @Test func nothingIsMeasuredOnHome() async throws {
++        try await reports { performance, _ in
++            let (model, driver) = running(400)
++            model.phase = .home
++            #expect(!performance.canMeasure(in: model))
++            performance.measure(in: model)
++            #expect(!performance.isMeasuring && driver.statisticsAsked == 0)
++        }
++    }
++
++    /// The page and what is shared say the same, and a screen on which nothing moved is not called slow.
++    @Test func theReportSaysItsFiguresInWords() async throws {
++        func figures(_ frames: UInt64) throws -> PerformanceFigures {
++            var measurement = PerformanceMeasurement()
++            for index in UInt64(0)..<40 {
++                measurement.record(StatsSample(
++                    bootIndex: 0, processorCount: 4, timestampNanoseconds: 1_000_000_000 + index * 250_000_000,
++                    processorTimeNanoseconds: index * 500_000_000, presentedFrames: index * frames,
++                    ramHeldBytes: 1 << 30, gpuMemoryUsedBytes: 512 << 20, offeredFrames: index * frames))
++            }
++            return try #require(measurement.figures(rate: .sixty))
++        }
++        func report(_ frames: UInt64, preset: String?) throws -> PerformanceReport {
++            PerformanceReport(
++                date: .now, version: "1.2", release: "r9",
++                settings: .init(
++                    cores: 4, memoryMiB: 2560, width: 786, height: 1704, dotsPerInch: 320, rate: 60, preset: preset,
++                    jit: true),
++                figures: try figures(frames), memoryInUseBytes: 1_610_612_736, startSeconds: 41, heatBefore: .nominal,
++                heatAfter: .fair, batteryPerHour: 14)
++        }
++        let moving = try report(15, preset: "balanced")
++        #expect(PerformanceWords.lines(of: moving) == [
++            .init(title: "Smooth motion", value: "100% of the time"),
++            .init(title: "Frame rate in motion", value: "60 fps, 60 at the slowest"),
++            .init(title: "Frames never shown", value: "0 of 585"),
++            .init(title: "CPU", value: "50%, up to 50%"),
++            .init(title: "Memory held by Android", value: "1 GiB"),
++            .init(title: "Memory used in Android", value: "1.5 GiB"),
++            .init(title: "Graphics memory", value: "512 MiB"),
++            .init(title: "Start of Android", value: "41 s"),
++            .init(title: "Heat", value: "Cool \u{2192} Warm"),
++            .init(title: "Battery", value: "14% an hour"),
++        ])
++        let shared = PerformanceWords.text(of: moving)
++        #expect(shared.hasPrefix("oneUI for iOS 1.2 (r9)\n"))
++        #expect(shared.contains("Balanced") && shared.contains("JIT") && shared.contains("Smooth motion: 100% of the time"))
++        let still = try report(0, preset: PerformanceWords.ownPreset)
++        #expect(PerformanceWords.lines(of: still).first?.value == "Nothing moved")
++        #expect(PerformanceWords.settings(still.settings).contains("My profile"))
++    }
++
++    /// The page draws the button that measures and says what will happen.
++    @Test func thePageHasTheButtonAndSaysThatSettingsCloses() async throws {
++        let (model, _) = running(400)
++        let lease = try await HostWindow.take()
++        defer { lease.give() }
++        let controller = UIHostingController(
++            rootView: NavigationStack { PerformanceReportPage() }.environment(model))
++        lease.window.rootViewController = controller
++        var labels: [String] = []
++        let deadline = ContinuousClock.now + .seconds(10)
++        while !labels.contains(where: { $0.contains(PerformanceWords.measure) }), ContinuousClock.now < deadline {
++            try await Task.sleep(for: .milliseconds(150))
++            controller.view.layoutIfNeeded()
++            labels = ScreenTree.distinctNodes(in: controller.view).compactMap(\.accessibilityLabel)
++        }
++        #expect(labels.contains { $0.contains("Measure for 30 seconds") }, "\(labels)")
++        #expect(labels.contains { $0.hasPrefix("Settings closes: ") }, "\(labels)")
++    }
++}
 diff --git a/Andarium/AndariumTests/PresetSectionTests.swift b/Andarium/AndariumTests/PresetSectionTests.swift
 --- a/Andarium/AndariumTests/PresetSectionTests.swift
 +++ b/Andarium/AndariumTests/PresetSectionTests.swift
-@@ -0,0 +1,147 @@
+@@ -0,0 +1,258 @@
 +// SPDX-License-Identifier: GPL-2.0-or-later
 +//
-+// Added for Orbe (2026-12-22); not part of Andarium.
++// Added for Orbe (2026-12-22), with the person's own profile since 2026-12-23; not part of Andarium.
 +
 +import AndariumCore
 +import AndariumCoreTestSupport
@@ -2229,6 +4618,85 @@ diff --git a/Andarium/AndariumTests/PresetSectionTests.swift b/Andarium/Andarium
 +        #expect(model.presetInForce == nil)
 +    }
 +
++    /// The person's own profile: every setting of the start comes back with one tap, and the storage never moves.
++    @Test func theSettingsSavedAsMyProfileComeBackWithOneTap() throws {
++        let model = model()
++        #expect(model.ownPreset == nil && !model.ownPresetInForce)
++        model.applyOwnPreset()
++        #expect(model.presetInForce == .balanced, "a profile that is not there changed something")
++        model.apply(.performance)
++        model.guest?.cores = 4
++        model.density = .large
++        model.guestOrientation = .landscape
++        model.saveOwnPreset()
++        let capacity = model.guest?.capacityGiB
++        #expect(model.ownPresetInForce && model.presetInForce == nil && model.pickedPreset == nil)
++        #expect(model.startWords(asksForHighRefresh: false) == [
++            "androidboot.orbe.refresh=60", "androidboot.orbe.orientation=landscape",
++        ])
++        model.apply(.eco)
++        #expect(!model.ownPresetInForce && model.presetInForce == .eco)
++        #expect(model.density == .large, "one of the three profiles changed the density")
++        model.density = .standard
++        model.guestOrientation = .auto
++        model.applyOwnPreset()
++        #expect(model.ownPresetInForce && model.guest?.cores == 4 && model.guest?.memoryMiB == 2560)
++        #expect(model.chosenScale == .factor(1.5) && model.refreshRate == .sixty)
++        #expect(model.density == .large && model.guestOrientation == .landscape)
++        #expect(model.guest?.capacityGiB == capacity, "a profile changed the storage")
++        model.removeOwnPreset()
++        #expect(model.ownPreset == nil && !model.ownPresetInForce && model.guest?.cores == 4)
++    }
++
++    /// Settings that are both the person's and one of the three: the one that was picked last is ticked.
++    @Test func whereMyProfileIsOneOfTheThreeTheOnePickedIsTicked() {
++        let model = model()
++        model.saveOwnPreset()
++        #expect(model.ownPresetInForce && model.presetInForce == .balanced)
++        model.apply(.balanced)
++        #expect(!model.ownPresetInForce && model.presetInForce == .balanced)
++        model.applyOwnPreset()
++        #expect(model.ownPresetInForce)
++    }
++
++    @Test func theDensityTheOrientationAndMyProfileAreWrittenAndNotForAHarness() async throws {
++        let name = "orbe-tests-\(UUID().uuidString)"
++        let defaults = try #require(UserDefaults(suiteName: name))
++        defer { defaults.removePersistentDomain(forName: name) }
++        let model = model()
++        let keeper = PreferenceKeeper(model: model, defaults: defaults)
++        keeper.start()
++        model.density = .small
++        model.guestOrientation = .portrait
++        model.saveOwnPreset()
++        await (try #require(keeper.pending, "nothing was queued")).value
++        #expect(DisplayDensityPreference(defaults: defaults).density == .small)
++        #expect(GuestOrientationPreference(defaults: defaults).orientation == .portrait)
++        #expect(OwnPresetPreference(defaults: defaults).preset == model.ownPreset)
++
++        model.refreshRateDecidedByLaunch = true
++        model.density = .large
++        model.removeOwnPreset()
++        keeper.keep()
++        #expect(DisplayDensityPreference(defaults: defaults).density == .small, "a harness's choice was kept")
++        #expect(OwnPresetPreference(defaults: defaults).preset != nil)
++    }
++
++    /// What may make Android unstable is said on Home, in one card, and a new machine is told nothing.
++    @Test func homeSaysWhichSettingsToCheck() async throws {
++        let model = model()
++        #expect(model.startCautions.isEmpty)
++        model.guest?.cores = 1
++        model.guest?.capacityGiB = 256
++        model.chooseResolution(.native)
++        #expect(model.startCautions == [.storage, .oneProcessor, .pixels])
++        let lines = CautionWords.text(of: model.startCautions, model: model).split(separator: "\n")
++        #expect(lines.count == 3)
++        #expect(lines.first == "Storage: Android may grow to 256 GiB and only 37.3 GiB are free here. If this device fills up, Android stops and can lose data.")
++        model.setRefreshRate(.thirty)
++        #expect(!model.startCautions.contains(.pixels))
++    }
++
 +    /// 120 is told only by a start that asks for the 120 Hz display, at the size it boots at.
 +    @Test func aStartTellsHundredAndTwentyOnlyWithTheDisplayThatHasIt() {
 +        let model = model(screen: 120)
@@ -2283,6 +4751,38 @@ diff --git a/Andarium/AndariumTests/PresetSectionTests.swift b/Andarium/Andarium
 +        #expect(model.pickedPreset == .eco && model.presetInForce == .eco)
 +    }
 +
++    /// The fourth row, the person's own: what it offers while nothing is saved, and its values once something is.
++    @Test func theFourthRowSavesTheSettingsAndThenAppliesThem() async throws {
++        let model = model()
++        model.guest?.cores = 4
++        let lease = try await HostWindow.take()
++        defer { lease.give() }
++        let controller = UIHostingController(rootView: PresetSection().environment(model).frame(width: 390))
++        lease.window.rootViewController = controller
++        func own() async throws -> NSObject? {
++            let deadline = ContinuousClock.now + .seconds(10)
++            while ContinuousClock.now < deadline {
++                try await Task.sleep(for: .milliseconds(150))
++                controller.view.layoutIfNeeded()
++                let found = ScreenTree.distinctNodes(in: controller.view)
++                    .first { $0.accessibilityLabel?.hasPrefix("My profile, ") == true }
++                if let found { return found }
++            }
++            return nil
++        }
++        let empty = try #require(await own())
++        #expect(empty.accessibilityLabel == "My profile, Save the current settings")
++        #expect(empty.accessibilityActivate())
++        #expect(model.ownPreset?.cores == 4)
++        try await Task.sleep(for: .milliseconds(300))
++        let saved = try #require(await own())
++        #expect(saved.accessibilityLabel?.contains("4\u{00A0}vCPUs") == true, "\(String(describing: saved.accessibilityLabel))")
++        #expect(saved.accessibilityTraits.contains(.selected))
++        model.apply(.eco)
++        #expect(saved.accessibilityActivate())
++        #expect(model.guest?.cores == 4 && model.ownPresetInForce)
++    }
++
 +    @Test func thereIsNoSectionWithoutAMachine() async throws {
 +        let model = model()
 +        model.guest = nil
@@ -2296,6 +4796,49 @@ diff --git a/Andarium/AndariumTests/PresetSectionTests.swift b/Andarium/Andarium
 +        #expect(model.guest == nil && model.pickedPreset == nil)
 +    }
 +}
+diff --git a/Andarium/AndariumTests/TranslatedLibrariesStartTests.swift b/Andarium/AndariumTests/TranslatedLibrariesStartTests.swift
+--- a/Andarium/AndariumTests/TranslatedLibrariesStartTests.swift
++++ b/Andarium/AndariumTests/TranslatedLibrariesStartTests.swift
+@@ -1,4 +1,5 @@
+ // SPDX-License-Identifier: GPL-2.0-or-later
++// Modified for oneUI for iOS, 2026-12-24: the prepared code's switch.
+ 
+ import AndariumCore
+ import AndariumCoreTestSupport
+@@ -137,6 +138,33 @@
+         #expect(model.translatedLibrariesStart().word == .on)
+     }
+ 
++    /// Added for oneUI for iOS: Home's "Use the prepared code".
++    @Test func thePersonsSwitchKeepsTheLibrariesOutOfTheNextStart() {
++        let (model, _) = fixture(carried: true)
++        #expect(model.preparedCodeOn)
++        model.preparedCodeOn = false
++        #expect(model.translatedLibrariesStart().word == .off)
++        #expect(LiveRuntime.aotDisabled(for: LiveRuntime.translatedLibrariesStart(of: model)) == 1)
++        model.preparedCodeOn = true
++        #expect(LiveRuntime.aotDisabled(for: LiveRuntime.translatedLibrariesStart(of: model)) == 0)
++        // A harness's launch that keeps them out goes before the switch.
++        model.translatedLibrariesKeptOut = true
++        #expect(model.translatedLibrariesStart().word == .off)
++    }
++
++    @Test func theSwitchIsAtHomeOnlyInABuildThatCarriesTheLibraries() async throws {
++        let lease = try await HostWindow.take()
++        defer { lease.give() }
++        for carried in [true, false] {
++            let model = fixture(carried: carried).model
++            let controller = UIHostingController(rootView: PreparedCodeSection().environment(model))
++            lease.window.rootViewController = controller
++            controller.view.layoutIfNeeded()
++            try? await Task.sleep(for: .milliseconds(400))
++            #expect(switches(in: controller.view).count == (carried ? 1 : 0))
++        }
++    }
++
+     @Test func theBootRequestKeepsTheReleaseOutOnlyForALaunchThatKeepsTheLibrariesOutInABuildThatCarriesThem() {
+         func field(_ model: AppModel?) -> UInt32 {
+             LiveRuntime.aotDisabled(for: LiveRuntime.translatedLibrariesStart(of: model))
 diff --git a/Andarium/Localization/english-only.json b/Andarium/Localization/english-only.json
 --- a/Andarium/Localization/english-only.json
 +++ b/Andarium/Localization/english-only.json
@@ -2418,3 +4961,62 @@ diff --git a/Andarium/scripts/localization.py b/Andarium/scripts/localization.py
      check_project_languages(root, problems)
      check_catalog_inventory(root, problems)
      check_info_plist(root, all_keys.get("InfoPlist", set()), problems)
+diff --git a/GuestHost/Core/Sources/GuestHostCore/Session/Statistics.swift b/GuestHost/Core/Sources/GuestHostCore/Session/Statistics.swift
+--- a/GuestHost/Core/Sources/GuestHostCore/Session/Statistics.swift
++++ b/GuestHost/Core/Sources/GuestHostCore/Session/Statistics.swift
+@@ -1,4 +1,6 @@
+ // SPDX-License-Identifier: GPL-2.0-or-later
++//
++// Modified for oneUI for iOS, 2026-12-23: the frames offered and the graphics refusals are read too.
+ 
+ import Foundation
+ 
+@@ -25,11 +27,18 @@
+     /// against it; both 0 while there is no budget.
+     public var gpuMemoryBudgetBytes: UInt64
+     public var gpuMemoryUsedBytes: UInt64
++    /// Frames the guest offered since the display was made: with the ones that
++    /// reached the screen, how many it drew for nothing.
++    public var offeredFrames: UInt64
++    /// How many times the guest was told that the host's GPU had no room for
++    /// it, since the display was made.
++    public var graphicsRefusals: UInt64
+ 
+     public init(
+         bootIndex: UInt32, processorCount: UInt32, timestampNanoseconds: UInt64,
+         processorTimeNanoseconds: UInt64, presentedFrames: UInt64, ramBytes: UInt64 = 0,
+-        ramHeldBytes: UInt64 = 0, gpuMemoryBudgetBytes: UInt64 = 0, gpuMemoryUsedBytes: UInt64 = 0
++        ramHeldBytes: UInt64 = 0, gpuMemoryBudgetBytes: UInt64 = 0, gpuMemoryUsedBytes: UInt64 = 0,
++        offeredFrames: UInt64 = 0, graphicsRefusals: UInt64 = 0
+     ) {
+         self.bootIndex = bootIndex
+         self.processorCount = processorCount
+@@ -40,6 +49,8 @@
+         self.ramHeldBytes = ramHeldBytes
+         self.gpuMemoryBudgetBytes = gpuMemoryBudgetBytes
+         self.gpuMemoryUsedBytes = gpuMemoryUsedBytes
++        self.offeredFrames = offeredFrames
++        self.graphicsRefusals = graphicsRefusals
+     }
+ }
+ 
+diff --git a/GuestHost/Sources/GuestReadings.swift b/GuestHost/Sources/GuestReadings.swift
+--- a/GuestHost/Sources/GuestReadings.swift
++++ b/GuestHost/Sources/GuestReadings.swift
+@@ -1,4 +1,6 @@
+ // SPDX-License-Identifier: GPL-2.0-or-later
++//
++// Modified for oneUI for iOS, 2026-12-23: the frames offered and the graphics refusals are read too.
+ 
+ import Foundation
+ import GuestHostCore
+@@ -83,7 +85,8 @@
+             timestampNanoseconds: reading.timestamp_ns, processorTimeNanoseconds: reading.processor_time_ns,
+             presentedFrames: reading.presented_frames, ramBytes: reading.memory_bytes,
+             ramHeldBytes: reading.memory_held_bytes, gpuMemoryBudgetBytes: reading.gpu_memory_budget_bytes,
+-            gpuMemoryUsedBytes: reading.gpu_memory_used_bytes
++            gpuMemoryUsedBytes: reading.gpu_memory_used_bytes, offeredFrames: reading.offered_frames,
++            graphicsRefusals: reading.gpu_memory_refusals
+         )
+     }
+ 

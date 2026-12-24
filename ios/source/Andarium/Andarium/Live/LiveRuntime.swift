@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
-// Modified for Orbe, 2026-12-22: a start tells Android the refresh rate and the profile.
+// Modified for oneUI for iOS, 2026-12-23: a start tells Android the refresh rate, the profile, the orientation and the chosen density,
+// and an update keeps the data from before it.
 
 import AndariumCore
 import Foundation
@@ -836,6 +837,13 @@ final class LiveRuntime: RuntimeDriver {
         }
         #endif
         await settleSnapshotOperation()
+        // A newer Android is about to take the data over: a copy of it stays in the person's list (`UpdateKeepsake`).
+        // It measures the copy, which takes a moment for a large guest, so not on the main actor.
+        let storage = self.storage
+        let name = String(localized: "Before oneUI for iOS \(Self.ownVersion)")
+        if await Task.detached(operation: { storage.keepBeforeUpdate(named: name) != nil }).value {
+            print("Andarium: kept the data from before the update")
+        }
         do {
             try await storage.prepareStart(guest, progress: progress)
             rollForwardFailure = nil
@@ -843,6 +851,11 @@ final class LiveRuntime: RuntimeDriver {
             rollForwardFailure = SnapshotFailure(unfinished.cause)
             throw unfinished
         }
+    }
+
+    /// This version's number, which make-ipa.py writes ("1.2").
+    private static var ownVersion: String {
+        Bundle.main.object(forInfoDictionaryKey: "OrbeVersion") as? String ?? ""
     }
 
     /// What a start decided about the JIT, with the words its record carries.
@@ -1113,7 +1126,10 @@ final class LiveRuntime: RuntimeDriver {
         let memoryMiB = UInt32(run.guest.memoryMiB)
         runMemoryMiB = run.guest.memoryMiB
         let processorCount = UInt32(run.guest.cores)
-        let dotsPerInch = geometry.dotsPerInch
+        // The density of the resolution, times the one chosen for how large
+        // Android draws things.
+        let dotsPerInch = model.map { UInt32($0.shownDensity.applied(to: Int(geometry.dotsPerInch))) }
+            ?? geometry.dotsPerInch
         let adbKeyLine = adbIdentity?.publicKeyLine
         // The zone the host is in now, read at every start: the guest follows
         // it while its own automatic time zone is on.

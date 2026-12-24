@@ -2,59 +2,651 @@
   "Localizable": {
     "Refresh rate": {
       "comment": "Heading over the refresh rates in the Display sheet, right below the screen area's choices. Applies at the next start.",
-      "fr": "Fréquence de rafraîchissement", "es": "Frecuencia de actualización", "ja": "リフレッシュレート", "zh-Hans": "刷新率", "zh-Hant": "更新頻率"
+      "fr": "Fréquence de rafraîchissement",
+      "es": "Frecuencia de actualización",
+      "ja": "リフレッシュレート",
+      "zh-Hans": "刷新率",
+      "zh-Hant": "更新頻率"
     },
     "30 Hz": {
       "comment": "A refresh rate in the Display sheet. It also ends the words of Home's Display row while it is chosen. The unit is kept by every language.",
-      "fr": "30 Hz", "es": "30 Hz", "ja": "30 Hz", "zh-Hans": "30 Hz", "zh-Hant": "30 Hz"
+      "fr": "30 Hz",
+      "es": "30 Hz",
+      "ja": "30 Hz",
+      "zh-Hans": "30 Hz",
+      "zh-Hant": "30 Hz"
     },
     "60 Hz": {
       "comment": "A refresh rate in the Display sheet. It also ends the words of Home's Display row while it is chosen. The unit is kept by every language.",
-      "fr": "60 Hz", "es": "60 Hz", "ja": "60 Hz", "zh-Hans": "60 Hz", "zh-Hant": "60 Hz"
+      "fr": "60 Hz",
+      "es": "60 Hz",
+      "ja": "60 Hz",
+      "zh-Hans": "60 Hz",
+      "zh-Hant": "60 Hz"
     },
     "Less heat, and the battery lasts longer.": {
       "comment": "The line under 30 Hz in the Display sheet.",
-      "fr": "Moins de chaleur, et la batterie dure plus longtemps.", "es": "Menos calor y más duración de la batería.", "ja": "発熱を抑え、バッテリーが長持ちします。", "zh-Hans": "发热更少，电池更耐用。", "zh-Hant": "發熱更少，電池更耐用。"
+      "fr": "Moins de chaleur, et la batterie dure plus longtemps.",
+      "es": "Menos calor y más duración de la batería.",
+      "ja": "発熱を抑え、バッテリーが長持ちします。",
+      "zh-Hans": "发热更少，电池更耐用。",
+      "zh-Hant": "發熱更少，電池更耐用。"
     },
     "Smooth motion, for everyday use.": {
       "comment": "The line under 60 Hz in the Display sheet.",
-      "fr": "Mouvements fluides, pour tous les jours.", "es": "Movimiento fluido para el día a día.", "ja": "普段使いに適した滑らかな表示。", "zh-Hans": "画面流畅，适合日常使用。", "zh-Hant": "畫面流暢，適合日常使用。"
+      "fr": "Mouvements fluides, pour tous les jours.",
+      "es": "Movimiento fluido para el día a día.",
+      "ja": "普段使いに適した滑らかな表示。",
+      "zh-Hans": "画面流畅，适合日常使用。",
+      "zh-Hant": "畫面流暢，適合日常使用。"
     },
     "This screen shows at most 60 frames a second.": {
       "comment": "The note under the refresh rates in the Display sheet, on a device whose screen has no higher rate.",
-      "fr": "Cet écran affiche au plus 60 images par seconde.", "es": "Esta pantalla muestra como máximo 60 fotogramas por segundo.", "ja": "この画面の表示は毎秒60フレームまでです。", "zh-Hans": "这块屏幕每秒最多显示60帧。", "zh-Hant": "這個螢幕每秒最多顯示60格。"
+      "fr": "Cet écran affiche au plus 60 images par seconde.",
+      "es": "Esta pantalla muestra como máximo 60 fotogramas por segundo.",
+      "ja": "この画面の表示は毎秒60フレームまでです。",
+      "zh-Hans": "这块屏幕每秒最多显示60帧。",
+      "zh-Hant": "這個螢幕每秒最多顯示60格。"
     },
     "Performance profile": {
       "comment": "The header of Home's section with three ready-made sets of settings (Power saving, Balanced, Performance). Not the Profiles, which are separate virtual machines.",
-      "fr": "Profil de performances", "es": "Modo de rendimiento", "ja": "パフォーマンスプロファイル", "zh-Hans": "性能模式", "zh-Hant": "效能模式"
+      "fr": "Profil de performances",
+      "es": "Modo de rendimiento",
+      "ja": "パフォーマンスプロファイル",
+      "zh-Hans": "性能模式",
+      "zh-Hant": "效能模式"
     },
     "Power saving": {
       "comment": "The first of Home's performance profiles.",
-      "fr": "Économie d’énergie", "es": "Ahorro de energía", "ja": "省電力", "zh-Hans": "省电", "zh-Hant": "省電"
+      "fr": "Économie d’énergie",
+      "es": "Ahorro de energía",
+      "ja": "省電力",
+      "zh-Hans": "省电",
+      "zh-Hant": "省電"
     },
     "Balanced": {
       "comment": "The second of Home's performance profiles, what a new virtual machine starts with.",
-      "fr": "Équilibré", "es": "Equilibrado", "ja": "バランス", "zh-Hans": "均衡", "zh-Hant": "平衡"
+      "fr": "Équilibré",
+      "es": "Equilibrado",
+      "ja": "バランス",
+      "zh-Hans": "均衡",
+      "zh-Hant": "平衡"
     },
     "Short animations and Android’s battery saver.": {
       "comment": "What the Power saving profile also sets inside Android, under its vCPUs, memory, resolution and refresh rate.",
-      "fr": "Animations courtes et économiseur de batterie d’Android.", "es": "Animaciones cortas y ahorro de batería de Android.", "ja": "短いアニメーションとAndroidのバッテリーセーバー。", "zh-Hans": "更短的动画，并开启Android的省电模式。", "zh-Hant": "更短的動畫，並開啟Android的省電模式。"
+      "fr": "Animations courtes et économiseur de batterie d’Android.",
+      "es": "Animaciones cortas y ahorro de batería de Android.",
+      "ja": "短いアニメーションとAndroidのバッテリーセーバー。",
+      "zh-Hans": "更短的动画，并开启Android的省电模式。",
+      "zh-Hant": "更短的動畫，並開啟Android的省電模式。"
     },
     "The rate falls while nothing moves.": {
       "comment": "What the Balanced profile also sets inside Android: the refresh rate is lowered while the picture is still.",
-      "fr": "La fréquence baisse quand rien ne bouge.", "es": "La frecuencia baja cuando nada se mueve.", "ja": "動きがないときはレートが下がります。", "zh-Hans": "画面静止时会降低刷新率。", "zh-Hant": "畫面靜止時會降低更新頻率。"
+      "fr": "La fréquence baisse quand rien ne bouge.",
+      "es": "La frecuencia baja cuando nada se mueve.",
+      "ja": "動きがないときはレートが下がります。",
+      "zh-Hans": "画面静止时会降低刷新率。",
+      "zh-Hant": "畫面靜止時會降低更新頻率。"
     },
     "The rate never falls, and animations are quicker.": {
       "comment": "What the Performance profile also sets inside Android: the refresh rate is held, and animations take less time.",
-      "fr": "La fréquence ne baisse jamais, et les animations sont plus rapides.", "es": "La frecuencia no baja nunca y las animaciones son más rápidas.", "ja": "レートは下がらず、アニメーションも速くなります。", "zh-Hans": "刷新率从不降低，动画也更快。", "zh-Hant": "更新頻率從不降低，動畫也更快。"
+      "fr": "La fréquence ne baisse jamais, et les animations sont plus rapides.",
+      "es": "La frecuencia no baja nunca y las animaciones son más rápidas.",
+      "ja": "レートは下がらず、アニメーションも速くなります。",
+      "zh-Hans": "刷新率从不降低，动画也更快。",
+      "zh-Hant": "更新頻率從不降低，動畫也更快。"
     },
     "A profile sets the vCPUs, the memory, the resolution and the refresh rate of the next start. Your apps and files stay as they are.": {
       "comment": "The note under Home's performance profiles.",
-      "fr": "Un profil règle les processeurs virtuels, la mémoire, la résolution et la fréquence du prochain démarrage. Vos apps et vos fichiers ne changent pas.", "es": "Un modo ajusta las vCPU, la memoria, la resolución y la frecuencia del próximo inicio. Tus apps y archivos no cambian.", "ja": "プロファイルは、次回起動時のvCPU、メモリ、解像度、リフレッシュレートを設定します。アプリとファイルは変わりません。", "zh-Hans": "模式会设定下次启动的vCPU、内存、分辨率和刷新率。你的App和文件保持不变。", "zh-Hant": "模式會設定下次啟動的vCPU、記憶體、解析度和更新頻率。你的App和檔案保持不變。"
+      "fr": "Un profil règle les processeurs virtuels, la mémoire, la résolution et la fréquence du prochain démarrage. Vos apps et vos fichiers ne changent pas.",
+      "es": "Un modo ajusta las vCPU, la memoria, la resolución y la frecuencia del próximo inicio. Tus apps y archivos no cambian.",
+      "ja": "プロファイルは、次回起動時のvCPU、メモリ、解像度、リフレッシュレートを設定します。アプリとファイルは変わりません。",
+      "zh-Hans": "模式会设定下次启动的vCPU、内存、分辨率和刷新率。你的App和文件保持不变。",
+      "zh-Hant": "模式會設定下次啟動的vCPU、記憶體、解析度和更新頻率。你的App和檔案保持不變。"
     },
     "Your own settings: they are none of the three profiles.": {
       "comment": "The note under Home's performance profiles while a setting was changed by hand, so that no profile is ticked.",
-      "fr": "Vos propres réglages : ils ne correspondent à aucun des trois profils.", "es": "Tus propios ajustes: no son ninguno de los tres modos.", "ja": "独自の設定です。3つのプロファイルのどれとも一致しません。", "zh-Hans": "这是你自己的设置，与三种模式都不相同。", "zh-Hant": "這是你自己的設定，與三種模式都不相同。"
+      "fr": "Vos propres réglages : ils ne correspondent à aucun des trois profils.",
+      "es": "Tus propios ajustes: no son ninguno de los tres modos.",
+      "ja": "独自の設定です。3つのプロファイルのどれとも一致しません。",
+      "zh-Hans": "这是你自己的设置，与三种模式都不相同。",
+      "zh-Hant": "這是你自己的設定，與三種模式都不相同。"
+    },
+    "Display density": {
+      "comment": "Heading over the display densities in the Display sheet, below the resolutions: how large Android draws text, icons and buttons.",
+      "fr": "Densité d’affichage",
+      "es": "Densidad de la pantalla",
+      "ja": "表示密度",
+      "zh-Hans": "显示密度",
+      "zh-Hant": "顯示密度"
+    },
+    "A display size chosen inside Android stays as it is, whatever is chosen here.": {
+      "comment": "The note under the densities in the Display sheet. The display size is Android's own setting (Settings > Display > Display size).",
+      "fr": "Une taille d’affichage choisie dans Android reste telle quelle, quel que soit le choix fait ici.",
+      "es": "El tamaño de visualización elegido en Android se mantiene, elijas lo que elijas aquí.",
+      "ja": "Android内で選んだ表示サイズは、ここでの選択に関係なくそのまま保たれます。",
+      "zh-Hans": "在 Android 内选择的显示大小保持不变，不受此处选择影响。",
+      "zh-Hant": "在 Android 內選擇的顯示大小會維持不變，不受此處選擇影響。"
+    },
+    "Small": {
+      "comment": "A display density: smaller text and icons.",
+      "fr": "Petite",
+      "es": "Pequeña",
+      "ja": "小",
+      "zh-Hans": "小",
+      "zh-Hant": "小"
+    },
+    "Standard": {
+      "comment": "A display density: the one a new installation has.",
+      "fr": "Standard",
+      "es": "Estándar",
+      "ja": "標準",
+      "zh-Hans": "标准",
+      "zh-Hant": "標準"
+    },
+    "Large": {
+      "comment": "A display density: larger text and icons.",
+      "fr": "Grande",
+      "es": "Grande",
+      "ja": "大",
+      "zh-Hans": "大",
+      "zh-Hant": "大"
+    },
+    "Largest": {
+      "comment": "A display density: the largest text and icons.",
+      "fr": "Très grande",
+      "es": "Muy grande",
+      "ja": "最大",
+      "zh-Hans": "最大",
+      "zh-Hant": "最大"
+    },
+    "Density: %@": {
+      "comment": "Home's Display row and My profile: the display density where it is not the standard one, as in Density: Large.",
+      "fr": "Densité : %@",
+      "es": "Densidad: %@",
+      "ja": "密度: %@",
+      "zh-Hans": "密度：%@",
+      "zh-Hant": "密度：%@"
+    },
+    "More fits on the screen.": {
+      "comment": "The line under the density Small in the Display sheet.",
+      "fr": "Plus de contenu tient à l’écran.",
+      "es": "Cabe más contenido en la pantalla.",
+      "ja": "画面により多く表示できます。",
+      "zh-Hans": "屏幕可容纳更多内容。",
+      "zh-Hant": "螢幕可容納更多內容。"
+    },
+    "The size this screen is made for.": {
+      "comment": "The line under the density Standard in the Display sheet.",
+      "fr": "La taille prévue pour cet écran.",
+      "es": "El tamaño previsto para esta pantalla.",
+      "ja": "この画面に合わせた大きさです。",
+      "zh-Hans": "适合这块屏幕的大小。",
+      "zh-Hant": "適合這個螢幕的大小。"
+    },
+    "Close to the size of a large Android phone.": {
+      "comment": "The line under the density Large in the Display sheet: as wide in Android's own pixels as a large phone.",
+      "fr": "Proche de la taille d’un grand téléphone Android.",
+      "es": "Similar a la de un teléfono Android grande.",
+      "ja": "大型のAndroidスマートフォンに近い大きさです。",
+      "zh-Hans": "接近大屏 Android 手机的大小。",
+      "zh-Hant": "接近大螢幕 Android 手機的大小。"
+    },
+    "Easier to read and to touch.": {
+      "comment": "The line under the density Largest in the Display sheet.",
+      "fr": "Plus facile à lire et à toucher.",
+      "es": "Más fácil de leer y de tocar.",
+      "ja": "読みやすく、タッチしやすくなります。",
+      "zh-Hans": "更易阅读和点按。",
+      "zh-Hant": "更容易閱讀和點按。"
+    },
+    "%lld dp wide": {
+      "comment": "Part of the line under a density in the Display sheet: the display's width in Android's density-independent pixels (dp), a unit every language keeps.",
+      "fr": "%lld dp de large",
+      "es": "%lld dp de ancho",
+      "ja": "幅%lld dp",
+      "zh-Hans": "宽 %lld dp",
+      "zh-Hant": "寬 %lld dp"
+    },
+    "Screen orientation": {
+      "comment": "Heading over the orientations in the Display sheet: which way up Android starts.",
+      "fr": "Orientation de l’écran",
+      "es": "Orientación de la pantalla",
+      "ja": "画面の向き",
+      "zh-Hans": "屏幕方向",
+      "zh-Hant": "螢幕方向"
+    },
+    "Automatic": {
+      "comment": "A screen orientation in the Display sheet: Android turns with the device.",
+      "fr": "Automatique",
+      "es": "Automática",
+      "ja": "自動",
+      "zh-Hans": "自动",
+      "zh-Hant": "自動"
+    },
+    "Portrait": {
+      "comment": "A screen orientation in the Display sheet, also in Home's Display row and in My profile.",
+      "fr": "Portrait",
+      "es": "Vertical",
+      "ja": "縦",
+      "zh-Hans": "竖屏",
+      "zh-Hant": "直向"
+    },
+    "Landscape": {
+      "comment": "A screen orientation in the Display sheet, also in Home's Display row and in My profile.",
+      "fr": "Paysage",
+      "es": "Horizontal",
+      "ja": "横",
+      "zh-Hans": "横屏",
+      "zh-Hant": "橫向"
+    },
+    "Android turns with the device.": {
+      "comment": "The line under the orientation Automatic in the Display sheet.",
+      "fr": "Android tourne avec l’appareil.",
+      "es": "Android gira con el dispositivo.",
+      "ja": "Androidはデバイスの向きに合わせて回転します。",
+      "zh-Hans": "Android 随设备旋转。",
+      "zh-Hant": "Android 會隨裝置旋轉。"
+    },
+    "Android stays upright.": {
+      "comment": "The line under the orientation Portrait in the Display sheet.",
+      "fr": "Android reste à la verticale.",
+      "es": "Android se mantiene en vertical.",
+      "ja": "Androidは縦向きのままです。",
+      "zh-Hans": "Android 保持竖屏。",
+      "zh-Hant": "Android 保持直向。"
+    },
+    "Android stays on its side, for videos and games.": {
+      "comment": "The line under the orientation Landscape in the Display sheet.",
+      "fr": "Android reste à l’horizontale, pour les vidéos et les jeux.",
+      "es": "Android se mantiene en horizontal, para vídeos y juegos.",
+      "ja": "Androidは横向きのままです。動画やゲームに適しています。",
+      "zh-Hans": "Android 保持横屏，适合视频和游戏。",
+      "zh-Hant": "Android 保持橫向，適合影片和遊戲。"
+    },
+    "My profile": {
+      "comment": "The fourth of Home's performance profiles: the settings the person saved as their own. Not the Profiles, which are separate virtual machines.",
+      "fr": "Mon profil",
+      "es": "Mi modo",
+      "ja": "マイプロファイル",
+      "zh-Hans": "我的模式",
+      "zh-Hant": "我的模式"
+    },
+    "Saves the settings in force, to come back to them with one tap.": {
+      "comment": "The line under My profile while nothing is saved in it.",
+      "fr": "Enregistre les réglages actuels, pour y revenir d’un toucher.",
+      "es": "Guarda los ajustes actuales para volver a ellos con un toque.",
+      "ja": "現在の設定を保存し、ワンタップで戻せます。",
+      "zh-Hans": "保存当前设置，轻点一下即可恢复。",
+      "zh-Hant": "儲存目前的設定，點一下即可恢復。"
+    },
+    "Save the current settings": {
+      "comment": "The button of My profile while nothing is saved in it.",
+      "fr": "Enregistrer les réglages actuels",
+      "es": "Guardar los ajustes actuales",
+      "ja": "現在の設定を保存",
+      "zh-Hans": "保存当前设置",
+      "zh-Hant": "儲存目前的設定"
+    },
+    "Replace with the current settings": {
+      "comment": "A button of My profile's menu: saves the settings in force over the saved ones.",
+      "fr": "Remplacer par les réglages actuels",
+      "es": "Sustituir por los ajustes actuales",
+      "ja": "現在の設定に置き換える",
+      "zh-Hans": "替换为当前设置",
+      "zh-Hant": "以目前的設定取代"
+    },
+    "Delete my profile": {
+      "comment": "A button of My profile's menu.",
+      "fr": "Supprimer mon profil",
+      "es": "Eliminar mi modo",
+      "ja": "マイプロファイルを削除",
+      "zh-Hans": "删除我的模式",
+      "zh-Hant": "刪除我的模式"
+    },
+    "Options of my profile": {
+      "comment": "What VoiceOver says for My profile's menu button.",
+      "fr": "Options de mon profil",
+      "es": "Opciones de mi modo",
+      "ja": "マイプロファイルのオプション",
+      "zh-Hans": "我的模式选项",
+      "zh-Hant": "我的模式選項"
+    },
+    "Check these settings": {
+      "comment": "The title of Home's card about settings that may make Android unstable or slow. One line for each follows.",
+      "fr": "Vérifiez ces réglages",
+      "es": "Revisa estos ajustes",
+      "ja": "設定を確認してください",
+      "zh-Hans": "请检查这些设置",
+      "zh-Hant": "請檢查這些設定"
+    },
+    "Storage: Android may grow to %@ and only %@ are free here. If this device fills up, Android stops and can lose data.": {
+      "comment": "A line of the card Check these settings. The first size is Android's storage, the second the device's free space.",
+      "fr": "Stockage : Android peut grandir jusqu’à %1$@ et il ne reste que %2$@ ici. Si cet appareil se remplit, Android s’arrête et peut perdre des données.",
+      "es": "Almacenamiento: Android puede crecer hasta %1$@ y aquí solo quedan %2$@ libres. Si este dispositivo se llena, Android se detiene y puede perder datos.",
+      "ja": "ストレージ: Androidは%1$@まで大きくなる可能性がありますが、このデバイスの空きは%2$@しかありません。空きがなくなるとAndroidは停止し、データが失われることがあります。",
+      "zh-Hans": "存储空间：Android 可能会增长到 %1$@，而本机仅剩 %2$@ 可用。如果设备存满，Android 会停止并可能丢失数据。",
+      "zh-Hant": "儲存空間：Android 可能會增長到 %1$@，但此裝置只剩 %2$@ 可用。裝置空間用盡時，Android 會停止並可能遺失資料。"
+    },
+    "Processor: with one vCPU, Android is slow and says that apps are not responding.": {
+      "comment": "A line of the card Check these settings.",
+      "fr": "Processeur : avec un seul vCPU, Android est lent et signale que des apps ne répondent pas.",
+      "es": "Procesador: con una sola vCPU, Android va lento y avisa de que las apps no responden.",
+      "ja": "プロセッサ: vCPUが1つだとAndroidは遅く、アプリが応答しないと表示されます。",
+      "zh-Hans": "处理器：只有一个 vCPU 时，Android 运行缓慢，并会提示应用无响应。",
+      "zh-Hant": "處理器：只有一個 vCPU 時，Android 會很慢，並會提示 App 沒有回應。"
+    },
+    "Memory: below %@, Android closes apps by itself and large ones may not open.": {
+      "comment": "A line of the card Check these settings.",
+      "fr": "Mémoire : en dessous de %@, Android ferme des apps de lui-même et les plus grosses peuvent ne pas s’ouvrir.",
+      "es": "Memoria: por debajo de %@, Android cierra apps por su cuenta y las grandes pueden no abrirse.",
+      "ja": "メモリ: %@未満では、Androidがアプリを自動的に終了し、大きなアプリは開けないことがあります。",
+      "zh-Hans": "内存：低于 %@ 时，Android 会自行关闭应用，大型应用可能无法打开。",
+      "zh-Hant": "記憶體：低於 %@ 時，Android 會自行關閉 App，大型 App 可能無法打開。"
+    },
+    "Memory: above %@, little is left for graphics, and games or videos may close.": {
+      "comment": "A line of the card Check these settings.",
+      "fr": "Mémoire : au-dessus de %@, il en reste peu pour l’affichage, et des jeux ou des vidéos peuvent se fermer.",
+      "es": "Memoria: por encima de %@, queda poca para los gráficos y los juegos o vídeos pueden cerrarse.",
+      "ja": "メモリ: %@を超えるとグラフィック用の余裕が少なくなり、ゲームや動画が終了することがあります。",
+      "zh-Hans": "内存：高于 %@ 时，留给图形的内存很少，游戏或视频可能会关闭。",
+      "zh-Hant": "記憶體：高於 %@ 時，留給圖形的記憶體很少，遊戲或影片可能會關閉。"
+    },
+    "Resolution: this many pixels at this refresh rate heat the device, and motion may be less smooth.": {
+      "comment": "A line of the card Check these settings.",
+      "fr": "Résolution : autant de pixels à cette fréquence font chauffer l’appareil, et les mouvements peuvent être moins fluides.",
+      "es": "Resolución: tantos píxeles a esta frecuencia calientan el dispositivo y el movimiento puede ser menos fluido.",
+      "ja": "解像度: このリフレッシュレートでこのピクセル数だとデバイスが熱くなり、動きが滑らかでなくなることがあります。",
+      "zh-Hans": "分辨率：在此刷新率下，这么多像素会使设备发热，画面可能不够流畅。",
+      "zh-Hant": "解析度：在此更新頻率下，這麼多像素會使裝置發熱，畫面可能較不流暢。"
+    },
+    "Performance report": {
+      "comment": "A row of Settings and the title of the page it opens: what a measurement of Android found.",
+      "fr": "Bilan de performances",
+      "es": "Informe de rendimiento",
+      "ja": "パフォーマンスレポート",
+      "zh-Hans": "性能报告",
+      "zh-Hant": "效能報告"
+    },
+    "Measure for 30 seconds": {
+      "comment": "The button of the page Performance report.",
+      "fr": "Mesurer pendant 30 secondes",
+      "es": "Medir durante 30 segundos",
+      "ja": "30秒間測定",
+      "zh-Hans": "测量 30 秒",
+      "zh-Hant": "測量 30 秒"
+    },
+    "Settings closes: use Android as usual, scroll or play a video. The report comes up by itself.": {
+      "comment": "The note under the button that measures, on the page Performance report.",
+      "fr": "Les réglages se ferment : utilisez Android comme d’habitude, faites défiler ou lisez une vidéo. Le bilan s’affiche tout seul.",
+      "es": "Los ajustes se cierran: usa Android como siempre, desplázate o reproduce un vídeo. El informe aparece solo.",
+      "ja": "設定が閉じます。いつものようにAndroidを使い、スクロールや動画の再生をしてください。レポートは自動的に表示されます。",
+      "zh-Hans": "设置会关闭：请像平常一样使用 Android，滚动页面或播放视频。报告会自动显示。",
+      "zh-Hant": "設定會關閉：請照常使用 Android，捲動畫面或播放影片。報告會自動顯示。"
+    },
+    "The measurement was cut short. Try again, and stay in Android.": {
+      "comment": "The note under the button that measures, once a measurement ended too early to say anything.",
+      "fr": "La mesure a été interrompue. Réessayez en restant dans Android.",
+      "es": "La medición se interrumpió. Inténtalo de nuevo sin salir de Android.",
+      "ja": "測定が途中で終わりました。Androidを表示したまま、もう一度お試しください。",
+      "zh-Hans": "测量中断。请重试，并停留在 Android 中。",
+      "zh-Hant": "測量中斷。請再試一次，並停留在 Android 中。"
+    },
+    "Last measurement": {
+      "comment": "The header of the last measurement's figures, on the page Performance report.",
+      "fr": "Dernière mesure",
+      "es": "Última medición",
+      "ja": "最新の測定",
+      "zh-Hans": "最近一次测量",
+      "zh-Hant": "最近一次測量"
+    },
+    "Earlier measurements": {
+      "comment": "The header of the older measurements, on the page Performance report.",
+      "fr": "Mesures précédentes",
+      "es": "Mediciones anteriores",
+      "ja": "以前の測定",
+      "zh-Hans": "以前的测量",
+      "zh-Hant": "先前的測量"
+    },
+    "Share the report": {
+      "comment": "The button that shares the last measurement as text.",
+      "fr": "Partager le bilan",
+      "es": "Compartir el informe",
+      "ja": "レポートを共有",
+      "zh-Hans": "共享报告",
+      "zh-Hant": "分享報告"
+    },
+    "Nothing moved": {
+      "comment": "Performance report: the value of Smooth motion where the screen stayed still during the measurement.",
+      "fr": "Rien n’a bougé",
+      "es": "No se movió nada",
+      "ja": "動きはありませんでした",
+      "zh-Hans": "画面没有变化",
+      "zh-Hant": "畫面沒有變化"
+    },
+    "Android draws only when something changes: the frame rates are those of the moments in which something moved all along.": {
+      "comment": "The note under the last measurement, on the page Performance report.",
+      "fr": "Android ne dessine que lorsque quelque chose change : les images par seconde sont celles des moments où l’écran bougeait sans arrêt.",
+      "es": "Android solo dibuja cuando algo cambia: los fotogramas por segundo son los de los momentos en que algo se movía sin parar.",
+      "ja": "Androidは変化があるときだけ描画します。フレームレートは、画面が動き続けていた間の値です。",
+      "zh-Hans": "Android 只在内容变化时才绘制：帧率取自画面持续运动的时段。",
+      "zh-Hant": "Android 只在內容變化時才繪製：影格率取自畫面持續移動的時段。"
+    },
+    "Measuring: %lld s left": {
+      "comment": "A measurement of Android's performance is under way: the seconds that are left.",
+      "fr": "Mesure en cours : encore %lld s",
+      "es": "Midiendo: quedan %lld s",
+      "ja": "測定中: 残り%lld秒",
+      "zh-Hans": "正在测量：剩余 %lld 秒",
+      "zh-Hant": "正在測量：剩下 %lld 秒"
+    },
+    "Smooth motion": {
+      "comment": "Performance report: how much of the time in motion had the display's full rate.",
+      "fr": "Mouvements fluides",
+      "es": "Movimiento fluido",
+      "ja": "滑らかな動き",
+      "zh-Hans": "流畅度",
+      "zh-Hant": "流暢度"
+    },
+    "Frame rate in motion": {
+      "comment": "Performance report: the frames a second while something moved.",
+      "fr": "Images par seconde en mouvement",
+      "es": "Fotogramas por segundo en movimiento",
+      "ja": "動作中のフレームレート",
+      "zh-Hans": "运动时的帧率",
+      "zh-Hant": "移動時的影格率"
+    },
+    "Frames never shown": {
+      "comment": "Performance report: the frames Android drew that never reached the screen, of all it drew.",
+      "fr": "Images jamais affichées",
+      "es": "Fotogramas nunca mostrados",
+      "ja": "表示されなかったフレーム",
+      "zh-Hans": "未显示的帧",
+      "zh-Hant": "未顯示的影格"
+    },
+    "%@, up to %@": {
+      "comment": "Performance report, the CPU row: the mean and the highest share, as in 41%, up to 83%.",
+      "fr": "%1$@, jusqu’à %2$@",
+      "es": "%1$@, hasta %2$@",
+      "ja": "%1$@、最大%2$@",
+      "zh-Hans": "%1$@，最高 %2$@",
+      "zh-Hant": "%1$@，最高 %2$@"
+    },
+    "Memory held by Android": {
+      "comment": "Performance report: the device's memory the virtual machine held.",
+      "fr": "Mémoire prise par Android",
+      "es": "Memoria ocupada por Android",
+      "ja": "Androidが確保したメモリ",
+      "zh-Hans": "Android 占用的内存",
+      "zh-Hant": "Android 佔用的記憶體"
+    },
+    "Memory used in Android": {
+      "comment": "Performance report: what Android itself counts as memory in use.",
+      "fr": "Mémoire utilisée dans Android",
+      "es": "Memoria usada en Android",
+      "ja": "Android内の使用メモリ",
+      "zh-Hans": "Android 内已用内存",
+      "zh-Hant": "Android 內已用記憶體"
+    },
+    "Graphics memory": {
+      "comment": "Performance report: the graphics memory in use.",
+      "fr": "Mémoire graphique",
+      "es": "Memoria gráfica",
+      "ja": "グラフィックメモリ",
+      "zh-Hans": "图形内存",
+      "zh-Hant": "圖形記憶體"
+    },
+    "Start of Android": {
+      "comment": "Performance report: the time from Start to Android being ready.",
+      "fr": "Démarrage d’Android",
+      "es": "Inicio de Android",
+      "ja": "Androidの起動",
+      "zh-Hans": "Android 启动时间",
+      "zh-Hant": "Android 啟動時間"
+    },
+    "%lld s": {
+      "comment": "A time in seconds, as in 41 s.",
+      "fr": "%lld s",
+      "es": "%lld s",
+      "ja": "%lld秒",
+      "zh-Hans": "%lld 秒",
+      "zh-Hant": "%lld 秒"
+    },
+    "Heat": {
+      "comment": "Performance report: how hot the device was, one of Cool, Warm, Hot and Too hot.",
+      "fr": "Température",
+      "es": "Temperatura",
+      "ja": "温度",
+      "zh-Hans": "温度",
+      "zh-Hant": "溫度"
+    },
+    "Battery": {
+      "comment": "Performance report: the battery used in an hour.",
+      "fr": "Batterie",
+      "es": "Batería",
+      "ja": "バッテリー",
+      "zh-Hans": "电池",
+      "zh-Hant": "電池"
+    },
+    "%@ an hour": {
+      "comment": "Performance report, the Battery row: a share of the battery used in an hour, as in 14% an hour.",
+      "fr": "%@ par heure",
+      "es": "%@ por hora",
+      "ja": "1時間あたり%@",
+      "zh-Hans": "每小时 %@",
+      "zh-Hant": "每小時 %@"
+    },
+    "Too early to say": {
+      "comment": "Performance report, the Battery row: Android has not run for long enough, or the device was charging.",
+      "fr": "Trop tôt pour le dire",
+      "es": "Aún es pronto para saberlo",
+      "ja": "まだ判定できません",
+      "zh-Hans": "暂无法判断",
+      "zh-Hant": "尚無法判斷"
+    },
+    "%lld s measured, %lld s in motion": {
+      "comment": "The shared performance report: how long the measurement was and how much of it something moved.",
+      "fr": "%1$lld s mesurées, dont %2$lld s en mouvement",
+      "es": "%1$lld s medidos, %2$lld s en movimiento",
+      "ja": "測定%1$lld秒、うち動作中%2$lld秒",
+      "zh-Hans": "测量 %1$lld 秒，其中运动 %2$lld 秒",
+      "zh-Hant": "測量 %1$lld 秒，其中移動 %2$lld 秒"
+    },
+    "%@ of the time": {
+      "comment": "Performance report, the Smooth motion row: a share of the time in motion, as in 92% of the time.",
+      "fr": "%@ du temps",
+      "es": "%@ del tiempo",
+      "ja": "動作中の%@",
+      "zh-Hans": "%@ 的时间",
+      "zh-Hant": "%@ 的時間"
+    },
+    "%lld fps, %lld at the slowest": {
+      "comment": "Performance report: the usual frames a second and the ones of the slowest moments.",
+      "fr": "%1$lld par seconde, %2$lld au plus lent",
+      "es": "%1$lld por segundo, %2$lld en lo más lento",
+      "ja": "%1$lld fps、最低%2$lld",
+      "zh-Hans": "%1$lld fps，最慢 %2$lld",
+      "zh-Hant": "%1$lld fps，最慢 %2$lld"
+    },
+    "%@, full %@ times": {
+      "comment": "Performance report, the Graphics memory row: the most in use, and how many times an app was refused more.",
+      "fr": "%1$@, pleine %2$@ fois",
+      "es": "%1$@, llena %2$@ veces",
+      "ja": "%1$@、不足%2$@回",
+      "zh-Hans": "%1$@，不足 %2$@ 次",
+      "zh-Hant": "%1$@，不足 %2$@ 次"
+    },
+    "Cool": {
+      "comment": "Performance report: the device is not warm.",
+      "fr": "Normale",
+      "es": "Normal",
+      "ja": "正常",
+      "zh-Hans": "正常",
+      "zh-Hant": "正常"
+    },
+    "Warm": {
+      "comment": "Performance report: the device is a little warm.",
+      "fr": "Tiède",
+      "es": "Templada",
+      "ja": "やや高い",
+      "zh-Hans": "偏热",
+      "zh-Hant": "偏熱"
+    },
+    "Hot": {
+      "comment": "Performance report: the device is hot and slows down.",
+      "fr": "Chaude",
+      "es": "Alta",
+      "ja": "高い",
+      "zh-Hans": "发热",
+      "zh-Hant": "發熱"
+    },
+    "Too hot": {
+      "comment": "Performance report: the device is so hot that iOS slows it down as much as it can.",
+      "fr": "Trop chaude",
+      "es": "Demasiado alta",
+      "ja": "高すぎる",
+      "zh-Hans": "过热",
+      "zh-Hant": "過熱"
+    },
+    "Prepared code": {
+      "comment": "The heading of Home's section with one switch: whether Android's own libraries and interface run as machine code prepared ahead of time.",
+      "fr": "Code préparé",
+      "es": "Código preparado",
+      "ja": "準備済みコード",
+      "zh-Hans": "预先准备的代码",
+      "zh-Hant": "預先準備的程式碼"
+    },
+    "Use the prepared code": {
+      "comment": "The switch of Home's Prepared code section. On is the default.",
+      "fr": "Utiliser le code préparé",
+      "es": "Usar el código preparado",
+      "ja": "準備済みコードを使う",
+      "zh-Hans": "使用预先准备的代码",
+      "zh-Hant": "使用預先準備的程式碼"
+    },
+    "Android’s libraries and interface run as code prepared for this chip, which is much faster. Turn it off only if Android no longer starts or its screen misbehaves.": {
+      "comment": "The note under the Prepared code switch while it is on.",
+      "fr": "Les bibliothèques et l’interface d’Android tournent avec un code préparé pour cette puce, ce qui est bien plus rapide. Désactivez-le seulement si Android ne démarre plus ou si son écran se comporte mal.",
+      "es": "Las bibliotecas y la interfaz de Android funcionan con código preparado para este chip, lo que es mucho más rápido. Desactívelo solo si Android ya no arranca o su pantalla falla.",
+      "ja": "Androidのライブラリと画面は、このチップ用に準備されたコードで動作し、大幅に高速です。Androidが起動しない、または画面の動作がおかしい場合にのみオフにしてください。",
+      "zh-Hans": "Android 的库和界面使用为此芯片预先准备的代码运行，速度快得多。仅在 Android 无法启动或屏幕异常时才关闭。",
+      "zh-Hant": "Android 的程式庫和介面使用為此晶片預先準備的程式碼執行，速度快得多。僅在 Android 無法啟動或螢幕異常時才關閉。"
+    },
+    "Off: Android interprets everything and is much slower. Turn it on again once you know where the problem comes from.": {
+      "comment": "The note under the Prepared code switch while it is off.",
+      "fr": "Désactivé : Android interprète tout et devient bien plus lent. Réactivez-le dès que vous savez d’où vient le problème.",
+      "es": "Desactivado: Android lo interpreta todo y es mucho más lento. Vuelva a activarlo cuando sepa de dónde viene el problema.",
+      "ja": "オフ：Androidはすべてを逐次解釈するため、大幅に遅くなります。問題の原因がわかったら、再びオンにしてください。",
+      "zh-Hans": "已关闭：Android 会逐条解释所有代码，速度慢得多。找到问题原因后请重新打开。",
+      "zh-Hant": "已關閉：Android 會逐條解譯所有程式碼，速度慢得多。找到問題原因後請重新開啟。"
+    },
+    "Before oneUI for iOS %@": {
+      "comment": "The name of the snapshot the app takes by itself before a newer Android first starts on the data. %@ is this version's number, \"1.2\".",
+      "fr": "Avant oneUI for iOS %@",
+      "es": "Antes de oneUI for iOS %@",
+      "ja": "oneUI for iOS %@の前",
+      "zh-Hans": "oneUI for iOS %@ 之前",
+      "zh-Hant": "oneUI for iOS %@ 之前"
     }
   }
 }

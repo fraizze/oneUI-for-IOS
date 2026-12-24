@@ -1,48 +1,134 @@
 {
-  "build": 22,
-  "version": "1.3 (22)",
-  "date": "2026-12-23",
-  "entries": [
+  "releases": [
     {
-      "id": "orbe-home",
-      "symbol": "square.grid.2x2.fill",
-      "title": { "en": "New home screen", "fr": "Nouvel écran d’accueil" },
-      "text": {
-        "en": "Android opens on a home screen with pages, folders, widgets, a searchable list of apps and a reorganized Settings, in light or dark. oneUI for iOS is made from Andarium 1.3 (20).",
-        "fr": "Android s’ouvre sur un écran d’accueil avec des pages, des dossiers, des widgets, une liste d’applis avec recherche et des Paramètres réorganisés, en clair ou en sombre. oneUI for iOS est fait à partir d’Andarium 1.3 (20)."
-      }
+      "build": 23,
+      "version": "1.3 (23)",
+      "date": "2026-12-24",
+      "entries": [
+        {
+          "id": "orbe-prepared-code",
+          "symbol": "bolt.fill",
+          "title": {
+            "en": "More code prepared for this chip",
+            "fr": "Plus de code préparé pour cette puce"
+          },
+          "text": {
+            "en": "Android’s panels, notifications, touch handling, keyboard and home screen now run as code prepared ahead of time, instead of being interpreted. If Android ever misbehaves, turn it off on Home, under Prepared code.",
+            "fr": "Les volets, les notifications, la gestion du toucher, le clavier et l’écran d’accueil d’Android tournent maintenant avec un code préparé d’avance, au lieu d’être interprétés. Si Android se comporte mal, désactivez-le sur l’accueil, sous Code préparé."
+          }
+        },
+        {
+          "id": "orbe-display",
+          "symbol": "rectangle.landscape.rotate",
+          "title": {
+            "en": "Interface size and orientation",
+            "fr": "Taille de l’interface et orientation"
+          },
+          "text": {
+            "en": "Display on Home now has four interface sizes, and portrait, landscape or automatic. They apply the next time Android starts. The home screen has a landscape layout too.",
+            "fr": "Affichage, sur l’accueil, propose maintenant quatre tailles d’interface, et le portrait, le paysage ou l’automatique. Ces choix s’appliquent au prochain démarrage d’Android. L’écran d’accueil a aussi une disposition en paysage."
+          }
+        },
+        {
+          "id": "orbe-own-profile",
+          "symbol": "person.fill",
+          "title": {
+            "en": "My profile",
+            "fr": "Mon profil"
+          },
+          "text": {
+            "en": "Save your own settings beside the three profiles, and come back to them with one tap. Home warns you when a setting may make Android unstable.",
+            "fr": "Enregistrez vos propres réglages à côté des trois profils, et revenez-y d’un toucher. L’accueil vous prévient quand un réglage risque de rendre Android instable."
+          }
+        },
+        {
+          "id": "orbe-report",
+          "symbol": "chart.bar.fill",
+          "title": {
+            "en": "Performance report",
+            "fr": "Bilan de performances"
+          },
+          "text": {
+            "en": "While Android runs, Settings measures for 30 seconds how smooth it is, the memory it takes, the heat and the battery, and compares them with the last times.",
+            "fr": "Pendant qu’Android tourne, les réglages mesurent pendant 30 secondes la fluidité, la mémoire, la chaleur et la batterie, et les comparent aux fois précédentes."
+          }
+        },
+        {
+          "id": "orbe-update",
+          "symbol": "clock.arrow.circlepath",
+          "title": {
+            "en": "Your Android is kept",
+            "fr": "Votre Android est conservé"
+          },
+          "text": {
+            "en": "An Android made with version 1.0 or 1.1 is updated at its next start. A snapshot named “Before oneUI for iOS 1.2” keeps your data as it was, if Android had been shut down.",
+            "fr": "Un Android créé avec la version 1.0 ou 1.1 est mis à jour à son prochain démarrage. Un instantané nommé « Avant oneUI for iOS 1.2 » garde vos données telles qu’elles étaient, si Android avait été éteint."
+          }
+        }
+      ]
     },
     {
-      "id": "orbe-refresh-rate",
-      "symbol": "speedometer",
-      "title": { "en": "Refresh rate", "fr": "Fréquence de rafraîchissement" },
-      "text": {
-        "en": "Choose 30 Hz, 60 Hz or an adaptive rate in Android: open Settings, then Display, or use the Refresh rate tile of the quick settings.",
-        "fr": "Choisissez 30 Hz, 60 Hz ou une fréquence adaptative dans Android : ouvrez Paramètres, puis Affichage, ou utilisez la tuile Fréquence du panneau rapide."
-      },
-      "text-with-program": {
-        "en": "Choose it under Display on Home, right below the screen area. Android has the same choice in Settings, under Display.",
-        "fr": "Choisissez-la dans Affichage sur l’accueil, juste sous la zone d’écran. Android propose le même choix dans Paramètres, puis Affichage."
-      }
-    },
-    {
-      "id": "orbe-profiles",
-      "symbol": "bolt.fill",
-      "title": { "en": "Performance profiles", "fr": "Profils de performances" },
-      "text": {
-        "en": "Power saving, Balanced and Performance set the refresh rate, the animations and the battery saver together. Choose one in Android’s Settings, or with the Profile tile.",
-        "fr": "Économie d’énergie, Équilibré et Performances règlent ensemble la fréquence, les animations et l’économiseur de batterie. Choisissez-en un dans les Paramètres d’Android, ou avec la tuile Profil."
-      },
-      "text-with-program": {
-        "en": "Power saving, Balanced and Performance on Home set the vCPUs, the memory, the resolution and the refresh rate of the next start, and Android’s animations and battery saver with them.",
-        "fr": "Sur l’accueil, Économie d’énergie, Équilibré et Performances règlent les processeurs virtuels, la mémoire, la résolution et la fréquence du prochain démarrage, avec les animations et l’économiseur de batterie d’Android."
-      }
-    },
-    {
-      "id": "orbe-french",
-      "symbol": "globe",
-      "title": { "en": "French", "fr": "Français" },
-      "text": { "en": "The app is now also in French.", "fr": "L’application est maintenant aussi en français." }
+      "build": 22,
+      "version": "1.3 (22)",
+      "date": "2026-12-23",
+      "entries": [
+        {
+          "id": "orbe-home",
+          "symbol": "square.grid.2x2.fill",
+          "title": {
+            "en": "New home screen",
+            "fr": "Nouvel écran d’accueil"
+          },
+          "text": {
+            "en": "Android opens on a home screen with pages, folders, widgets, a searchable list of apps and a reorganized Settings, in light or dark. oneUI for iOS is made from Andarium 1.3 (20).",
+            "fr": "Android s’ouvre sur un écran d’accueil avec des pages, des dossiers, des widgets, une liste d’applis avec recherche et des Paramètres réorganisés, en clair ou en sombre. oneUI for iOS est fait à partir d’Andarium 1.3 (20)."
+          }
+        },
+        {
+          "id": "orbe-refresh-rate",
+          "symbol": "speedometer",
+          "title": {
+            "en": "Refresh rate",
+            "fr": "Fréquence de rafraîchissement"
+          },
+          "text": {
+            "en": "Choose 30 Hz, 60 Hz or an adaptive rate in Android: open Settings, then Display, or use the Refresh rate tile of the quick settings.",
+            "fr": "Choisissez 30 Hz, 60 Hz ou une fréquence adaptative dans Android : ouvrez Paramètres, puis Affichage, ou utilisez la tuile Fréquence du panneau rapide."
+          },
+          "text-with-program": {
+            "en": "Choose it under Display on Home, right below the screen area. Android has the same choice in Settings, under Display.",
+            "fr": "Choisissez-la dans Affichage sur l’accueil, juste sous la zone d’écran. Android propose le même choix dans Paramètres, puis Affichage."
+          }
+        },
+        {
+          "id": "orbe-profiles",
+          "symbol": "bolt.fill",
+          "title": {
+            "en": "Performance profiles",
+            "fr": "Profils de performances"
+          },
+          "text": {
+            "en": "Power saving, Balanced and Performance set the refresh rate, the animations and the battery saver together. Choose one in Android’s Settings, or with the Profile tile.",
+            "fr": "Économie d’énergie, Équilibré et Performances règlent ensemble la fréquence, les animations et l’économiseur de batterie. Choisissez-en un dans les Paramètres d’Android, ou avec la tuile Profil."
+          },
+          "text-with-program": {
+            "en": "Power saving, Balanced and Performance on Home set the vCPUs, the memory, the resolution and the refresh rate of the next start, and Android’s animations and battery saver with them.",
+            "fr": "Sur l’accueil, Économie d’énergie, Équilibré et Performances règlent les processeurs virtuels, la mémoire, la résolution et la fréquence du prochain démarrage, avec les animations et l’économiseur de batterie d’Android."
+          }
+        },
+        {
+          "id": "orbe-french",
+          "symbol": "globe",
+          "title": {
+            "en": "French",
+            "fr": "Français"
+          },
+          "text": {
+            "en": "The app is now also in French.",
+            "fr": "L’application est maintenant aussi en français."
+          }
+        }
+      ]
     }
   ]
 }

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
-// Modified for Orbe, 2026-12-22: keeps the 30 Hz choice and the profile.
+// Modified for oneUI for iOS, 2026-12-23: keeps the 30 Hz choice, the profile, the density, the orientation, the person's own profile and the prepared code's switch.
 
 import AndariumCore
 import Foundation
@@ -42,6 +42,17 @@ final class PreferenceKeeper {
         if let on = model.highRefreshToKeep { HighRefreshPreference(defaults: defaults).keep(on) }
         if let on = model.thirtyFramesToKeep { ThirtyFramesPreference(defaults: defaults).keep(on) }
         if let preset = model.presetToKeep { StartPresetPreference(defaults: defaults).keep(preset) }
+        if model.keepsOwnSettings {
+            // Only what differs from what is read is written, as for the keys above.
+            let density = DisplayDensityPreference(defaults: defaults)
+            if density.density != model.density { density.keep(model.density) }
+            let orientation = GuestOrientationPreference(defaults: defaults)
+            if orientation.orientation != model.guestOrientation { orientation.keep(model.guestOrientation) }
+            let own = OwnPresetPreference(defaults: defaults)
+            if own.preset != model.ownPreset { own.keep(model.ownPreset) }
+            let prepared = PreparedCodePreference(defaults: defaults)
+            if prepared.isOn != model.preparedCodeOn { prepared.keep(model.preparedCodeOn) }
+        }
         // Only a value that differs from what is read is written, so an install that never
         // chose keeps no value and follows the default (`ScreenAreaPreference.defaultArea`).
         let screenArea = ScreenAreaPreference(defaults: defaults)
@@ -55,6 +66,7 @@ final class PreferenceKeeper {
             _ = (model.displayOptionsToKeep, model.showStatsToKeep, model.pointerAsTouchToKeep, model.heatLimitToKeep)
             _ = model.highRefreshToKeep
             _ = (model.thirtyFramesToKeep, model.presetToKeep)
+            _ = (model.keepsOwnSettings, model.density, model.guestOrientation, model.ownPreset, model.preparedCodeOn)
             _ = model.screenAreaToKeep
         } onChange: { [weak self] in
             // The model belongs to the main actor, so the change begins there;

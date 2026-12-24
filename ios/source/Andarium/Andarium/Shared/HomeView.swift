@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
-// Modified for Orbe, 2026-12-22: the performance profiles, below Virtual machine.
+// Modified for oneUI for iOS, 2026-12-23: the performance profiles, the card on settings to check and the prepared code.
 
 import AndariumCore
 import SwiftUI
@@ -270,11 +270,13 @@ struct HomeView: View {
         PresetSection()
     }
 
-    /// Performance (JIT), right below Virtual machine, and Background
+    /// Performance (JIT), right below Virtual machine, the prepared code's
+    /// switch, and Background
     /// (what Android does when Andarium is left) below it.
     @ViewBuilder
     private var developmentSections: some View {
         HomePerformanceSection()
+        PreparedCodeSection()
         BackgroundSection()
     }
 
@@ -336,6 +338,15 @@ struct HomeView: View {
                 title: MemoryWarning.title,
                 text: MemoryWarning.explanation(safeMiB: model.host.memory.safeMemoryMiB(vCPUs: guest.cores))
             )
+        }
+        // What else the settings in force may make unstable or slow.
+        let cautions = model.startCautions
+        if !cautions.isEmpty {
+            NoticeCard(
+                symbol: "gauge.with.dots.needle.67percent", color: .orange,
+                title: CautionWords.title, text: CautionWords.text(of: cautions, model: model)
+            )
+            .accessibilityIdentifier("home-settings-caution")
         }
         if let denial = model.networkDenialShowing {
             NoticeCard(

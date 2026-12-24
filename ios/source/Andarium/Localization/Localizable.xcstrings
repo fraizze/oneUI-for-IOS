@@ -69,6 +69,41 @@
         }
       }
     },
+    "%@ an hour" : {
+      "comment" : "Performance report, the Battery row: a share of the battery used in an hour, as in 14% an hour.",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ por hora"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ par heure"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1時間あたり%@"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "每小时 %@"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "每小時 %@"
+          }
+        }
+      }
+    },
     "%@ by %@" : {
       "comment" : "What VoiceOver reads for a resolution, width then height (1206 by 2334). Written as words because VoiceOver reads the sign × as a letter in some languages.",
       "localizations" : {
@@ -287,7 +322,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ : désactivé pour Andarium"
+            "value" : "%@ : désactivé pour Orbe"
           }
         },
         "ja" : {
@@ -477,6 +512,41 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%1$@ / %2$@"
+          }
+        }
+      }
+    },
+    "%@ of the time" : {
+      "comment" : "Performance report, the Smooth motion row: a share of the time in motion, as in 92% of the time.",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ del tiempo"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ du temps"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "動作中の%@"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ 的时间"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ 的時間"
           }
         }
       }
@@ -729,6 +799,41 @@
         }
       }
     },
+    "%@, full %@ times" : {
+      "comment" : "Performance report, the Graphics memory row: the most in use, and how many times an app was refused more.",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@, llena %2$@ veces"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@, pleine %2$@ fois"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@、不足%2$@回"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@，不足 %2$@ 次"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@，不足 %2$@ 次"
+          }
+        }
+      }
+    },
     "%@, Old app compatibility" : {
       "comment" : "What VoiceOver reads for an app's switch on the Old app compatibility page: the app's name, then the feature's name.",
       "localizations" : {
@@ -760,6 +865,41 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@，舊版應用程式相容性"
+          }
+        }
+      }
+    },
+    "%@, up to %@" : {
+      "comment" : "Performance report, the CPU row: the mean and the highest share, as in 41%, up to 83%.",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@, hasta %2$@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@, jusqu’à %2$@"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@、最大%2$@"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@，最高 %2$@"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@，最高 %2$@"
           }
         }
       }
@@ -986,6 +1126,41 @@
         }
       }
     },
+    "%lld dp wide" : {
+      "comment" : "Part of the line under a density in the Display sheet: the display's width in Android's density-independent pixels (dp), a unit every language keeps.",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld dp de ancho"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld dp de large"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "幅%lld dp"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "宽 %lld dp"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "寬 %lld dp"
+          }
+        }
+      }
+    },
     "%lld dpi" : {
       "comment" : "Pixel density of a resolution, in dots per inch (480 dpi). The unit stays dpi in every language, as the Android settings write it.",
       "localizations" : {
@@ -1051,6 +1226,41 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%lld個檔案"
+          }
+        }
+      }
+    },
+    "%lld fps, %lld at the slowest" : {
+      "comment" : "Performance report: the usual frames a second and the ones of the slowest moments.",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld por segundo, %2$lld en lo más lento"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld par seconde, %2$lld au plus lent"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld fps、最低%2$lld"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld fps，最慢 %2$lld"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld fps，最慢 %2$lld"
           }
         }
       }
@@ -1529,6 +1739,76 @@
         }
       }
     },
+    "%lld s" : {
+      "comment" : "A time in seconds, as in 41 s.",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld s"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld s"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld秒"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld 秒"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld 秒"
+          }
+        }
+      }
+    },
+    "%lld s measured, %lld s in motion" : {
+      "comment" : "The shared performance report: how long the measurement was and how much of it something moved.",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld s medidos, %2$lld s en movimiento"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld s mesurées, dont %2$lld s en mouvement"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "測定%1$lld秒、うち動作中%2$lld秒"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "测量 %1$lld 秒，其中运动 %2$lld 秒"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "測量 %1$lld 秒，其中移動 %2$lld 秒"
+          }
+        }
+      }
+    },
     "%lld selected" : {
       "localizations" : {
         "es" : {
@@ -1915,6 +2195,41 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "已安裝由他人簽署的版本。請先在Android中將其解除安裝。"
+          }
+        }
+      }
+    },
+    "A display size chosen inside Android stays as it is, whatever is chosen here." : {
+      "comment" : "The note under the densities in the Display sheet. The display size is Android's own setting (Settings > Display > Display size).",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El tamaño de visualización elegido en Android se mantiene, elijas lo que elijas aquí."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Une taille d’affichage choisie dans Android reste telle quelle, quel que soit le choix fait ici."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Android内で選んだ表示サイズは、ここでの選択に関係なくそのまま保たれます。"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在 Android 内选择的显示大小保持不变，不受此处选择影响。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在 Android 內選擇的顯示大小會維持不變，不受此處選擇影響。"
           }
         }
       }
@@ -2339,7 +2654,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "La restauration d’un instantané n’est pas terminée, et Andarium ne peut pas lire lequel."
+            "value" : "La restauration d’un instantané n’est pas terminée, et Orbe ne peut pas lire lequel."
           }
         },
         "ja" : {
@@ -3123,7 +3438,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Déjà choisi pour le prochain démarrage. Fermez puis rouvrez Andarium."
+            "value" : "Déjà choisi pour le prochain démarrage. Fermez puis rouvrez Orbe."
           }
         },
         "ja" : {
@@ -3227,7 +3542,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andarium"
+            "value" : "Orbe"
           }
         },
         "ja" : {
@@ -3262,7 +3577,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andarium ne peut pas utiliser la position"
+            "value" : "Orbe ne peut pas utiliser la position"
           }
         },
         "ja" : {
@@ -3297,7 +3612,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andarium contient du code machine traduit à partir des bibliothèques du système Android qu’il exécute, pour qu’elles démarrent et tournent plus vite. Ce code traduit dérive des bibliothèques d’origine et reste sous leurs licences : licence Apache 2.0 pour l’Android Open Source Project et LineageOS, et licences BSD, MIT, zlib et autres pour les bibliothèques qu’ils incluent. Tous les avis qui s’appliquent à une bibliothèque traduite figurent dans Bibliothèques système traduites."
+            "value" : "Orbe contient du code machine traduit à partir des bibliothèques du système Android qu’il exécute, pour qu’elles démarrent et tournent plus vite. Ce code traduit dérive des bibliothèques d’origine et reste sous leurs licences : licence Apache 2.0 pour l’Android Open Source Project et LineageOS, et licences BSD, MIT, zlib et autres pour les bibliothèques qu’ils incluent. Tous les avis qui s’appliquent à une bibliothèque traduite figurent dans Bibliothèques système traduites."
           }
         },
         "ja" : {
@@ -3331,7 +3646,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andarium n’a pas pu faire de la place pour la copie."
+            "value" : "Orbe n’a pas pu faire de la place pour la copie."
           }
         },
         "ja" : {
@@ -3365,7 +3680,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andarium n’a pas pu récupérer le fichier dans Fichiers."
+            "value" : "Orbe n’a pas pu récupérer le fichier dans Fichiers."
           }
         },
         "ja" : {
@@ -3399,7 +3714,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andarium est incomplet"
+            "value" : "Orbe est incomplet"
           }
         },
         "ja" : {
@@ -3433,7 +3748,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andarium n’est pas autorisé à utiliser le Bluetooth. Activer ce réglage propose d’ouvrir Réglages."
+            "value" : "Orbe n’est pas autorisé à utiliser le Bluetooth. Activer ce réglage propose d’ouvrir Réglages."
           }
         },
         "ja" : {
@@ -3467,7 +3782,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andarium n’est pas autorisé à utiliser l’appareil photo. Activer ce réglage propose d’ouvrir Réglages."
+            "value" : "Orbe n’est pas autorisé à utiliser l’appareil photo. Activer ce réglage propose d’ouvrir Réglages."
           }
         },
         "ja" : {
@@ -3501,7 +3816,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andarium n’est pas autorisé à utiliser la position. Activer ce réglage propose d’ouvrir Réglages."
+            "value" : "Orbe n’est pas autorisé à utiliser la position. Activer ce réglage propose d’ouvrir Réglages."
           }
         },
         "ja" : {
@@ -3535,7 +3850,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andarium n’est pas autorisé à utiliser le micro. Activer ce réglage propose d’ouvrir Réglages."
+            "value" : "Orbe n’est pas autorisé à utiliser le micro. Activer ce réglage propose d’ouvrir Réglages."
           }
         },
         "ja" : {
@@ -3706,7 +4021,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Android l’a demandée. Autorisez la localisation pour Andarium dans Réglages."
+            "value" : "Android l’a demandée. Autorisez la localisation pour Orbe dans Réglages."
           }
         },
         "ja" : {
@@ -3946,7 +4261,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Android n’a pas accepté la clé d’Andarium. Redémarrez Android et réessayez."
+            "value" : "Android n’a pas accepté la clé d’Orbe. Redémarrez Android et réessayez."
           }
         },
         "ja" : {
@@ -4071,6 +4386,41 @@
         }
       }
     },
+    "Android draws only when something changes: the frame rates are those of the moments in which something moved all along." : {
+      "comment" : "The note under the last measurement, on the page Performance report.",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Android solo dibuja cuando algo cambia: los fotogramas por segundo son los de los momentos en que algo se movía sin parar."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Android ne dessine que lorsque quelque chose change : les images par seconde sont celles des moments où l’écran bougeait sans arrêt."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Androidは変化があるときだけ描画します。フレームレートは、画面が動き続けていた間の値です。"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Android 只在内容变化时才绘制：帧率取自画面持续运动的时段。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Android 只在內容變化時才繪製：影格率取自畫面持續移動的時段。"
+          }
+        }
+      }
+    },
     "Android has no app with an icon to add." : {
       "localizations" : {
         "es" : {
@@ -4151,7 +4501,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Android est hors ligne. Autorisez les données sans fil pour Andarium dans Réglages."
+            "value" : "Android est hors ligne. Autorisez les données sans fil pour Orbe dans Réglages."
           }
         },
         "ja" : {
@@ -4186,7 +4536,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Android est hors ligne. Activez les données cellulaires pour Andarium dans Réglages."
+            "value" : "Android est hors ligne. Activez les données cellulaires pour Orbe dans Réglages."
           }
         },
         "ja" : {
@@ -4759,6 +5109,76 @@
         }
       }
     },
+    "Android stays on its side, for videos and games." : {
+      "comment" : "The line under the orientation Landscape in the Display sheet.",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Android se mantiene en horizontal, para vídeos y juegos."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Android reste à l’horizontale, pour les vidéos et les jeux."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Androidは横向きのままです。動画やゲームに適しています。"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Android 保持横屏，适合视频和游戏。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Android 保持橫向，適合影片和遊戲。"
+          }
+        }
+      }
+    },
+    "Android stays upright." : {
+      "comment" : "The line under the orientation Portrait in the Display sheet.",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Android se mantiene en vertical."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Android reste à la verticale."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Androidは縦向きのままです。"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Android 保持竖屏。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Android 保持直向。"
+          }
+        }
+      }
+    },
     "Android takes every edge and is told where the camera is." : {
       "comment" : "The line under the Whole screen choice of Screen area, on a display with a camera cutout.",
       "localizations" : {
@@ -4824,6 +5244,41 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Android回應時間過長。請再試一次，或從Android主畫面打開。"
+          }
+        }
+      }
+    },
+    "Android turns with the device." : {
+      "comment" : "The line under the orientation Automatic in the Display sheet.",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Android gira con el dispositivo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Android tourne avec l’appareil."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Androidはデバイスの向きに合わせて回転します。"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Android 随设备旋转。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Android 會隨裝置旋轉。"
           }
         }
       }
@@ -4907,7 +5362,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Android, LineageOS, Linux et les autres noms et marques cités ici appartiennent à leurs propriétaires. Ils désignent les logiciels intégrés à Andarium et n’impliquent aucune approbation."
+            "value" : "Android, LineageOS, Linux et les autres noms et marques cités ici appartiennent à leurs propriétaires. Ils désignent les logiciels intégrés à Orbe et n’impliquent aucune approbation. Orbe est une version modifiée d’Andarium et n’est pas publiée par ses auteurs."
           }
         },
         "ja" : {
@@ -4960,6 +5415,41 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Android的無障礙設定"
+          }
+        }
+      }
+    },
+    "Android’s libraries and interface run as code prepared for this chip, which is much faster. Turn it off only if Android no longer starts or its screen misbehaves." : {
+      "comment" : "The note under the Prepared code switch while it is on.",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Las bibliotecas y la interfaz de Android funcionan con código preparado para este chip, lo que es mucho más rápido. Desactívelo solo si Android ya no arranca o su pantalla falla."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les bibliothèques et l’interface d’Android tournent avec un code préparé pour cette puce, ce qui est bien plus rapide. Désactivez-le seulement si Android ne démarre plus ou si son écran se comporte mal."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Androidのライブラリと画面は、このチップ用に準備されたコードで動作し、大幅に高速です。Androidが起動しない、または画面の動作がおかしい場合にのみオフにしてください。"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Android 的库和界面使用为此芯片预先准备的代码运行，速度快得多。仅在 Android 无法启动或屏幕异常时才关闭。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Android 的程式庫和介面使用為此晶片預先準備的程式碼執行，速度快得多。僅在 Android 無法啟動或螢幕異常時才關閉。"
           }
         }
       }
@@ -5891,6 +6381,41 @@
         }
       }
     },
+    "Automatic" : {
+      "comment" : "A screen orientation in the Display sheet: Android turns with the device.",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Automática"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Automatique"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "自動"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "自动"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "自動"
+          }
+        }
+      }
+    },
     "Available when the file transfer ends" : {
       "localizations" : {
         "es" : {
@@ -6060,6 +6585,76 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "平衡"
+          }
+        }
+      }
+    },
+    "Battery" : {
+      "comment" : "Performance report: the battery used in an hour.",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Batería"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Batterie"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "バッテリー"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "电池"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "電池"
+          }
+        }
+      }
+    },
+    "Before oneUI for iOS %@" : {
+      "comment" : "The name of the snapshot the app takes by itself before a newer Android first starts on the data. %@ is this version's number, \"1.2\".",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Antes de oneUI for iOS %@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avant oneUI for iOS %@"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "oneUI for iOS %@の前"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "oneUI for iOS %@ 之前"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "oneUI for iOS %@ 之前"
           }
         }
       }
@@ -6693,7 +7288,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Les données cellulaires sont désactivées pour Andarium"
+            "value" : "Les données cellulaires sont désactivées pour Orbe"
           }
         },
         "ja" : {
@@ -6816,6 +7411,41 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "重新檢查"
+          }
+        }
+      }
+    },
+    "Check these settings" : {
+      "comment" : "The title of Home's card about settings that may make Android unstable or slow. One line for each follows.",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Revisa estos ajustes"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vérifiez ces réglages"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "設定を確認してください"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "请检查这些设置"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "請檢查這些設定"
           }
         }
       }
@@ -7036,7 +7666,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Choisissez « %@ » pour le prochain démarrage, puis fermez et rouvrez Andarium."
+            "value" : "Choisissez « %@ » pour le prochain démarrage, puis fermez et rouvrez Orbe."
           }
         },
         "ja" : {
@@ -7276,7 +7906,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Fermez puis rouvrez Andarium"
+            "value" : "Fermez puis rouvrez Orbe"
           }
         },
         "ja" : {
@@ -7310,7 +7940,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Fermez puis rouvrez Andarium pour démarrer « %@ »."
+            "value" : "Fermez puis rouvrez Orbe pour démarrer « %@ »."
           }
         },
         "ja" : {
@@ -7344,7 +7974,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Fermez puis rouvrez Andarium pour réessayer."
+            "value" : "Fermez puis rouvrez Orbe pour réessayer."
           }
         },
         "ja" : {
@@ -7363,6 +7993,41 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "請關閉並重新打開Andarium後再試一次。"
+          }
+        }
+      }
+    },
+    "Close to the size of a large Android phone." : {
+      "comment" : "The line under the density Large in the Display sheet: as wide in Android's own pixels as a large phone.",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Similar a la de un teléfono Android grande."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Proche de la taille d’un grand téléphone Android."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "大型のAndroidスマートフォンに近い大きさです。"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "接近大屏 Android 手机的大小。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "接近大螢幕 Android 手機的大小。"
           }
         }
       }
@@ -7397,6 +8062,41 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "關閉「新功能」"
+          }
+        }
+      }
+    },
+    "Cool" : {
+      "comment" : "Performance report: the device is not warm.",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Normal"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Normale"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正常"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正常"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正常"
           }
         }
       }
@@ -8427,6 +9127,41 @@
         }
       }
     },
+    "Delete my profile" : {
+      "comment" : "A button of My profile's menu.",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eliminar mi modo"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Supprimer mon profil"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "マイプロファイルを削除"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "删除我的模式"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "刪除我的模式"
+          }
+        }
+      }
+    },
     "Delete Port Forward" : {
       "localizations" : {
         "es" : {
@@ -8843,6 +9578,41 @@
         }
       }
     },
+    "Density: %@" : {
+      "comment" : "Home's Display row and My profile: the display density where it is not the standard one, as in Density: Large.",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Densidad: %@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Densité : %@"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "密度: %@"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "密度：%@"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "密度：%@"
+          }
+        }
+      }
+    },
     "Deselect" : {
       "localizations" : {
         "es" : {
@@ -9151,6 +9921,41 @@
         }
       }
     },
+    "Display density" : {
+      "comment" : "Heading over the display densities in the Display sheet, below the resolutions: how large Android draws text, icons and buttons.",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Densidad de la pantalla"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Densité d’affichage"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "表示密度"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "显示密度"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "顯示密度"
+          }
+        }
+      }
+    },
     "Display rotation unavailable" : {
       "localizations" : {
         "es" : {
@@ -9352,6 +10157,76 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "每個環境都有各自的應用程式、帳號和檔案。"
+          }
+        }
+      }
+    },
+    "Earlier measurements" : {
+      "comment" : "The header of the older measurements, on the page Performance report.",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mediciones anteriores"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mesures précédentes"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "以前の測定"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "以前的测量"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "先前的測量"
+          }
+        }
+      }
+    },
+    "Easier to read and to touch." : {
+      "comment" : "The line under the density Largest in the Display sheet.",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Más fácil de leer y de tocar."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plus facile à lire et à toucher."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "読みやすく、タッチしやすくなります。"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "更易阅读和点按。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "更容易閱讀和點按。"
           }
         }
       }
@@ -10113,6 +10988,76 @@
         }
       }
     },
+    "Frame rate in motion" : {
+      "comment" : "Performance report: the frames a second while something moved.",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fotogramas por segundo en movimiento"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Images par seconde en mouvement"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "動作中のフレームレート"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "运动时的帧率"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "移動時的影格率"
+          }
+        }
+      }
+    },
+    "Frames never shown" : {
+      "comment" : "Performance report: the frames Android drew that never reached the screen, of all it drew.",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fotogramas nunca mostrados"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Images jamais affichées"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "表示されなかったフレーム"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "未显示的帧"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "未顯示的影格"
+          }
+        }
+      }
+    },
     "Free on this %@" : {
       "localizations" : {
         "es" : {
@@ -10594,6 +11539,41 @@
         }
       }
     },
+    "Graphics memory" : {
+      "comment" : "Performance report: the graphics memory in use.",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Memoria gráfica"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mémoire graphique"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "グラフィックメモリ"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "图形内存"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "圖形記憶體"
+          }
+        }
+      }
+    },
     "graphics memory %@" : {
       "comment" : "VoiceOver: the virtual machine's graphics memory in use.",
       "localizations" : {
@@ -10732,6 +11712,41 @@
         }
       }
     },
+    "Heat" : {
+      "comment" : "Performance report: how hot the device was, one of Cool, Warm, Hot and Too hot.",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Temperatura"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Température"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "温度"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "温度"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "溫度"
+          }
+        }
+      }
+    },
     "Hides the files" : {
       "localizations" : {
         "es" : {
@@ -10864,6 +11879,41 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "主畫面"
+          }
+        }
+      }
+    },
+    "Hot" : {
+      "comment" : "Performance report: the device is hot and slows down.",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alta"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chaude"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "高い"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "发热"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "發熱"
           }
         }
       }
@@ -11706,7 +12756,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "iOS a fermé Andarium"
+            "value" : "iOS a fermé Orbe"
           }
         },
         "ja" : {
@@ -11774,7 +12824,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "iOS n’autorise pas Andarium à utiliser le Bluetooth. Activez le Bluetooth pour Andarium dans Réglages, puis revenez pour l’utiliser."
+            "value" : "iOS n’autorise pas Orbe à utiliser le Bluetooth. Activez le Bluetooth pour Orbe dans Réglages, puis revenez pour l’utiliser."
           }
         },
         "ja" : {
@@ -11876,7 +12926,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Elle a tourné en dernier avec une version plus récente d’Andarium. Installez une version plus récente, restaurez un ancien instantané, ou effacez la machine virtuelle pour repartir de zéro."
+            "value" : "Elle a tourné en dernier avec une version plus récente d’Orbe. Installez une version plus récente, restaurez un ancien instantané, ou effacez la machine virtuelle pour repartir de zéro."
           }
         },
         "ja" : {
@@ -11979,7 +13029,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Il s’ouvre sur la page d’Andarium."
+            "value" : "Il s’ouvre sur la page d’Orbe."
           }
         },
         "ja" : {
@@ -12150,7 +13200,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Il vient de %@, plus récent que la version %@ de cette app. Mettez Andarium à jour pour le restaurer."
+            "value" : "Il vient de %@, plus récent que la version %@ de cette app. Mettez Orbe à jour pour le restaurer."
           }
         },
         "ja" : {
@@ -12184,7 +13234,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Il vient d’une version plus récente que la version %@ de cette app. Mettez Andarium à jour pour le restaurer."
+            "value" : "Il vient d’une version plus récente que la version %@ de cette app. Mettez Orbe à jour pour le restaurer."
           }
         },
         "ja" : {
@@ -12341,6 +13391,146 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "核心"
+          }
+        }
+      }
+    },
+    "Landscape" : {
+      "comment" : "A screen orientation in the Display sheet, also in Home's Display row and in My profile.",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Horizontal"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Paysage"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "横"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "横屏"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "橫向"
+          }
+        }
+      }
+    },
+    "Large" : {
+      "comment" : "A display density: larger text and icons.",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Grande"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Grande"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "大"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "大"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "大"
+          }
+        }
+      }
+    },
+    "Largest" : {
+      "comment" : "A display density: the largest text and icons.",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Muy grande"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Très grande"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "最大"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "最大"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "最大"
+          }
+        }
+      }
+    },
+    "Last measurement" : {
+      "comment" : "The header of the last measurement's figures, on the page Performance report.",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Última medición"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dernière mesure"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "最新の測定"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "最近一次测量"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "最近一次測量"
           }
         }
       }
@@ -13106,6 +14296,41 @@
         }
       }
     },
+    "Measure for 30 seconds" : {
+      "comment" : "The button of the page Performance report.",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Medir durante 30 segundos"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mesurer pendant 30 secondes"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "30秒間測定"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "测量 30 秒"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "測量 30 秒"
+          }
+        }
+      }
+    },
     "Measuring" : {
       "comment" : "VoiceOver label while the size of a snapshot is being measured.",
       "localizations" : {
@@ -13137,6 +14362,41 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "正在測量"
+          }
+        }
+      }
+    },
+    "Measuring: %lld s left" : {
+      "comment" : "A measurement of Android's performance is under way: the seconds that are left.",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Midiendo: quedan %lld s"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mesure en cours : encore %lld s"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "測定中: 残り%lld秒"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在测量：剩余 %lld 秒"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在測量：剩下 %lld 秒"
           }
         }
       }
@@ -13207,6 +14467,146 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "記憶體%@"
+          }
+        }
+      }
+    },
+    "Memory held by Android" : {
+      "comment" : "Performance report: the device's memory the virtual machine held.",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Memoria ocupada por Android"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mémoire prise par Android"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Androidが確保したメモリ"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Android 占用的内存"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Android 佔用的記憶體"
+          }
+        }
+      }
+    },
+    "Memory used in Android" : {
+      "comment" : "Performance report: what Android itself counts as memory in use.",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Memoria usada en Android"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mémoire utilisée dans Android"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Android内の使用メモリ"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Android 内已用内存"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Android 內已用記憶體"
+          }
+        }
+      }
+    },
+    "Memory: above %@, little is left for graphics, and games or videos may close." : {
+      "comment" : "A line of the card Check these settings.",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Memoria: por encima de %@, queda poca para los gráficos y los juegos o vídeos pueden cerrarse."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mémoire : au-dessus de %@, il en reste peu pour l’affichage, et des jeux ou des vidéos peuvent se fermer."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "メモリ: %@を超えるとグラフィック用の余裕が少なくなり、ゲームや動画が終了することがあります。"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "内存：高于 %@ 时，留给图形的内存很少，游戏或视频可能会关闭。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "記憶體：高於 %@ 時，留給圖形的記憶體很少，遊戲或影片可能會關閉。"
+          }
+        }
+      }
+    },
+    "Memory: below %@, Android closes apps by itself and large ones may not open." : {
+      "comment" : "A line of the card Check these settings.",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Memoria: por debajo de %@, Android cierra apps por su cuenta y las grandes pueden no abrirse."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mémoire : en dessous de %@, Android ferme des apps de lui-même et les plus grosses peuvent ne pas s’ouvrir."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "メモリ: %@未満では、Androidがアプリを自動的に終了し、大きなアプリは開けないことがあります。"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "内存：低于 %@ 时，Android 会自行关闭应用，大型应用可能无法打开。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "記憶體：低於 %@ 時，Android 會自行關閉 App，大型 App 可能無法打開。"
           }
         }
       }
@@ -13343,6 +14743,41 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "更多"
+          }
+        }
+      }
+    },
+    "More fits on the screen." : {
+      "comment" : "The line under the density Small in the Display sheet.",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cabe más contenido en la pantalla."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plus de contenu tient à l’écran."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "画面により多く表示できます。"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "屏幕可容纳更多内容。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "螢幕可容納更多內容。"
           }
         }
       }
@@ -13553,6 +14988,41 @@
         }
       }
     },
+    "My profile" : {
+      "comment" : "The fourth of Home's performance profiles: the settings the person saved as their own. Not the Profiles, which are separate virtual machines.",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mi modo"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mon profil"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "マイプロファイル"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "我的模式"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "我的模式"
+          }
+        }
+      }
+    },
     "Name" : {
       "localizations" : {
         "es" : {
@@ -13667,7 +15137,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nécessite une version plus récente d’Andarium"
+            "value" : "Nécessite une version plus récente d’Orbe"
           }
         },
         "ja" : {
@@ -14011,7 +15481,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Aucune app ne peut obtenir le root tant que l’app Magisk n’est pas installée. Andarium réessaiera au prochain démarrage."
+            "value" : "Aucune app ne peut obtenir le root tant que l’app Magisk n’est pas installée. Orbe réessaiera au prochain démarrage."
           }
         },
         "ja" : {
@@ -14922,6 +16392,41 @@
         }
       }
     },
+    "Nothing moved" : {
+      "comment" : "Performance report: the value of Smooth motion where the screen stayed still during the measurement.",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se movió nada"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rien n’a bougé"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "動きはありませんでした"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "画面没有变化"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "畫面沒有變化"
+          }
+        }
+      }
+    },
     "Number or name" : {
       "localizations" : {
         "es" : {
@@ -14952,6 +16457,41 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "號碼或名稱"
+          }
+        }
+      }
+    },
+    "Off: Android interprets everything and is much slower. Turn it on again once you know where the problem comes from." : {
+      "comment" : "The note under the Prepared code switch while it is off.",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Desactivado: Android lo interpreta todo y es mucho más lento. Vuelva a activarlo cuando sepa de dónde viene el problema."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Désactivé : Android interprète tout et devient bien plus lent. Réactivez-le dès que vous savez d’où vient le problème."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "オフ：Androidはすべてを逐次解釈するため、大幅に遅くなります。問題の原因がわかったら、再びオンにしてください。"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已关闭：Android 会逐条解释所有代码，速度慢得多。找到问题原因后请重新打开。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已關閉：Android 會逐條解譯所有程式碼，速度慢得多。找到問題原因後請重新開啟。"
           }
         }
       }
@@ -15686,7 +17226,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ouvre la page d’Andarium dans Réglages."
+            "value" : "Ouvre la page d’Orbe dans Réglages."
           }
         },
         "ja" : {
@@ -15720,7 +17260,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ouvre la page d’Andarium dans Raccourcis."
+            "value" : "Ouvre la page d’Orbe dans Raccourcis."
           }
         },
         "ja" : {
@@ -15808,6 +17348,41 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "作業系統"
+          }
+        }
+      }
+    },
+    "Options of my profile" : {
+      "comment" : "What VoiceOver says for My profile's menu button.",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opciones de mi modo"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Options de mon profil"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "マイプロファイルのオプション"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "我的模式选项"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "我的模式選項"
           }
         }
       }
@@ -16152,6 +17727,41 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "效能模式"
+          }
+        }
+      }
+    },
+    "Performance report" : {
+      "comment" : "A row of Settings and the title of the page it opens: what a measurement of Android found.",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Informe de rendimiento"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bilan de performances"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "パフォーマンスレポート"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "性能报告"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "效能報告"
           }
         }
       }
@@ -16548,6 +18158,41 @@
         }
       }
     },
+    "Portrait" : {
+      "comment" : "A screen orientation in the Display sheet, also in Home's Display row and in My profile.",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vertical"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Portrait"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "縦"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "竖屏"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "直向"
+          }
+        }
+      }
+    },
     "Power" : {
       "localizations" : {
         "es" : {
@@ -16662,7 +18307,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "La position exacte est désactivée : Android ne voit que votre zone. Activez-la pour Andarium dans Réglages."
+            "value" : "La position exacte est désactivée : Android ne voit que votre zone. Activez-la pour Orbe dans Réglages."
           }
         },
         "ja" : {
@@ -16681,6 +18326,41 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "「準確位置」已關閉，因此Android只能看到你所在的大致區域。請在「設定」中為Andarium開啟「準確位置」。"
+          }
+        }
+      }
+    },
+    "Prepared code" : {
+      "comment" : "The heading of Home's section with one switch: whether Android's own libraries and interface run as machine code prepared ahead of time.",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Código preparado"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Code préparé"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "準備済みコード"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "预先准备的代码"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "預先準備的程式碼"
           }
         }
       }
@@ -16818,6 +18498,41 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "處理器"
+          }
+        }
+      }
+    },
+    "Processor: with one vCPU, Android is slow and says that apps are not responding." : {
+      "comment" : "A line of the card Check these settings.",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Procesador: con una sola vCPU, Android va lento y avisa de que las apps no responden."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Processeur : avec un seul vCPU, Android est lent et signale que des apps ne répondent pas."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "プロセッサ: vCPUが1つだとAndroidは遅く、アプリが応答しないと表示されます。"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "处理器：只有一个 vCPU 时，Android 运行缓慢，并会提示应用无响应。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "處理器：只有一個 vCPU 時，Android 會很慢，並會提示 App 沒有回應。"
           }
         }
       }
@@ -17335,6 +19050,41 @@
         }
       }
     },
+    "Replace with the current settings" : {
+      "comment" : "A button of My profile's menu: saves the settings in force over the saved ones.",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sustituir por los ajustes actuales"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remplacer par les réglages actuels"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "現在の設定に置き換える"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "替换为当前设置"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "以目前的設定取代"
+          }
+        }
+      }
+    },
     "Replaces the current data with this snapshot." : {
       "comment" : "Beneath the Restore button of a snapshot.",
       "localizations" : {
@@ -17504,6 +19254,41 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "解析度"
+          }
+        }
+      }
+    },
+    "Resolution: this many pixels at this refresh rate heat the device, and motion may be less smooth." : {
+      "comment" : "A line of the card Check these settings.",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Resolución: tantos píxeles a esta frecuencia calientan el dispositivo y el movimiento puede ser menos fluido."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Résolution : autant de pixels à cette fréquence font chauffer l’appareil, et les mouvements peuvent être moins fluides."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "解像度: このリフレッシュレートでこのピクセル数だとデバイスが熱くなり、動きが滑らかでなくなることがあります。"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "分辨率：在此刷新率下，这么多像素会使设备发热，画面可能不够流畅。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "解析度：在此更新頻率下，這麼多像素會使裝置發熱，畫面可能較不流暢。"
           }
         }
       }
@@ -17757,7 +19542,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sa restauration nécessite une version plus récente d’Andarium."
+            "value" : "Sa restauration nécessite une version plus récente d’Orbe."
           }
         },
         "ja" : {
@@ -18194,6 +19979,76 @@
         }
       }
     },
+    "Save the current settings" : {
+      "comment" : "The button of My profile while nothing is saved in it.",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Guardar los ajustes actuales"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enregistrer les réglages actuels"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "現在の設定を保存"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "保存当前设置"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "儲存目前的設定"
+          }
+        }
+      }
+    },
+    "Saves the settings in force, to come back to them with one tap." : {
+      "comment" : "The line under My profile while nothing is saved in it.",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Guarda los ajustes actuales para volver a ellos con un toque."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enregistre les réglages actuels, pour y revenir d’un toucher."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "現在の設定を保存し、ワンタップで戻せます。"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "保存当前设置，轻点一下即可恢复。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "儲存目前的設定，點一下即可恢復。"
+          }
+        }
+      }
+    },
     "Screen area" : {
       "comment" : "Heading over the screen area choices in the Display sheet: how much of the screen the virtual machine's display takes. Applies at the next start.",
       "localizations" : {
@@ -18225,6 +20080,41 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "螢幕範圍"
+          }
+        }
+      }
+    },
+    "Screen orientation" : {
+      "comment" : "Heading over the orientations in the Display sheet: which way up Android starts.",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Orientación de la pantalla"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Orientation de l’écran"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "画面の向き"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "屏幕方向"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "螢幕方向"
           }
         }
       }
@@ -18753,7 +20643,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Configuration d’Andarium avec %@."
+            "value" : "Configuration d’Orbe avec %@."
           }
         },
         "ja" : {
@@ -18806,6 +20696,41 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "設定"
+          }
+        }
+      }
+    },
+    "Settings closes: use Android as usual, scroll or play a video. The report comes up by itself." : {
+      "comment" : "The note under the button that measures, on the page Performance report.",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Los ajustes se cierran: usa Android como siempre, desplázate o reproduce un vídeo. El informe aparece solo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les réglages se ferment : utilisez Android comme d’habitude, faites défiler ou lisez une vidéo. Le bilan s’affiche tout seul."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "設定が閉じます。いつものようにAndroidを使い、スクロールや動画の再生をしてください。レポートは自動的に表示されます。"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "设置会关闭：请像平常一样使用 Android，滚动页面或播放视频。报告会自动显示。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "設定會關閉：請照常使用 Android，捲動畫面或播放影片。報告會自動顯示。"
           }
         }
       }
@@ -18943,6 +20868,41 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "分享"
+          }
+        }
+      }
+    },
+    "Share the report" : {
+      "comment" : "The button that shares the last measurement as text.",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Compartir el informe"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Partager le bilan"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "レポートを共有"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "共享报告"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "分享報告"
           }
         }
       }
@@ -19457,6 +21417,76 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "略過"
+          }
+        }
+      }
+    },
+    "Small" : {
+      "comment" : "A display density: smaller text and icons.",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pequeña"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Petite"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "小"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "小"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "小"
+          }
+        }
+      }
+    },
+    "Smooth motion" : {
+      "comment" : "Performance report: how much of the time in motion had the display's full rate.",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Movimiento fluido"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mouvements fluides"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "滑らかな動き"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "流畅度"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "流暢度"
           }
         }
       }
@@ -20061,6 +22091,41 @@
         }
       }
     },
+    "Standard" : {
+      "comment" : "A display density: the one a new installation has.",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Estándar"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Standard"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "標準"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "标准"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "標準"
+          }
+        }
+      }
+    },
     "Start" : {
       "comment" : "Button that starts the virtual machine.",
       "localizations" : {
@@ -20232,6 +22297,41 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "要以安全模式啟動嗎？"
+          }
+        }
+      }
+    },
+    "Start of Android" : {
+      "comment" : "Performance report: the time from Start to Android being ready.",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inicio de Android"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Démarrage d’Android"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Androidの起動"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Android 启动时间"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Android 啟動時間"
           }
         }
       }
@@ -21074,7 +23174,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Arrêté quand Andarium a quitté le premier plan."
+            "value" : "Arrêté quand Orbe a quitté le premier plan."
           }
         },
         "ja" : {
@@ -21238,6 +23338,41 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "已使用%1$@（共%2$@）"
+          }
+        }
+      }
+    },
+    "Storage: Android may grow to %@ and only %@ are free here. If this device fills up, Android stops and can lose data." : {
+      "comment" : "A line of the card Check these settings. The first size is Android's storage, the second the device's free space.",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Almacenamiento: Android puede crecer hasta %1$@ y aquí solo quedan %2$@ libres. Si este dispositivo se llena, Android se detiene y puede perder datos."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stockage : Android peut grandir jusqu’à %1$@ et il ne reste que %2$@ ici. Si cet appareil se remplit, Android s’arrête et peut perdre des données."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ストレージ: Androidは%1$@まで大きくなる可能性がありますが、このデバイスの空きは%2$@しかありません。空きがなくなるとAndroidは停止し、データが失われることがあります。"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "存储空间：Android 可能会增长到 %1$@，而本机仅剩 %2$@ 可用。如果设备存满，Android 会停止并可能丢失数据。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "儲存空間：Android 可能會增長到 %1$@，但此裝置只剩 %2$@ 可用。裝置空間用盡時，Android 會停止並可能遺失資料。"
           }
         }
       }
@@ -22471,6 +24606,41 @@
         }
       }
     },
+    "The measurement was cut short. Try again, and stay in Android." : {
+      "comment" : "The note under the button that measures, once a measurement ended too early to say anything.",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La medición se interrumpió. Inténtalo de nuevo sin salir de Android."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La mesure a été interrompue. Réessayez en restant dans Android."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "測定が途中で終わりました。Androidを表示したまま、もう一度お試しください。"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "测量中断。请重试，并停留在 Android 中。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "測量中斷。請再試一次，並停留在 Android 中。"
+          }
+        }
+      }
+    },
     "The message has a character that can’t be sent." : {
       "localizations" : {
         "es" : {
@@ -22846,6 +25016,41 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "快照旁的大小是刪除它可釋出的空間。由於共用舊資料，總佔用會超過各自大小的總和。"
+          }
+        }
+      }
+    },
+    "The size this screen is made for." : {
+      "comment" : "The line under the density Standard in the Display sheet.",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El tamaño previsto para esta pantalla."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La taille prévue pour cet écran."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "この画面に合わせた大きさです。"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "适合这块屏幕的大小。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "適合這個螢幕的大小。"
           }
         }
       }
@@ -24156,7 +26361,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Cet Android est trop ancien pour ouvrir des apps directement. Mettez Andarium à jour et réessayez."
+            "value" : "Cet Android est trop ancien pour ouvrir des apps directement. Mettez Orbe à jour et réessayez."
           }
         },
         "ja" : {
@@ -24564,7 +26769,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Cette copie d’Andarium ne contient pas de système."
+            "value" : "Cette copie d’Orbe ne contient pas de système."
           }
         },
         "ja" : {
@@ -24598,7 +26803,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Cette copie d’Andarium ne contient pas de système utilisable : %@"
+            "value" : "Cette copie d’Orbe ne contient pas de système utilisable : %@"
           }
         },
         "ja" : {
@@ -24632,7 +26837,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Cet appareil n’a pas pu lui donner %@ de mémoire. Fermez Andarium dans le sélecteur d’apps et rouvrez-le, puis réduisez la mémoire avec Modifier sous Machine virtuelle."
+            "value" : "Cet appareil n’a pas pu lui donner %@ de mémoire. Fermez Orbe dans le sélecteur d’apps et rouvrez-le, puis réduisez la mémoire avec Modifier sous Machine virtuelle."
           }
         },
         "ja" : {
@@ -24667,7 +26872,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "L’appareil chauffe davantage, la batterie se vide plus vite, et iOS peut fermer Andarium."
+            "value" : "L’appareil chauffe davantage, la batterie se vide plus vite, et iOS peut fermer Orbe."
           }
         },
         "ja" : {
@@ -24702,7 +26907,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "L’appareil chauffe davantage, la batterie se vide plus vite, et iOS peut fermer Andarium. Vous pouvez la réactiver dans Réglages › Performances."
+            "value" : "L’appareil chauffe davantage, la batterie se vide plus vite, et iOS peut fermer Orbe. Vous pouvez la réactiver dans Réglages › Performances."
           }
         },
         "ja" : {
@@ -24942,7 +27147,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Les réglages de cet appareil, comme Temps d’écran ou un profil, n’autorisent pas les apps à utiliser le Bluetooth : Andarium ne peut pas le partager."
+            "value" : "Les réglages de cet appareil, comme Temps d’écran ou un profil, n’autorisent pas les apps à utiliser le Bluetooth : Orbe ne peut pas le partager."
           }
         },
         "ja" : {
@@ -24976,7 +27181,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ce n’est pas une app Android qu’Andarium peut ouvrir."
+            "value" : "Ce n’est pas une app Android qu’Orbe peut ouvrir."
           }
         },
         "ja" : {
@@ -25250,7 +27455,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pour la redémarrer, fermez Andarium dans le sélecteur d’apps et rouvrez-le."
+            "value" : "Pour la redémarrer, fermez Orbe dans le sélecteur d’apps et rouvrez-le."
           }
         },
         "ja" : {
@@ -25269,6 +27474,76 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "若要重新啟動，請在App切換器中關閉Andarium後重新打開。"
+          }
+        }
+      }
+    },
+    "Too early to say" : {
+      "comment" : "Performance report, the Battery row: Android has not run for long enough, or the device was charging.",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aún es pronto para saberlo"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trop tôt pour le dire"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "まだ判定できません"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "暂无法判断"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "尚無法判斷"
+          }
+        }
+      }
+    },
+    "Too hot" : {
+      "comment" : "Performance report: the device is so hot that iOS slows it down as much as it can.",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Demasiado alta"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trop chaude"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "高すぎる"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "过热"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "過熱"
           }
         }
       }
@@ -25490,7 +27765,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Réessayez, ou fermez et rouvrez Andarium."
+            "value" : "Réessayez, ou fermez et rouvrez Orbe."
           }
         },
         "ja" : {
@@ -25873,7 +28148,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Activez l’appareil photo pour Andarium dans Réglages."
+            "value" : "Activez l’appareil photo pour Orbe dans Réglages."
           }
         },
         "ja" : {
@@ -25942,7 +28217,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Activez la localisation pour Andarium dans Réglages."
+            "value" : "Activez la localisation pour Orbe dans Réglages."
           }
         },
         "ja" : {
@@ -25976,7 +28251,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Activez le micro pour Andarium dans Réglages."
+            "value" : "Activez le micro pour Orbe dans Réglages."
           }
         },
         "ja" : {
@@ -26649,6 +28924,41 @@
         }
       }
     },
+    "Use the prepared code" : {
+      "comment" : "The switch of Home's Prepared code section. On is the default.",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Usar el código preparado"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Utiliser le code préparé"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "準備済みコードを使う"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "使用预先准备的代码"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "使用預先準備的程式碼"
+          }
+        }
+      }
+    },
     "Use up to %lld characters, with no line breaks or tabs." : {
       "localizations" : {
         "es" : {
@@ -26991,6 +29301,41 @@
         }
       }
     },
+    "Warm" : {
+      "comment" : "Performance report: the device is a little warm.",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Templada"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tiède"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "やや高い"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "偏热"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "偏熱"
+          }
+        }
+      }
+    },
     "What’s New" : {
       "localizations" : {
         "es" : {
@@ -27245,7 +29590,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Vous pouvez encore attendre, ou l’arrêter. Pour redémarrer après un arrêt, fermez et rouvrez Andarium."
+            "value" : "Vous pouvez encore attendre, ou l’arrêter. Pour redémarrer après un arrêt, fermez et rouvrez Orbe."
           }
         },
         "ja" : {
@@ -27607,7 +29952,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "« %1$@ » démarrera à la prochaine ouverture d’Andarium. D’ici là, Andarium continue d’utiliser « %2$@ »."
+            "value" : "« %1$@ » démarrera à la prochaine ouverture d’Orbe. D’ici là, Orbe continue d’utiliser « %2$@ »."
           }
         },
         "ja" : {

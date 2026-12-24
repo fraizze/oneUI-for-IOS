@@ -372,7 +372,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andarium a planté"
+            "value" : "Orbe a planté"
           }
         },
         "ja" : {
@@ -407,7 +407,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andarium s’est fermé pendant qu’Android était en marche."
+            "value" : "Orbe s’est fermé pendant qu’Android était en marche."
           }
         },
         "ja" : {
@@ -442,7 +442,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andarium s’est arrêté sur une erreur interne pendant qu’Android était en marche."
+            "value" : "Orbe s’est arrêté sur une erreur interne pendant qu’Android était en marche."
           }
         },
         "ja" : {
@@ -477,7 +477,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andarium s’est arrêté de façon inattendue"
+            "value" : "Orbe s’est arrêté de façon inattendue"
           }
         },
         "ja" : {
@@ -615,7 +615,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Android obtient moins de mémoire, et iOS peut fermer Andarium plus souvent. Un compte Apple gratuit peut conserver cette capacité."
+            "value" : "Android obtient moins de mémoire, et iOS peut fermer Orbe plus souvent. Un compte Apple gratuit peut conserver cette capacité."
           }
         },
         "ja" : {
@@ -1033,7 +1033,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Le noyau d’Android a mis fin à Andarium."
+            "value" : "Le noyau d’Android a mis fin à Orbe."
           }
         },
         "ja" : {
@@ -1490,7 +1490,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "iOS a mis fin à Andarium"
+            "value" : "iOS a mis fin à Orbe"
           }
         },
         "ja" : {
@@ -1524,7 +1524,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "iOS risque de fermer Andarium au-delà de %@."
+            "value" : "iOS risque de fermer Orbe au-delà de %@."
           }
         },
         "ja" : {
@@ -1559,7 +1559,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "iOS peut fermer Andarium. Réduisez la mémoire à %@ ou moins avec Modifier sous Machine virtuelle."
+            "value" : "iOS peut fermer Orbe. Réduisez la mémoire à %@ ou moins avec Modifier sous Machine virtuelle."
           }
         },
         "ja" : {
@@ -1732,7 +1732,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Elle a tourné en dernier avec une version plus récente d’Andarium. Installez une version plus récente, ou effacez la machine virtuelle pour repartir de zéro."
+            "value" : "Elle a tourné en dernier avec une version plus récente d’Orbe. Installez une version plus récente, ou effacez la machine virtuelle pour repartir de zéro."
           }
         },
         "ja" : {
@@ -1801,7 +1801,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ses données nécessitent une version plus récente d’Andarium. Effacez la machine virtuelle pour repartir de zéro avec celle-ci."
+            "value" : "Ses données nécessitent une version plus récente d’Orbe. Effacez la machine virtuelle pour repartir de zéro avec celle-ci."
           }
         },
         "ja" : {
@@ -2629,7 +2629,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "La machine virtuelle n’a pas pu obtenir %@ de mémoire. Voyez Comment corriger pour réinstaller Andarium avec cette capacité. Ou fermez Andarium dans le sélecteur d’apps, rouvrez-le et réduisez la mémoire avec Modifier sous Machine virtuelle."
+            "value" : "La machine virtuelle n’a pas pu obtenir %@ de mémoire. Voyez Comment corriger pour réinstaller Orbe avec cette capacité. Ou fermez Orbe dans le sélecteur d’apps, rouvrez-le et réduisez la mémoire avec Modifier sous Machine virtuelle."
           }
         },
         "ja" : {
@@ -2664,7 +2664,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "La machine virtuelle n’a pas pu obtenir assez de mémoire pour démarrer. Voyez Comment corriger pour réinstaller Andarium avec cette capacité."
+            "value" : "La machine virtuelle n’a pas pu obtenir assez de mémoire pour démarrer. Voyez Comment corriger pour réinstaller Orbe avec cette capacité."
           }
         },
         "ja" : {
@@ -3050,7 +3050,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Cette copie d’Andarium ne contient pas de système."
+            "value" : "Cette copie d’Orbe ne contient pas de système."
           }
         },
         "ja" : {

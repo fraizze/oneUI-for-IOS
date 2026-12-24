@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
+// Modified for oneUI for iOS, 2026-12-24: the prepared code's switch.
 
 import AndariumCore
 import AndariumCoreTestSupport
@@ -135,6 +136,33 @@ struct TranslatedLibrariesStartTests {
         #expect(model.translatedLibrariesStart().word == .on)
         model.jit.region = .unprepared
         #expect(model.translatedLibrariesStart().word == .on)
+    }
+
+    /// Added for oneUI for iOS: Home's "Use the prepared code".
+    @Test func thePersonsSwitchKeepsTheLibrariesOutOfTheNextStart() {
+        let (model, _) = fixture(carried: true)
+        #expect(model.preparedCodeOn)
+        model.preparedCodeOn = false
+        #expect(model.translatedLibrariesStart().word == .off)
+        #expect(LiveRuntime.aotDisabled(for: LiveRuntime.translatedLibrariesStart(of: model)) == 1)
+        model.preparedCodeOn = true
+        #expect(LiveRuntime.aotDisabled(for: LiveRuntime.translatedLibrariesStart(of: model)) == 0)
+        // A harness's launch that keeps them out goes before the switch.
+        model.translatedLibrariesKeptOut = true
+        #expect(model.translatedLibrariesStart().word == .off)
+    }
+
+    @Test func theSwitchIsAtHomeOnlyInABuildThatCarriesTheLibraries() async throws {
+        let lease = try await HostWindow.take()
+        defer { lease.give() }
+        for carried in [true, false] {
+            let model = fixture(carried: carried).model
+            let controller = UIHostingController(rootView: PreparedCodeSection().environment(model))
+            lease.window.rootViewController = controller
+            controller.view.layoutIfNeeded()
+            try? await Task.sleep(for: .milliseconds(400))
+            #expect(switches(in: controller.view).count == (carried ? 1 : 0))
+        }
     }
 
     @Test func theBootRequestKeepsTheReleaseOutOnlyForALaunchThatKeepsTheLibrariesOutInABuildThatCarriesThem() {

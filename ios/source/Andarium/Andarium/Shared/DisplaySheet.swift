@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
-// Modified for Orbe, 2026-12-22: the refresh rates right below the screen area, in place of the 120 Hz switch.
+// Modified for oneUI for iOS, 2026-12-23: the refresh rates right below the screen area, in place of the 120 Hz switch; the display density and the orientation.
 
 import AndariumCore
 import SwiftUI
@@ -15,23 +15,38 @@ enum DisplayWords {
 
     /// The row's line under its title: "804 × 1748 · Whole screen · 60 Hz",
     /// the screen area only where the device offers the choice and the refresh
-    /// rate the next start has (`AppModel.refreshRate`).
+    /// rate the next start has (`AppModel.refreshRate`), then the density and
+    /// the orientation where they are not the ones a new installation has.
     /// Nothing known: a blank that holds the line's height. A narrow line
     /// breaks after a dot, never inside a name.
-    static func summary(layout: GuestDisplayLayout?, area: ScreenArea?, rate: RefreshRate?) -> String {
-        let name = area.map { ScreenAreaWords.name(of: $0).replacingOccurrences(of: " ", with: "\u{00A0}") }
-        let hertz = rate.map { RefreshRateWords.name(of: $0).replacingOccurrences(of: " ", with: "\u{00A0}") }
-        let parts = [layout.map { ResolutionWords.pixels($0) }, name, hertz].compactMap { $0 }
+    static func summary(
+        layout: GuestDisplayLayout?, area: ScreenArea?, rate: RefreshRate?, density: DisplayDensity = .standard,
+        orientation: GuestOrientation = .auto
+    ) -> String {
+        let names = names(area: area, rate: rate, density: density, orientation: orientation)
+            .map { $0.replacingOccurrences(of: " ", with: "\u{00A0}") }
+        let parts = [layout.map { ResolutionWords.pixels($0) }].compactMap { $0 } + names
         return parts.isEmpty ? "\u{00A0}" : ResolutionWords.joined(parts)
     }
 
     /// What VoiceOver reads for the row.
-    static func spokenSummary(layout: GuestDisplayLayout?, area: ScreenArea?, rate: RefreshRate?) -> String {
-        let parts = [
-            layout.map { ResolutionWords.spokenPixels($0) }, area.map { ScreenAreaWords.name(of: $0) },
-            rate.map { RefreshRateWords.name(of: $0) },
+    static func spokenSummary(
+        layout: GuestDisplayLayout?, area: ScreenArea?, rate: RefreshRate?, density: DisplayDensity = .standard,
+        orientation: GuestOrientation = .auto
+    ) -> String {
+        ([title] + [layout.map { ResolutionWords.spokenPixels($0) }].compactMap { $0 }
+            + names(area: area, rate: rate, density: density, orientation: orientation)).joined(separator: ", ")
+    }
+
+    private static func names(
+        area: ScreenArea?, rate: RefreshRate?, density: DisplayDensity, orientation: GuestOrientation
+    ) -> [String] {
+        let all: [String?] = [
+            area.map { ScreenAreaWords.name(of: $0) }, rate.map { RefreshRateWords.name(of: $0) },
+            density == .standard ? nil : DensityWords.summary(of: density),
+            orientation == .auto ? nil : OrientationWords.name(of: orientation),
         ]
-        return ([title] + parts.compactMap { $0 }).joined(separator: ", ")
+        return all.compactMap { $0 }
     }
 }
 
@@ -53,8 +68,12 @@ struct DisplayRow: View {
         let rate = layout == nil ? nil : model.refreshRate
         SystemRow(
             symbol: Self.symbol, title: DisplayWords.title,
-            subtitle: DisplayWords.summary(layout: layout, area: area, rate: rate),
-            spoken: DisplayWords.spokenSummary(layout: layout, area: area, rate: rate),
+            subtitle: DisplayWords.summary(
+                layout: layout, area: area, rate: rate, density: model.shownDensity,
+                orientation: model.guestOrientation),
+            spoken: DisplayWords.spokenSummary(
+                layout: layout, area: area, rate: rate, density: model.shownDensity,
+                orientation: model.guestOrientation),
             button: SystemRowButton(
                 title: DisplayWords.change, identifier: "home-display-change",
                 accessibilityName: DisplayWords.changeAccessibility,
@@ -125,6 +144,67 @@ enum RefreshRateWords {
     static func spokenChoice(_ rate: RefreshRate) -> String { [name(of: rate), line(of: rate)].joined(separator: ", ") }
 }
 
+/// What the sheet says of the display density: the heading, a density's name
+/// and the line under it.
+enum DensityWords {
+    static let title = String(localized: "Display density")
+    static let note = String(
+        localized: "A display size chosen inside Android stays as it is, whatever is chosen here.")
+
+    static func name(of density: DisplayDensity) -> String {
+        switch density {
+        case .small: String(localized: "Small")
+        case .standard: String(localized: "Standard")
+        case .large: String(localized: "Large")
+        case .largest: String(localized: "Largest")
+        }
+    }
+
+    /// How Home's row names it, where the word alone would not say of what.
+    static func summary(of density: DisplayDensity) -> String {
+        String(localized: "Density: \(name(of: density))")
+    }
+
+    static func line(of density: DisplayDensity) -> String {
+        switch density {
+        case .small: String(localized: "More fits on the screen.")
+        case .standard: String(localized: "The size this screen is made for.")
+        case .large: String(localized: "Close to the size of a large Android phone.")
+        case .largest: String(localized: "Easier to read and to touch.")
+        }
+    }
+
+    /// "272 dpi · 462 dp wide · More fits on the screen."
+    static func caption(of density: DisplayDensity, dotsPerInch: Int?, width: Int?) -> String {
+        let parts: [String?] = [
+            dotsPerInch.map { ResolutionWords.dpi($0) }, width.map { String(localized: "\($0) dp wide") },
+            line(of: density),
+        ]
+        return ResolutionWords.joined(parts.compactMap { $0 })
+    }
+}
+
+/// What the sheet says of the orientation.
+enum OrientationWords {
+    static let title = String(localized: "Screen orientation")
+
+    static func name(of orientation: GuestOrientation) -> String {
+        switch orientation {
+        case .auto: String(localized: "Automatic")
+        case .portrait: String(localized: "Portrait")
+        case .landscape: String(localized: "Landscape")
+        }
+    }
+
+    static func line(of orientation: GuestOrientation) -> String {
+        switch orientation {
+        case .auto: String(localized: "Android turns with the device.")
+        case .portrait: String(localized: "Android stays upright.")
+        case .landscape: String(localized: "Android stays on its side, for videos and games.")
+        }
+    }
+}
+
 /// Change on the Display row: the screen area's choices for the display, each
 /// with a picture of where Android goes and a line, then right below them the
 /// refresh rates, with 120 Hz where the screen can show it at the display the
@@ -149,6 +229,9 @@ struct DisplaySheet: View {
     @State private var resolution: GuestDisplayScale?
     /// The refresh rate picked; nil until a row is.
     @State private var rate: RefreshRate?
+    /// The density and the orientation picked; nil until a row is.
+    @State private var density: DisplayDensity?
+    @State private var orientation: GuestOrientation?
     @State private var detent = PresentationDetent.large
     /// VoiceOver has run with the sheet up.
     @State private var voiceOverRan = false
@@ -192,7 +275,16 @@ struct DisplaySheet: View {
     private var saysScreenShowsSixty: Bool {
         !highRefreshOffered && model.screenMaximumFramesPerSecond < HighRefresh.minimumFramesPerSecond
     }
-    private var changed: Bool { areaChanged || resolutionChanged || rateChanged }
+    /// The display's shorter side as the ticked choices give it, which the densities on offer follow.
+    private var shownShorterSide: Double? { shownPoints.map { Double(min($0.width, $0.height)) } }
+    private var shownDensity: DisplayDensity { (density ?? model.density).shown(points: shownShorterSide) }
+    private var shownOrientation: GuestOrientation { orientation ?? model.guestOrientation }
+    /// As for the rate: a stored density whose row is not drawn reads as the largest that is, and stays stored.
+    private var densityChanged: Bool { shownDensity != model.density.shown(points: shownShorterSide) }
+    private var orientationChanged: Bool { shownOrientation != model.guestOrientation }
+    private var changed: Bool {
+        areaChanged || resolutionChanged || rateChanged || densityChanged || orientationChanged
+    }
 
     var body: some View {
         let isPad = UIDevice.current.userInterfaceIdiom == .pad
@@ -200,9 +292,10 @@ struct DisplaySheet: View {
         // An iPad's sheet keeps the whole screen once VoiceOver ran with it up, as a phone's stays at full height.
         let page = voiceOver || (isPad && voiceOverRan)
         let rates = RefreshRate.choices(highRefreshOffered: highRefreshOffered)
+        let densities = DisplayDensity.choices(points: shownShorterSide)
         let height = Self.height(
             areas: areas.count, rates: rates.count, rateNote: saysScreenShowsSixty,
-            resolutions: model.resolutionChoices.count)
+            resolutions: model.resolutionChoices.count, others: densities.count + GuestOrientation.allCases.count)
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 8) {
@@ -224,6 +317,17 @@ struct DisplaySheet: View {
                     }
                     heading(ResolutionWords.title)
                     group { resolutionRows() }
+                        .padding(.bottom, 14)
+                    heading(DensityWords.title)
+                    group { densityRows(densities) }
+                    Text(DensityWords.note)
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .padding(.horizontal, 16)
+                        .padding(.bottom, 14)
+                    heading(OrientationWords.title)
+                    group { orientationRows() }
                     Text(DisplayWords.footer)
                         .font(.footnote)
                         .foregroundStyle(.secondary)
@@ -273,19 +377,25 @@ struct DisplaySheet: View {
         let choices = model.resolutionChoices
         let picked = resolutionChanged ? choices.scale(at: shownResolution) : nil
         let refresh = rateChanged ? shownRate : nil
+        let newDensity = densityChanged ? shownDensity : nil
+        let newOrientation = orientationChanged ? shownOrientation : nil
         if let area, let baseline, let stored = ScreenArea.stored(picked: area, opened: baseline) {
             model.setScreenArea(stored)
         }
         if let picked { model.chooseResolution(picked) }
         if let refresh { model.setRefreshRate(refresh) }
+        if let newDensity { model.density = newDensity }
+        if let newOrientation { model.guestOrientation = newOrientation }
     }
 
-    /// The bar and the margins are 72 points, a heading 30, a screen area's row 84, a refresh rate's and a
-    /// resolution's 61, the note under the rates 26, and the footer with the bottom margin 50.
-    private static func height(areas: Int, rates: Int, rateNote: Bool, resolutions: Int) -> CGFloat {
+    /// The bar and the margins are 72 points, a heading 30, a screen area's row 84, a refresh rate's, a
+    /// resolution's, a density's and an orientation's 61, the note under the rates and the one under the densities
+    /// 26, and the footer with the bottom margin 50.
+    private static func height(areas: Int, rates: Int, rateNote: Bool, resolutions: Int, others: Int) -> CGFloat {
         let areaPart: CGFloat = areas > 0 ? 30 + CGFloat(areas) * 84 + 14 + 8 : 0
         let ratePart: CGFloat = 30 + CGFloat(rates) * 61 + 14 + 8 + (rateNote ? 26 : 0)
-        return min(72 + areaPart + ratePart + 30 + CGFloat(resolutions) * 61 + 50, 820)
+        let otherPart: CGFloat = 2 * (30 + 14 + 8) + 26 + CGFloat(others) * 61
+        return min(72 + areaPart + ratePart + 30 + CGFloat(resolutions) * 61 + otherPart + 50, 820)
     }
 
     private func heading(_ text: String) -> some View {
@@ -399,6 +509,51 @@ struct DisplaySheet: View {
                 ResolutionWords.spokenChoice(layout: layout, dotsPerInch: dotsPerInch, end: choices.end(at: index)))
             .accessibilityAddTraits(index == chosen ? .isSelected : [])
             .accessibilityIdentifier("resolution-choice-\(index)")
+        }
+    }
+
+    // MARK: The density and the orientation
+
+    private func densityRows(_ choices: [DisplayDensity]) -> some View {
+        let chosen = shownDensity
+        let screen = model.resolutionChoices
+        // The density of the resolution ticked above, which these multiply.
+        let own = GuestDisplayLayout.dotsPerInch(
+            factor: screen.scale(at: shownResolution).resolved(nativeScale: screen.nativeScale) ?? 1)
+        let side = shownShorterSide
+        return ForEach(choices, id: \.self) { choice in
+            if choice != choices.first { Divider().padding(.leading, 54) }
+            Button { density = choice } label: {
+                choiceRow(
+                    title: DensityWords.name(of: choice),
+                    caption: DensityWords.caption(
+                        of: choice, dotsPerInch: choice.applied(to: own), width: side.map { choice.width(points: $0) }),
+                    selected: choice == chosen)
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel([DensityWords.name(of: choice), DensityWords.line(of: choice)].joined(separator: ", "))
+            .accessibilityInputLabels([DensityWords.name(of: choice)])
+            .accessibilityAddTraits(choice == chosen ? .isSelected : [])
+            .accessibilityIdentifier("density-choice-\(choice.rawValue)")
+        }
+    }
+
+    private func orientationRows() -> some View {
+        let choices = GuestOrientation.allCases
+        let chosen = shownOrientation
+        return ForEach(choices, id: \.self) { choice in
+            if choice != choices.first { Divider().padding(.leading, 54) }
+            Button { orientation = choice } label: {
+                choiceRow(
+                    title: OrientationWords.name(of: choice), caption: OrientationWords.line(of: choice),
+                    selected: choice == chosen)
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel(
+                [OrientationWords.name(of: choice), OrientationWords.line(of: choice)].joined(separator: ", "))
+            .accessibilityInputLabels([OrientationWords.name(of: choice)])
+            .accessibilityAddTraits(choice == chosen ? .isSelected : [])
+            .accessibilityIdentifier("orientation-choice-\(choice.rawValue)")
         }
     }
 

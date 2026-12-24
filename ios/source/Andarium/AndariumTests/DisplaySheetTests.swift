@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
-// Modified for Orbe, 2026-12-22: the refresh rates in place of the 120 Hz switch.
+// Modified for oneUI for iOS, 2026-12-23: the refresh rates in place of the 120 Hz switch; the density and the orientation.
 
 import AndariumCore
 import AndariumCoreTestSupport
@@ -11,7 +11,7 @@ import UIKit
 /// Home's Display row and the sheet its Change opens, as the application draws them and VoiceOver reads them: the
 /// row states the pixels, where the device offers the choice the screen area, and the refresh rate of the next
 /// start; the sheet lists the display's areas, right below them the refresh rates, with 120 Hz where the screen is
-/// offered it, and every resolution, and one Save keeps what was changed (`FoldSessionHostingTests` has the layout in
+/// offered it, every resolution, the densities and the orientations, and one Save keeps what was changed (`FoldSessionHostingTests` has the layout in
 /// every pose and the row following the choice, `SheetPresentationTests` the heights, `EdgesRuntimeTests` what
 /// Android is told, `ScreenAreaPreferenceTests` the rules of what is ticked and what saving stores). SwiftUI
 /// publishes its accessibility elements only while application accessibility is on (the Simulator preference
@@ -286,6 +286,13 @@ struct DisplaySheetTests {
         #expect(DisplayWords.spokenSummary(layout: layout, area: .safeArea, rate: nil) == "Display, 804 by 1748, Safe area")
         #expect(DisplayWords.spokenSummary(layout: layout, area: .safeArea, rate: .oneTwenty) == "Display, 804 by 1748, Safe area, 120 Hz")
         #expect(DisplayWords.spokenSummary(layout: layout, area: nil, rate: .thirty) == "Display, 804 by 1748, 30 Hz")
+        // The density and the orientation are said only where they are not a new installation's.
+        #expect(
+            DisplayWords.summary(layout: layout, area: nil, rate: .sixty, density: .large, orientation: .landscape)
+                == "804\(nbsp)\u{00D7}\(nbsp)1748\(nbsp)\u{00B7} 60\(nbsp)Hz\(nbsp)\u{00B7} Density:\(nbsp)Large\(nbsp)\u{00B7} Landscape")
+        #expect(
+            DisplayWords.spokenSummary(layout: layout, area: nil, rate: .sixty, density: .small, orientation: .portrait)
+                == "Display, 804 by 1748, 60 Hz, Density: Small, Portrait")
     }
 
     /// The row says the rate the next start has: 60 to begin with, the one chosen, and 60 again for a 120 Hz the
@@ -490,7 +497,7 @@ struct DisplaySheetTests {
     // MARK: The sheet
 
     /// VoiceOver reads the screen area's heading and rows, then the refresh rate's right below, then the
-    /// resolution's, then the footer once.
+    /// resolution's, the density's and the orientation's, then the footer once.
     @Test func theSheetReadsAreaThenRateThenResolutionThenTheFooter() async throws {
         let model = model(screen: ScreenFixtures.island(), displayEdges: 1)
         measured(model)
@@ -502,14 +509,15 @@ struct DisplaySheetTests {
         let order = [
             "Screen area", "Safe area, ", "Extend to bottom, ", "Whole screen, ", "Refresh rate", "30 Hz, ", "60 Hz, ",
             "This screen shows at most 60 frames a second.", "Resolution", "1206 by 2622, ",
-            "402 by 874, ", Self.footer,
+            "402 by 874, ", "Display density", "Small, ", "Standard, ", "Large, ", "Largest, ",
+            "Screen orientation", "Automatic, ", "Portrait, ", "Landscape, ", Self.footer,
         ]
         // The area in force is the whole screen, 402 by 874 points, at a native scale of 3.
         let positions = order.map(at)
         #expect(positions.allSatisfy { $0 != Int.max }, "\(labels)")
         #expect(positions == positions.sorted(), "\(labels)")
         #expect(labels.filter { $0 == Self.footer }.count == 1, "\(labels)")
-        for heading in ["Screen area", "Refresh rate", "Resolution"] {
+        for heading in ["Screen area", "Refresh rate", "Resolution", "Display density", "Screen orientation"] {
             let element = try #require(elements.first { $0.label == heading }, "\(labels)")
             #expect(element.traits.contains(.header), "\(heading)")
         }
@@ -583,6 +591,52 @@ struct DisplaySheetTests {
         elements = try await sheet.settled()
         #expect(Self.ticked(elements) == [picked], "the sheet does not show what is stored")
         #expect(try Self.save(in: elements).traits.contains(.notEnabled), "nothing to save")
+    }
+
+    /// The density and the orientation are picks like the others: touching one keeps nothing, Cancel drops it, and one
+    /// Save keeps both and nothing else.
+    @Test func theDensityAndTheOrientationAreDraftsThatSaveKeepsAndCancelDrops() async throws {
+        let model = stated(native: 3, limit: UInt64(8) << 30)
+        let sheet = try await SheetHost(model)
+        defer { sheet.end() }
+        var elements = try await sheet.settled()
+        #expect(elements.first { $0.label.hasPrefix("Standard, ") }?.traits.contains(.selected) == true)
+        #expect(elements.first { $0.label.hasPrefix("Automatic, ") }?.traits.contains(.selected) == true)
+        try await sheet.tap("Large, ")
+        try await sheet.tap("Landscape, ")
+        elements = try await sheet.settled()
+        #expect(elements.first { $0.label.hasPrefix("Large, ") }?.traits.contains(.selected) == true)
+        #expect(model.density == .standard && model.guestOrientation == .auto, "kept without Save")
+        try await sheet.tap("Cancel")
+        #expect(await eventually { model.sheet == nil })
+        #expect(model.density == .standard && model.guestOrientation == .auto, "Cancel kept a pick")
+
+        #expect(await eventually { sheet.home.presented == nil })
+        model.sheet = .display
+        _ = try await sheet.settled()
+        try await sheet.tap("Large, ")
+        try await sheet.tap("Landscape, ")
+        try await sheet.tap("Save")
+        #expect(await eventually { model.sheet == nil })
+        #expect(model.density == .large && model.guestOrientation == .landscape)
+        #expect(model.chosenScale == nil && model.chosenRefreshRate == .sixty, "a Save changed what was not picked")
+        #expect(await eventually { sheet.home.presented == nil })
+        #expect(row(try await sheet.home.home()) == "Display, 804 by 1556, 60 Hz, Density: Large, Landscape")
+    }
+
+    /// A display too narrow for a density does not list it, and a stored one it does not list stays stored.
+    @Test func aNarrowDisplayDoesNotListTheDensitiesThatLeaveAndroidNoRoom() async throws {
+        let model = stated(native: 2, points: CGSize(width: 320, height: 480), limit: UInt64(8) << 30)
+        model.density = .largest
+        #expect(model.shownDensity == .standard)
+        let sheet = try await SheetHost(model)
+        defer { sheet.end() }
+        let elements = try await sheet.settled()
+        let labels = elements.map(\.label)
+        #expect(labels.contains { $0.hasPrefix("Small, ") } && labels.contains { $0.hasPrefix("Standard, ") }, "\(labels)")
+        #expect(!labels.contains { $0.hasPrefix("Large, ") || $0.hasPrefix("Largest, ") }, "\(labels)")
+        #expect(try Self.save(in: elements).traits.contains(.notEnabled), "nothing was picked")
+        #expect(model.density == .largest)
     }
 
     /// One Save keeps the resolution and the rate together, and a Save of the resolution alone leaves the rate as it

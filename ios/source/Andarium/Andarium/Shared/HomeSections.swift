@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
+// Modified for oneUI for iOS, 2026-12-24: a comment on the prepared code's switch.
 
 import AndariumCore
 import SwiftUI
@@ -823,8 +824,9 @@ extension View {
 /// turns on by itself when a debugger the person attached prepares it
 /// (`JitStatusGroup`), and where StikDebug can be opened its panel has the
 /// control that asks StikDebug to attach (`AppModel.jitTurnOnOffered`); its note
-/// says that JIT is experimental, in every state. AOT has no row: the
-/// translated libraries are always on. "120 Hz" is in the Display sheet.
+/// says that JIT is experimental, in every state. AOT has no row here: its
+/// switch is a section of its own (`PreparedCodeSection`). "120 Hz" is in the
+/// Display sheet.
 struct HomePerformanceSection: View {
     @Environment(AppModel.self) private var model
     #if !NO_JIT

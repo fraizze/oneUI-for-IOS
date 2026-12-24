@@ -1,0 +1,4 @@
+# This version's home screen: all of it
+# Chosen from recordings of real use; the form is explained in tools/aot/blob.py.
+package local.orbe.home
+[DEDUPED]

@@ -1,8 +1,10 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 #
-# Compiles the modified program on GitHub's Mac with Xcode 27, for someone without a Mac. In a repository
-# of your own, put this file at .github/workflows/program.yml and the folder "ios" beside it. It starts at each
-# push, or by hand under Actions. It receives the sources and nothing else: no IPA, no Android image, no account, no secret.
+# Compiles the modified program on GitHub's Mac with Xcode 27, for someone without a Mac, and runs the code prepared
+# ahead of time on that Mac's Apple chip. In a repository of your own, put this file at .github/workflows/program.yml
+# with the folders "ios", "tools" and "android/compiled" beside it. It starts at each push, or by hand under Actions.
+# It receives the sources and two compiled Android files, and nothing else: no IPA, no Android image, no account, no
+# secret. The official Andarium app and Kernarium's sources come from their own public addresses.
 name: oneUI for iOS program
 
 on:
@@ -13,13 +15,15 @@ on:
 env:
   # The sources use the iOS 27.2 SDK; the image's default is Xcode 27.1.
   DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
+  KERNARIUM: https://github.com/imxieyi/Kernarium
+  OFFICIAL_SHA256: d0dfe93f82909da7b3f108f9f07d0291e7c38641b8fa7be595ee626ca5663b0e
 
 permissions:
   contents: read
 
 jobs:
   core-tests:
-    needs: [program, screens]   # one Mac at a time: with three, some were never given
+    needs: [program, apple-chip, screens]   # one Mac at a time: with three, some were never given
     if: ${{ !cancelled() }}
     runs-on: xcode-27
     timeout-minutes: 45
@@ -30,9 +34,9 @@ jobs:
       - name: The project's own check of the texts
         if: always()
         run: python3 ios/build/report.py texts.log python3 ios/source/Andarium/scripts/localization.py check
-      - name: Test the rules of the refresh rate, the profiles and the start folder
+      - name: Test this version's own rules
         if: always()
-        run: python3 ios/build/report.py rules.log swift test --package-path ios/source/Andarium/AndariumCore --filter 'RefreshRate|StartPreset|StartFolder'
+        run: python3 ios/build/report.py rules.log swift test --package-path ios/source/Andarium/AndariumCore --filter 'RefreshRate|StartPreset|StartFolder|DisplayChoices|OwnPreset|StartCaution|PerformanceMeasurement|PreparedCode'
       - name: Test the rest of the core
         if: always()
         run: python3 ios/build/report.py core.log swift test --package-path ios/source/Andarium/AndariumCore --skip SendFeedbackFilesTests
@@ -73,9 +77,71 @@ jobs:
         env:
           TOKEN: ${{ github.token }}
 
+  prepared-code:
+    # Translates Android's files for the Apple chip, as units.sh does for the app, with the test's own two beside them.
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v5
+      - name: Fetch the official app, Kernarium's sources and the tool that reads Android's partitions
+        run: |
+          git clone -q --depth 1 --branch andarium-1.3 "$KERNARIUM" "$RUNNER_TEMP/kernarium"
+          curl -fsSL --retry 3 -o "$RUNNER_TEMP/official.ipa" "$KERNARIUM/releases/download/andarium-1.3/Andarium-1.3-20.ipa"
+          echo "$OFFICIAL_SHA256  $RUNNER_TEMP/official.ipa" | sha256sum -c -
+          sudo apt-get update -q
+          sudo apt-get install -y -q --no-install-recommends autoconf automake libtool pkg-config uuid-dev liblz4-dev libzstd-dev zlib1g-dev liblzma-dev libselinux1-dev zstd
+          curl -fsSL --retry 3 -o "$RUNNER_TEMP/erofs.tar.gz" https://github.com/erofs/erofs-utils/archive/refs/tags/v1.9.4.tar.gz
+          echo "7d135aa2550326a5acf20f53c518aea5a8900015ce50700044e40f818c31dd80  $RUNNER_TEMP/erofs.tar.gz" | sha256sum -c -
+          mkdir "$RUNNER_TEMP/erofs" && tar -xzf "$RUNNER_TEMP/erofs.tar.gz" -C "$RUNNER_TEMP/erofs" --strip-components=1
+          cd "$RUNNER_TEMP/erofs" && (./autogen.sh && ./configure --prefix=/opt/erofs --with-libzstd --with-selinux --disable-fuse && make -j4 && sudo make install) > log 2>&1 || { tail -30 log; exit 1; }
+      - name: Translate
+        run: |
+          sudo JOBS=3 bash tools/aot/units.sh "$RUNNER_TEMP/official.ipa" "$RUNNER_TEMP/kernarium" "$RUNNER_TEMP/work" test 2>&1 | tee units.log
+          echo "::notice::$(grep '^blob' units.log)"
+          sudo tar -C "$RUNNER_TEMP/work" -cf - out | zstd -q -T0 -6 -o units.tar.zst
+      - uses: actions/upload-artifact@v5
+        with:
+          name: units
+          path: units.tar.zst
+          compression-level: 0
+          retention-days: 2
+
+  apple-chip:
+    # The translated code against the engine that interprets every instruction, on the Mac's own Apple chip.
+    needs: [program, prepared-code]
+    if: ${{ !cancelled() && needs.prepared-code.result == 'success' }}
+    runs-on: xcode-27
+    timeout-minutes: 170
+    permissions:
+      contents: write           # for the last step alone
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v5
+        with:
+          name: units
+      - name: Run Kernarium's test on every file
+        run: |
+          git clone -q --depth 1 --branch andarium-1.3 "$KERNARIUM" "$RUNNER_TEMP/kernarium"
+          command -v zstd >/dev/null || brew install zstd
+          zstd -q -d --stdout units.tar.zst | tar -C "$RUNNER_TEMP" -xf - && rm units.tar.zst
+          python3 tools/aot/apple-test.py "$RUNNER_TEMP/kernarium" "$RUNNER_TEMP/out" "$RUNNER_TEMP/results" --minutes 75
+      - name: Leave the results in the branch "test-results"
+        if: always()
+        run: |
+          mkdir -p "$RUNNER_TEMP/results" && cd "$RUNNER_TEMP/results"
+          printf '%s\n' "Results of tools/aot/apple-test.py for commit $GITHUB_SHA." > README.md
+          git init -q -b test-results
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A && git commit -q -m "Results of $GITHUB_SHA"
+          git -c "http.extraheader=AUTHORIZATION: basic $(printf 'x-access-token:%s' "$TOKEN" | base64)" \
+            push -q --force "https://github.com/$GITHUB_REPOSITORY.git" test-results
+        env:
+          TOKEN: ${{ github.token }}
+
   screens:
     # The Display sheet and Home in the Simulator, in the preview app that has no engine.
-    needs: program
+    needs: [program, apple-chip]
     if: ${{ !cancelled() }}
     runs-on: xcode-27
     timeout-minutes: 60

@@ -155,7 +155,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Les statistiques indiquent maintenant si Android tourne avec le JIT. Si vous l’avez activé mais qu’il n’est pas prêt, Andarium vous demande avant de démarrer sans JIT."
+            "value" : "Les statistiques indiquent maintenant si Android tourne avec le JIT. Si vous l’avez activé mais qu’il n’est pas prêt, Orbe vous demande avant de démarrer sans JIT."
           }
         },
         "ja" : {

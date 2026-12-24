@@ -1,0 +1,345 @@
+# The original launcher, which still draws the recents and the gestures
+# Chosen from recordings of real use; the form is explained in tools/aot/blob.py.
+package 
+package [DEDUPED] com.android.quickstep
+package androidx.constraintlayout.core
+package androidx.constraintlayout.core.widgets
+package androidx.dynamicanimation.animation
+package androidx.graphics.shapes
+package androidx.savedstate.internal
+package com.android.app.animation
+package com.android.launcher3.anim
+package com.android.launcher3.compat
+package com.android.launcher3.dagger
+package com.android.launcher3.deviceprofile
+package com.android.launcher3.deviceprofile.parser
+package com.android.launcher3.display
+package com.android.launcher3.icons
+package com.android.launcher3.icons.cache
+package com.android.launcher3.logger
+package com.android.launcher3.logging
+package com.android.launcher3.model.data
+package com.android.launcher3.pm
+package com.android.launcher3.provider
+package com.android.launcher3.statehandlers
+package com.android.launcher3.statemanager
+package com.android.launcher3.taskbar
+package com.android.launcher3.taskbar.customization
+package com.android.launcher3.taskbar.customization.containers
+package com.android.launcher3.taskbar.edu
+package com.android.launcher3.taskbar.handoff
+package com.android.launcher3.uioverrides.states
+package com.android.launcher3.util.window
+package com.android.launcher3.widget.custom
+package com.android.launcher3.widget.model
+package com.android.mechanics.spec
+package com.android.quickstep
+package com.android.quickstep.cuebar.ui.viewmodel
+package com.android.quickstep.fallback
+package com.android.quickstep.logging
+package com.android.quickstep.recents.data
+package com.android.quickstep.recents.ui.viewmodel
+package com.android.quickstep.sysuiconnection
+package com.android.quickstep.task.thumbnail
+package com.android.quickstep.util
+package com.android.quickstep.util.binder
+package com.android.quickstep.views
+package com.android.systemui.log
+package com.android.systemui.log.core
+package com.android.systemui.shared.plugins
+package com.android.systemui.shared.recents
+package com.android.systemui.shared.recents.model
+package com.android.systemui.shared.rotation
+package com.android.systemui.shared.statusbar.phone
+package com.android.systemui.shared.system
+package com.android.systemui.unfold.updates
+package com.android.wm.shell.recents
+package com.android.wm.shell.shared.desktopmode
+package com.android.wm.shell.shared.handles
+package com.google.common.util.concurrent
+package com.google.protobuf
+package kotlin
+package kotlin.collections
+package kotlin.coroutines
+package kotlin.coroutines.jvm.internal
+package kotlin.jvm.internal
+package kotlin.sequences
+package kotlinx.atomicfu
+package kotlinx.coroutines
+package kotlinx.coroutines.channels
+package kotlinx.coroutines.flow.internal
+package kotlinx.coroutines.internal
+package kotlinx.coroutines.selects
+class [DEDUPED] androidx.collection.ScatterMap
+class [DEDUPED] com.android.launcher3.InsettableFrameLayout
+class [DEDUPED] com.android.launcher3.anim.AnimatorPlaybackController
+class [DEDUPED] com.android.launcher3.dagger.DaggerLauncherAppComponent
+class [DEDUPED] com.android.quickstep.logging.StatsLogCompatManager
+class [DEDUPED] com.android.quickstep.util.ContextualSearchStateManager
+class [DEDUPED] com.android.quickstep.views.TaskView
+class [DEDUPED] kotlin.collections.builders.ListBuilder
+class [DEDUPED] kotlinx.coroutines.JobSupport
+class [DEDUPED] kotlinx.coroutines.channels.BufferedChannel
+class androidx.collection.MutableScatterMap
+class androidx.collection.ScatterMap
+class androidx.compose.runtime.SnapshotMutableIntStateImpl
+class androidx.compose.runtime.SnapshotMutableStateImpl
+class androidx.compose.runtime.StructuralEqualityPolicy
+class androidx.compose.runtime.snapshots.GlobalSnapshot
+class androidx.compose.runtime.snapshots.SnapshotKt
+class androidx.compose.ui.platform.ViewCompositionStrategy
+class androidx.constraintlayout.core.state.WidgetFrame
+class androidx.constraintlayout.core.widgets.analyzer.BasicMeasure
+class androidx.constraintlayout.core.widgets.analyzer.Direct
+class androidx.constraintlayout.widget.ConstraintLayout
+class androidx.core.app.CoreComponentFactory
+class androidx.core.content.FileProvider
+class androidx.core.graphics.ColorUtils
+class androidx.core.graphics.PathParser
+class androidx.core.os.BuildCompat
+class androidx.core.os.BundleKt
+class androidx.core.view.OneShotPreDrawListener
+class androidx.core.view.ViewGroupKt
+class androidx.lifecycle.DefaultLifecycleObserverAdapter
+class androidx.lifecycle.FastSafeIterableMap
+class androidx.lifecycle.Lifecycle
+class androidx.lifecycle.LifecycleRegistry
+class androidx.lifecycle.LifecycleRegistryKt
+class androidx.lifecycle.Lifecycling
+class androidx.savedstate.Recreator
+class androidx.savedstate.SavedStateRegistryController
+class com.android.app.displaylib.DisplayRepository
+class com.android.app.displaylib.DisplaysWithDecorationsRepositoryCompat
+class com.android.app.tracing.TraceStateLogger
+class com.android.app.viewcapture.NoOpViewCapture
+class com.android.app.viewcapture.ViewCaptureFactory
+class com.android.extensions.computercontrol.ComputerControlExtensions
+class com.android.launcher3.AbstractFloatingView
+class com.android.launcher3.AbstractFloatingViewHelper
+class com.android.launcher3.Alarm
+class com.android.launcher3.AppFilter
+class com.android.launcher3.AppFilter_Factory
+class com.android.launcher3.BaseActivity
+class com.android.launcher3.BubbleTextView
+class com.android.launcher3.DeviceProfile
+class com.android.launcher3.InsettableFrameLayout
+class com.android.launcher3.InvariantDeviceProfile
+class com.android.launcher3.InvariantDeviceProfile_Factory
+class com.android.launcher3.LauncherAnimUtils
+class com.android.launcher3.LauncherApplication
+class com.android.launcher3.LauncherModel
+class com.android.launcher3.LauncherModel_Factory
+class com.android.launcher3.LauncherPrefs
+class com.android.launcher3.LauncherRootView
+class com.android.launcher3.LauncherSettings
+class com.android.launcher3.LauncherState
+class com.android.launcher3.MotionEventsUtils
+class com.android.launcher3.PagedView
+class com.android.launcher3.Utilities
+class com.android.launcher3.allapps.AllAppsStore
+class com.android.launcher3.allapps.AllAppsStore_Factory
+class com.android.launcher3.config.FeatureFlags
+class com.android.launcher3.graphics.ShapeDelegate
+class com.android.launcher3.graphics.SysUiScrim
+class com.android.launcher3.graphics.ThemeManager
+class com.android.launcher3.graphics.ThemeManager_Factory
+class com.android.launcher3.graphics.theme.ThemePreference
+class com.android.launcher3.homescreenfiles.HomeScreenFilesNoOpProvider
+class com.android.launcher3.homescreenfiles.HomeScreenFilesUtils
+class com.android.launcher3.lineage.trust.HiddenAppsFilter_Factory
+class com.android.launcher3.model.AllAppsList_Factory
+class com.android.launcher3.model.AppEventProducer
+class com.android.launcher3.model.BaseLauncherBinder
+class com.android.launcher3.model.BaseLauncherBinder_BaseLauncherBinderFactory_Impl
+class com.android.launcher3.model.BaseLauncherBinder_Factory
+class com.android.launcher3.model.BgDataModel_Factory
+class com.android.launcher3.model.DatabaseHelper
+class com.android.launcher3.model.DbDowngradeHelper
+class com.android.launcher3.model.DeviceGridState
+class com.android.launcher3.model.FirstScreenBroadcastHelper_Factory
+class com.android.launcher3.model.GridMigrationOption
+class com.android.launcher3.model.GridSizeMigrationDBController
+class com.android.launcher3.model.GridSizeMigrationLogic_Factory
+class com.android.launcher3.model.ItemInstallQueue_Factory
+class com.android.launcher3.model.LayoutParserFactory_Factory
+class com.android.launcher3.model.LoaderCursor
+class com.android.launcher3.model.LoaderCursor_Factory
+class com.android.launcher3.model.LoaderMemoryLogger
+class com.android.launcher3.model.LoaderTask
+class com.android.launcher3.model.LoaderTask_Factory
+class com.android.launcher3.model.LoaderTask_LoaderTaskFactory_Impl
+class com.android.launcher3.model.ModelCursorWrapper
+class com.android.launcher3.model.ModelDbController
+class com.android.launcher3.model.ModelDbController_Factory
+class com.android.launcher3.model.ModelInitializer
+class com.android.launcher3.model.ModelInitializer_Factory
+class com.android.launcher3.model.ModelTaskController_Factory
+class com.android.launcher3.model.ModelWriterFactoryImpl_Factory
+class com.android.launcher3.model.QuickstepModelDelegate_Factory
+class com.android.launcher3.model.WidgetsModel
+class com.android.launcher3.model.WidgetsModel_Factory
+class com.android.launcher3.model.WorkspaceItemProcessor
+class com.android.launcher3.model.WorkspaceItemSerializer_Factory
+class com.android.launcher3.model.WorkspaceItemSpaceFinder_Factory
+class com.android.launcher3.popup.PopupDataProvider_Factory
+class com.android.launcher3.qsb.OseCustomWidget
+class com.android.launcher3.shortcuts.ShortcutRequest
+class com.android.launcher3.states.SpringLoadedState
+class com.android.launcher3.states.StateAnimationConfig
+class com.android.launcher3.taskbar.allapps.TaskbarAllAppsController
+class com.android.launcher3.taskbar.bubbles.BubbleBarBackground
+class com.android.launcher3.taskbar.bubbles.BubbleBarView
+class com.android.launcher3.taskbar.customization.util.TaskbarIconContainerUtil
+class com.android.launcher3.taskbar.growth.NudgeController
+class com.android.launcher3.taskbar.navbutton.NearestTouchFrame
+class com.android.launcher3.taskbar.overlay.TaskbarOverlayController
+class com.android.launcher3.testing.TestLogging
+class com.android.launcher3.testing.shared.ResourceUtils
+class com.android.launcher3.touch.BaseSwipeDetector
+class com.android.launcher3.touch.DefaultPagedViewHandler
+class com.android.launcher3.touch.PagedOrientationHandler
+class com.android.launcher3.touch.SingleAxisSwipeDetector
+class com.android.launcher3.uioverrides.QuickstepAppWidgetHostProvider
+class com.android.launcher3.uioverrides.QuickstepProvidersUpdateDispatcher_Factory
+class com.android.launcher3.uioverrides.SystemApiWrapper_Factory
+class com.android.launcher3.uioverrides.plugins.PluginManagerWrapperImpl
+class com.android.launcher3.uioverrides.plugins.PluginManagerWrapperImpl_Factory
+class com.android.launcher3.uioverrides.touchcontrollers.TaskViewDismissTouchController
+class com.android.launcher3.uioverrides.touchcontrollers.TaskViewLaunchTouchController
+class com.android.launcher3.util.ApiWrapper
+class com.android.launcher3.util.ApplicationInfoWrapper
+class com.android.launcher3.util.AsyncObjectAllocator
+class com.android.launcher3.util.BaseContext
+class com.android.launcher3.util.CancellableTask
+class com.android.launcher3.util.ContextTracker
+class com.android.launcher3.util.DaggerSingletonObject
+class com.android.launcher3.util.DynamicResource
+class com.android.launcher3.util.DynamicResource_Factory
+class com.android.launcher3.util.FlagDebugUtils
+class com.android.launcher3.util.FlagOp
+class com.android.launcher3.util.IOUtils
+class com.android.launcher3.util.IconSizeSteps
+class com.android.launcher3.util.ImmutableRect
+class com.android.launcher3.util.IntArray
+class com.android.launcher3.util.IntSet
+class com.android.launcher3.util.KFloatProperty
+class com.android.launcher3.util.LifecycleHelper
+class com.android.launcher3.util.LifecycleRegistryWrapper
+class com.android.launcher3.util.ListenableDiffAwareRef
+class com.android.launcher3.util.LooperExecutor
+class com.android.launcher3.util.MultiPropertyFactory
+class com.android.launcher3.util.MultiValueAlpha
+class com.android.launcher3.util.MutableListenableRef
+class com.android.launcher3.util.MutableListenableStream
+class com.android.launcher3.util.PackageManagerHelper_Factory
+class com.android.launcher3.util.PostUnlockObject
+class com.android.launcher3.util.RunnableList
+class com.android.launcher3.util.SQLiteCacheHelper
+class com.android.launcher3.util.ScreenOnTracker
+class com.android.launcher3.util.SettingsCache
+class com.android.launcher3.util.SimpleBroadcastReceiver
+class com.android.launcher3.util.StateManagerProtoLogProxy
+class com.android.launcher3.util.SystemUiController
+class com.android.launcher3.util.TaskbarModeUtil
+class com.android.launcher3.util.Themes
+class com.android.launcher3.util.ThreadSafeRunnableList
+class com.android.launcher3.util.TouchController
+class com.android.launcher3.util.TraceHelper
+class com.android.launcher3.util.TransformingTouchDelegate
+class com.android.launcher3.util.UserIconInfo
+class com.android.launcher3.util.VibratorWrapper
+class com.android.launcher3.util.ViewCache
+class com.android.launcher3.util.ViewPool
+class com.android.launcher3.util.WallpaperColorHints
+class com.android.launcher3.util.WallpaperThemeManager
+class com.android.launcher3.util.WeakCleanupSet
+class com.android.launcher3.util.dagger.LauncherExecutorsModule
+class com.android.launcher3.util.dagger.LauncherExecutorsModule_Companion_ProvideBackgroundDispatcherFactory
+class com.android.launcher3.util.dagger.LauncherExecutorsModule_Companion_ProvideUiLightweightDispatcherFactory
+class com.android.launcher3.views.ActivityContext
+class com.android.launcher3.views.ArrowTipView
+class com.android.launcher3.views.BaseDragLayer
+class com.android.launcher3.views.IconButtonView
+class com.android.launcher3.views.ScrimView
+class com.android.launcher3.widget.WidgetItemComparator
+class com.android.launcher3.widget.WidgetManagerHelper
+class com.android.launcher3.widget.util.WidgetSizeHandler_Factory
+class com.android.mechanics.spring.SpringParameters
+class com.android.mechanics.spring.SpringParametersKt
+class com.android.quickstep.cuebar.domain.interactor.AmbientCueInteractor
+class com.android.quickstep.cuebar.logger.AmbientCueEventReported
+class com.android.quickstep.cuebar.logger.AmbientCueLoggerImpl
+class com.android.quickstep.inputconsumers.LauncherInputConsumer
+class com.android.quickstep.inputconsumers.LauncherWithoutFocusInputConsumer
+class com.android.quickstep.inputconsumers.NavHandleLongPressHandler
+class com.android.quickstep.inputconsumers.NavHandleLongPressInputConsumer
+class com.android.quickstep.inputconsumers.OtherActivityInputConsumer
+class com.android.quickstep.orientation.PortraitPagedViewHandler
+class com.android.quickstep.recents.domain.model.TaskModel
+class com.android.quickstep.recents.domain.usecase.GetRemainingAppTimerDurationUseCase
+class com.android.quickstep.recents.domain.usecase.GetTaskUseCase
+class com.android.quickstep.recents.domain.usecase.GetThumbnailPositionUseCase
+class com.android.quickstep.recents.domain.usecase.IsThumbnailValidUseCase
+class com.android.quickstep.recents.domain.usecase.PreloadThumbnailUseCase
+class com.android.quickstep.recents.ui.mapper.TaskUiStateMapper
+class com.android.quickstep.recents.viewmodel.RecentsViewData
+class com.android.quickstep.split.SplitSelectDataHolder
+class com.android.quickstep.task.thumbnail.data.TaskThumbnailDataSource
+class com.android.quickstep.window.RecentsWindowTracker_Factory
+class com.android.systemui.plugins.PluginManager
+class com.android.systemui.shared.animation.UnfoldMoveFromCenterAnimator
+class com.android.systemui.shared.recents.utilities.PreviewPositionHelper
+class com.android.systemui.shared.recents.utilities.PreviewPositionHelper_Factory
+class com.android.systemui.unfold.util.ScopedUnfoldTransitionProgressProvider
+class com.android.wm.shell.common.pip.IPip
+class com.android.wm.shell.shared.GroupedTaskInfo
+class com.android.wm.shell.shared.IHomeTransitionListener
+class dagger.internal.DelegateFactory
+class dagger.internal.DoubleCheck
+class kotlin.coroutines.intrinsics.IntrinsicsKt__IntrinsicsJvmKt
+class kotlin.io.CloseableKt
+class kotlin.ranges.RangesKt___RangesKt
+class kotlin.text.DelimitedRangesSequence
+class kotlin.text.StringsKt__AppendableKt
+class kotlin.text.StringsKt__StringsKt
+class kotlin.time.DurationKt
+class kotlinx.coroutines.flow.DistinctFlowImpl
+class kotlinx.coroutines.flow.FlowKt__ChannelsKt
+class kotlinx.coroutines.flow.FlowKt__DelayKt
+class kotlinx.coroutines.flow.FlowKt__DistinctKt
+class kotlinx.coroutines.flow.FlowKt__MergeKt
+class kotlinx.coroutines.flow.ReadonlyStateFlow
+class kotlinx.coroutines.flow.StateFlowImpl
+class kotlinx.coroutines.flow.StateFlowSlot
+class kotlinx.coroutines.intrinsics.UndispatchedKt
+[DEDUPED]
+androidx.collection.SimpleArrayMap.remove
+androidx.constraintlayout.core.widgets.analyzer.DependencyGraph.<init>
+com.android.app.displaylib.DisplayRepositoryImpl.containsDisplay
+com.android.app.displaylib.DisplayRepositoryImpl.getDisplay
+com.android.app.displaylib.PerDisplayInstanceRepositoryImpl.forEach
+com.android.app.displaylib.PerDisplayInstanceRepositoryImpl.get
+com.android.launcher3.Hotseat$$ExternalSyntheticLambda0.apply
+com.android.launcher3.Launcher$$ExternalSyntheticLambda9.accept
+com.android.launcher3.RemoveAnimationSettingsTracker$2$1.run
+com.android.launcher3.dragndrop.DragController.<init>
+com.android.launcher3.dragndrop.DragView.removeAllViews
+com.android.launcher3.model.BgDataModel.<init>
+com.android.launcher3.model.BgDataModel.clear
+com.android.launcher3.model.GridSizeMigrationLogic.migrateGrid
+com.android.launcher3.model.ItemInstallQueue.resumeModelPush
+com.android.launcher3.model.ModelTaskController.<init>
+com.android.launcher3.model.QuickstepModelDelegate.<init>
+com.android.launcher3.util.LockedUserState$1.run
+com.android.launcher3.util.XmlElement$children$$inlined$children$2.invokeSuspend
+com.android.quickstep.cuebar.data.repository.AmbientCueRepositoryImpl.<init>
+com.android.quickstep.cuebar.data.repository.AmbientCueRepositoryImpl.connectToAce
+com.android.quickstep.split.AppPairsController.onDestroy
+com.android.quickstep.split.SplitSelectStateController.<init>
+com.android.quickstep.split.SplitSelectStateController.isSplitSelectActive
+com.android.quickstep.split.SplitSelectStateController.resetState
+com.android.systemui.shared.navigationbar.KeyButtonRipple.<init>
+com.android.systemui.shared.navigationbar.KeyButtonRipple.onStateChange
+kotlin.collections.builders.ListBuilder$Itr.hasNext
+kotlin.collections.builders.ListBuilder.toArray
+kotlinx.coroutines.flow.FlowKt.ensureActive

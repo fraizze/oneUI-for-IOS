@@ -1,5 +1,7 @@
-Everything else is the original, byte for byte: the program, its frameworks, and the other Android partitions.
+Everything else is the original, byte for byte: the program, its other frameworks, and the other Android partitions.
 ---
-- the program: a refresh rate below the screen area in Display, performance profiles on Home, both told to Android
-  at its start, and French. Its source is in the folder "orbe/ios/source", with every changed file marked.
-Everything else is the original, byte for byte: the frameworks with the engine, and the other Android partitions.
+- the program: a refresh rate, an interface size and an orientation in Display, performance profiles and a profile
+  of one's own on Home, warnings for risky settings, a performance report, a switch for the prepared code, a copy
+  of the data before an update of Android, and French. Its source is in the folder "orbe/ios/source", with every
+  changed file marked.
+Everything else is the original, byte for byte: the other frameworks with the engine, and the other Android partitions.

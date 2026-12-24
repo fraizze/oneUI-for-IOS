@@ -46,14 +46,19 @@ public enum StartFolder {
         case path(String)
     }
 
-    /// What a start tells Android: the refresh rate, and the profile where the
-    /// settings in force are one's. Android keeps what it was told and applies
-    /// a value only when it changes, so what the person sets inside Android
-    /// stays until something else is picked here.
-    public static func words(preset: StartPreset?, rate: RefreshRate) -> [String] {
+    /// What a start tells Android: the refresh rate, the profile where the
+    /// settings in force are one's, and the orientation where it is not the
+    /// automatic one, which is what Android takes a start for that says none.
+    /// Android keeps what it was told and applies a value only when it
+    /// changes, so what the person sets inside Android stays until something
+    /// else is picked here.
+    public static func words(
+        preset: StartPreset?, rate: RefreshRate, orientation: GuestOrientation = .auto
+    ) -> [String] {
         var words: [String] = []
         if let preset { words.append("androidboot.orbe.profile=\(preset.rawValue)") }
         words.append("androidboot.orbe.refresh=\(rate.rawValue)")
+        if orientation != .auto { words.append("androidboot.orbe.orientation=\(orientation.rawValue)") }
         return words
     }
 

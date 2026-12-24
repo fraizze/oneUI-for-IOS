@@ -1,0 +1,1050 @@
+# Android's interface: panels, notifications, status bar, recents
+# Chosen from recordings of real use; the form is explained in tools/aot/blob.py.
+package 
+package androidx.compose.animation.core
+package androidx.compose.foundation
+package androidx.compose.foundation.pager
+package androidx.compose.foundation.shape
+package androidx.compose.runtime
+package androidx.compose.runtime.collection
+package androidx.compose.runtime.composer.gapbuffer
+package androidx.compose.runtime.composer.gapbuffer.changelist
+package androidx.compose.runtime.external.kotlinx.collections.immutable.implementations.immutableMap
+package androidx.compose.runtime.internal
+package androidx.compose.runtime.snapshots
+package androidx.compose.ui
+package androidx.compose.ui.contentcapture
+package androidx.compose.ui.draw
+package androidx.compose.ui.geometry
+package androidx.compose.ui.graphics
+package androidx.compose.ui.graphics.colorspace
+package androidx.compose.ui.graphics.drawscope
+package androidx.compose.ui.graphics.layer
+package androidx.compose.ui.input.pointer
+package androidx.compose.ui.layout
+package androidx.compose.ui.node
+package androidx.compose.ui.res
+package androidx.compose.ui.spatial
+package androidx.compose.ui.text.android
+package androidx.compose.ui.text.android.style
+package androidx.compose.ui.text.font
+package androidx.compose.ui.text.platform
+package androidx.compose.ui.unit
+package androidx.constraintlayout.core
+package androidx.constraintlayout.core.motion.utils
+package androidx.constraintlayout.core.widgets
+package androidx.constraintlayout.core.widgets.analyzer
+package androidx.constraintlayout.motion.widget
+package androidx.constraintlayout.widget
+package androidx.dynamicanimation.animation
+package androidx.lifecycle.compose
+package com.airbnb.lottie.model
+package com.airbnb.lottie.parser
+package com.airbnb.lottie.parser.moshi
+package com.android.app.tracing
+package com.android.app.tracing.coroutines
+package com.android.compose.animation
+package com.android.compose.animation.scene
+package com.android.compose.animation.scene.content
+package com.android.compose.animation.scene.content.state
+package com.android.compose.animation.scene.transformation
+package com.android.compose.lifecycle
+package com.android.compose.modifiers
+package com.android.compose.theme
+package com.android.compose.ui.graphics.painter
+package com.android.settingslib.media.session
+package com.android.settingslib.notification.data.repository
+package com.android.settingslib.notification.domain.interactor
+package com.android.settingslib.volume.shared
+package com.android.systemui.application.impl
+package com.android.systemui.appops
+package com.android.systemui.authentication.data.repository
+package com.android.systemui.brightness.data.repository
+package com.android.systemui.brightness.ui.compose
+package com.android.systemui.broadcast
+package com.android.systemui.camera
+package com.android.systemui.common.ui.data.repository
+package com.android.systemui.common.ui.domain.interactor
+package com.android.systemui.customization.clocks.view
+package com.android.systemui.dagger
+package com.android.systemui.development.data.repository
+package com.android.systemui.deviceentry.data.repository
+package com.android.systemui.education.domain.interactor
+package com.android.systemui.fragments
+package com.android.systemui.globalactions
+package com.android.systemui.grid.ui.compose
+package com.android.systemui.haptics.msdl.qs
+package com.android.systemui.inputdevice.data.repository
+package com.android.systemui.keyguard.data.repository
+package com.android.systemui.keyguard.ui
+package com.android.systemui.lifecycle
+package com.android.systemui.log.table
+package com.android.systemui.media.controls.ui.view
+package com.android.systemui.monet
+package com.android.systemui.navigationbar
+package com.android.systemui.navigationbar.gestural
+package com.android.systemui.plugins.qs
+package com.android.systemui.power.domain.interactor
+package com.android.systemui.qs.composefragment
+package com.android.systemui.qs.composefragment.ui
+package com.android.systemui.qs.external
+package com.android.systemui.qs.footer.data.repository
+package com.android.systemui.qs.footer.ui.compose
+package com.android.systemui.qs.footer.ui.viewmodel
+package com.android.systemui.qs.panels.ui.compose
+package com.android.systemui.qs.panels.ui.compose.toolbar
+package com.android.systemui.qs.panels.ui.viewmodel
+package com.android.systemui.qs.tileimpl
+package com.android.systemui.qs.ui.compose
+package com.android.systemui.scrim
+package com.android.systemui.securelockdevice.domain.interactor
+package com.android.systemui.shade
+package com.android.systemui.shade.carrier
+package com.android.systemui.shade.transition
+package com.android.systemui.shared.clocks.controller
+package com.android.systemui.shared.clocks.view
+package com.android.systemui.statusbar
+package com.android.systemui.statusbar.core
+package com.android.systemui.statusbar.layout
+package com.android.systemui.statusbar.notification
+package com.android.systemui.statusbar.notification.collection.coordinator
+package com.android.systemui.statusbar.notification.domain.interactor
+package com.android.systemui.statusbar.notification.footer.ui.view
+package com.android.systemui.statusbar.notification.headsup
+package com.android.systemui.statusbar.notification.row
+package com.android.systemui.statusbar.notification.stack
+package com.android.systemui.statusbar.notification.stack.ui.view
+package com.android.systemui.statusbar.phone
+package com.android.systemui.statusbar.phone.ongoingcall.domain.interactor
+package com.android.systemui.statusbar.phone.ui
+package com.android.systemui.statusbar.pipeline.battery.ui.binder
+package com.android.systemui.statusbar.pipeline.battery.ui.composable
+package com.android.systemui.statusbar.pipeline.mobile.ui
+package com.android.systemui.statusbar.pipeline.shared.data.repository
+package com.android.systemui.statusbar.pipeline.shared.ui.view
+package com.android.systemui.statusbar.pipeline.wifi.ui
+package com.android.systemui.statusbar.pipeline.wifi.ui.binder
+package com.android.systemui.statusbar.quickactions.sharescreen.domain.interactor
+package com.android.systemui.statusbar.window.data.repository
+package com.android.systemui.stylus
+package com.android.systemui.supervision.data.repository
+package com.android.systemui.theme
+package com.android.systemui.topwindoweffects
+package com.android.systemui.topwindoweffects.data.repository
+package com.android.systemui.user.data.repository
+package com.android.systemui.util.concurrency
+package com.android.systemui.util.kotlin.dispatchers
+package com.android.systemui.util.settings
+package com.android.systemui.volume
+package com.android.systemui.volume.dialog
+package com.android.systemui.volume.dialog.captions.ui.binder
+package com.android.systemui.volume.dialog.domain.interactor
+package com.android.systemui.volume.dialog.ringer.ui.binder
+package com.android.systemui.volume.dialog.ringer.ui.viewmodel
+package com.android.systemui.volume.dialog.settings.ui.binder
+package com.android.systemui.volume.dialog.settings.ui.viewmodel
+package com.android.systemui.volume.dialog.shared.model
+package com.android.systemui.volume.dialog.sliders.domain.interactor
+package com.android.systemui.volume.dialog.sliders.ui
+package com.android.systemui.volume.dialog.ui.binder
+package com.android.systemui.volume.dialog.ui.utils
+package com.android.systemui.volume.dialog.ui.viewmodel
+package com.android.systemui.volume.panel.domain.interactor
+package com.android.systemui.volume.ui.navigation
+package com.android.systemui.wallpapers.domain.interactor
+package com.android.systemui.window.domain.interactor
+package com.android.systemui.wmshell
+package com.android.wifitrackerlib
+package com.android.wm.shell
+package com.android.wm.shell.compatui.letterbox.lifecycle
+package com.android.wm.shell.fullscreen
+package com.android.wm.shell.recents
+package com.android.wm.shell.shared
+package com.android.wm.shell.shared.animation
+package com.android.wm.shell.startingsurface
+package com.android.wm.shell.sysui
+package com.android.wm.shell.transition
+package com.google.ux.material.libmonet.contrast
+package com.google.ux.material.libmonet.dynamiccolor
+package com.google.ux.material.libmonet.hct
+package com.google.ux.material.libmonet.palettes
+package com.google.ux.material.libmonet.utils
+package dagger.internal
+package kotlin
+package kotlin.collections
+package kotlin.collections.builders
+package kotlin.coroutines
+package kotlin.coroutines.jvm.internal
+package kotlin.ranges
+package kotlin.sequences
+package kotlinx.coroutines
+package kotlinx.coroutines.android
+package kotlinx.coroutines.channels
+package kotlinx.coroutines.flow
+package kotlinx.coroutines.flow.internal
+package kotlinx.coroutines.internal
+package kotlinx.coroutines.selects
+package kotlinx.coroutines.sync
+package platform.test.motion.compose.values
+class [DEDUPED] androidx.collection.MutableScatterMap
+class [DEDUPED] androidx.compose.runtime.GapComposer
+class [DEDUPED] androidx.compose.ui.input.pointer.SuspendingPointerInputModifierNodeImpl
+class [DEDUPED] com.android.keyguard.KeyguardSecurityContainerController
+class [DEDUPED] com.android.systemui.biometrics.AuthRippleController
+class [DEDUPED] com.android.systemui.charging.WiredChargingRippleController
+class [DEDUPED] com.android.systemui.dagger.DaggerReferenceGlobalRootComponent
+class [DEDUPED] com.android.systemui.log.echo.LogcatEchoTrackerProd
+class [DEDUPED] com.android.systemui.statusbar.CommandQueue
+class [DEDUPED] com.android.wm.shell.onehanded.OneHandedController
+class [DEDUPED] com.android.wm.shell.shared.TransitionUtil
+class [DEDUPED] kotlin.collections.CollectionsKt__CollectionsKt
+class androidx.activity.ComponentDialog
+class androidx.activity.compose.LocalOnBackPressedDispatcherOwner
+class androidx.activity.compose.PredictiveBackHandlerKt
+class androidx.collection.IntObjectMapKt
+class androidx.collection.LongSparseArray
+class androidx.collection.MutableIntIntMap
+class androidx.collection.MutableIntList
+class androidx.collection.MutableIntObjectMap
+class androidx.collection.MutableLongObjectMap
+class androidx.collection.MutableObjectIntMap
+class androidx.collection.MutableObjectList
+class androidx.collection.MutableScatterMap
+class androidx.collection.MutableScatterSet
+class androidx.collection.ObjectList
+class androidx.collection.ScatterMapKt
+class androidx.compose.animation.AnimatedContentKt
+class androidx.compose.animation.AnimatedContentMeasurePolicy
+class androidx.compose.animation.AnimatedEnterExitMeasurePolicy
+class androidx.compose.animation.ColorVectorConverterKt
+class androidx.compose.animation.EnterExitTransitionModifierNode
+class androidx.compose.animation.Scale
+class androidx.compose.animation.SingleValueAnimationKt
+class androidx.compose.animation.SplineBasedFloatDecayAnimationSpec_androidKt
+class androidx.compose.animation.core.internal.PlatformOptimizedCancellationException
+class androidx.compose.foundation.gestures.DefaultScrollableState
+class androidx.compose.foundation.gestures.DragDetectionState
+class androidx.compose.foundation.gestures.DragGestureNode
+class androidx.compose.foundation.gestures.DraggableElement
+class androidx.compose.foundation.gestures.ScrollableStateKt
+class androidx.compose.foundation.gestures.TargetedFlingBehaviorKt
+class androidx.compose.foundation.gestures.snapping.SnapPosition
+class androidx.compose.foundation.layout.Arrangement
+class androidx.compose.foundation.layout.BoxChildDataElement
+class androidx.compose.foundation.layout.BoxKt
+class androidx.compose.foundation.layout.BoxMeasurePolicy
+class androidx.compose.foundation.layout.BoxScopeInstance
+class androidx.compose.foundation.layout.ColumnMeasurePolicy
+class androidx.compose.foundation.layout.FillElement
+class androidx.compose.foundation.layout.FillNode
+class androidx.compose.foundation.layout.LayoutWeightElement
+class androidx.compose.foundation.layout.OffsetPxNode
+class androidx.compose.foundation.layout.PaddingElement
+class androidx.compose.foundation.layout.PaddingKt
+class androidx.compose.foundation.layout.PaddingNode
+class androidx.compose.foundation.layout.PaddingValuesImpl
+class androidx.compose.foundation.layout.RowColumnMeasurePolicyKt
+class androidx.compose.foundation.layout.RowKt
+class androidx.compose.foundation.layout.RowMeasurePolicy
+class androidx.compose.foundation.layout.SizeElement
+class androidx.compose.foundation.layout.SizeKt
+class androidx.compose.foundation.layout.SizeNode
+class androidx.compose.foundation.layout.SpacerKt
+class androidx.compose.foundation.layout.UnspecifiedConstraintsElement
+class androidx.compose.foundation.layout.UnspecifiedConstraintsNode
+class androidx.compose.foundation.layout.WrapContentElement
+class androidx.compose.foundation.layout.WrapContentNode
+class androidx.compose.foundation.lazy.layout.IntervalListKt
+class androidx.compose.foundation.lazy.layout.LazyLayoutBeyondBoundsModifierElement
+class androidx.compose.foundation.lazy.layout.LazyLayoutBeyondBoundsProviderModifierNode
+class androidx.compose.foundation.lazy.layout.LazyLayoutBeyondBoundsStateKt
+class androidx.compose.foundation.lazy.layout.LazyLayoutItemContentFactory
+class androidx.compose.foundation.lazy.layout.LazyLayoutItemContentFactoryKt
+class androidx.compose.foundation.lazy.layout.LazyLayoutItemProviderKt
+class androidx.compose.foundation.lazy.layout.LazyLayoutKt
+class androidx.compose.foundation.lazy.layout.LazyLayoutMeasureScopeImpl
+class androidx.compose.foundation.lazy.layout.LazyLayoutPinnableItemKt
+class androidx.compose.foundation.lazy.layout.LazyLayoutSemanticsModifier
+class androidx.compose.foundation.lazy.layout.LazyLayoutSemanticsModifierNode
+class androidx.compose.foundation.lazy.layout.LazySaveableStateHolder
+class androidx.compose.foundation.lazy.layout.LazySaveableStateHolderKt
+class androidx.compose.foundation.lazy.layout.MutableIntervalList
+class androidx.compose.foundation.text.EmptyMeasurePolicy
+class androidx.compose.foundation.text.modifiers.LayoutUtilsKt
+class androidx.compose.foundation.text.modifiers.MultiParagraphLayoutCache
+class androidx.compose.foundation.text.modifiers.TextAnnotatedStringNode
+class androidx.compose.material.ripple.AndroidRippleNode
+class androidx.compose.material3.ColorSchemeKt
+class androidx.compose.material3.MaterialTheme
+class androidx.compose.material3.MinimumInteractiveModifier
+class androidx.compose.material3.MinimumInteractiveModifierNode
+class androidx.compose.material3.MotionSchemeKt
+class androidx.compose.material3.ShapesKt
+class androidx.compose.material3.SliderColors
+class androidx.compose.material3.SliderDefaults
+class androidx.compose.material3.SliderKt
+class androidx.compose.material3.TooltipKt
+class androidx.compose.material3.internal.AccessibilityUtilKt
+class androidx.compose.material3.internal.ChildSemanticsNodeElement
+class androidx.compose.runtime.external.kotlinx.collections.immutable.implementations.persistentOrderedSet.PersistentOrderedSet
+class androidx.compose.runtime.saveable.RememberSaveableKt
+class androidx.compose.runtime.saveable.SaveableStateHolderImpl
+class androidx.compose.runtime.saveable.SaveableStateRegistryImpl
+class androidx.compose.ui.autofill.ContentDataType_androidKt
+class androidx.compose.ui.focus.FocusInvalidationManager
+class androidx.compose.ui.graphics.painter.BitmapPainter
+class androidx.compose.ui.graphics.painter.Painter
+class androidx.compose.ui.graphics.vector.FastFloatParserKt
+class androidx.compose.ui.graphics.vector.GroupComponent
+class androidx.compose.ui.graphics.vector.ImageVector
+class androidx.compose.ui.graphics.vector.PathComponent
+class androidx.compose.ui.graphics.vector.PathParser
+class androidx.compose.ui.graphics.vector.PathParserKt
+class androidx.compose.ui.graphics.vector.VectorComponent
+class androidx.compose.ui.graphics.vector.VectorPainter
+class androidx.compose.ui.graphics.vector.VectorPainterKt
+class androidx.compose.ui.graphics.vector.compat.AndroidVectorParser
+class androidx.compose.ui.input.key.KeyInputElement
+class androidx.compose.ui.input.nestedscroll.NestedScrollElement
+class androidx.compose.ui.input.nestedscroll.NestedScrollModifierKt
+class androidx.compose.ui.input.pointer.util.VelocityTracker1D
+class androidx.compose.ui.internal.PlatformOptimizedCancellationException
+class androidx.compose.ui.platform.AbstractComposeView
+class androidx.compose.ui.platform.AndroidComposeView
+class androidx.compose.ui.platform.AndroidCompositionLocals_androidKt
+class androidx.compose.ui.platform.AndroidUiDispatcher
+class androidx.compose.ui.platform.AndroidUiFrameClock
+class androidx.compose.ui.platform.AndroidViewsHandler
+class androidx.compose.ui.platform.CalculateMatrixToWindowApi29
+class androidx.compose.ui.platform.ComposeView
+class androidx.compose.ui.platform.ComposeViewContext
+class androidx.compose.ui.platform.ComposeView_androidKt
+class androidx.compose.ui.platform.CompositionLocalsKt
+class androidx.compose.ui.platform.DisposableSaveableStateRegistry_androidKt
+class androidx.compose.ui.platform.GlobalSnapshotManager
+class androidx.compose.ui.platform.GraphicsLayerOwnerLayer
+class androidx.compose.ui.platform.InvertMatrixKt
+class androidx.compose.ui.platform.LazyWindowInfo
+class androidx.compose.ui.platform.MotionDurationScaleImpl
+class androidx.compose.ui.platform.TestTagElement
+class androidx.compose.ui.platform.TestTagKt
+class androidx.compose.ui.platform.ViewConfiguration
+class androidx.compose.ui.platform.WindowRecomposerPolicy
+class androidx.compose.ui.platform.Wrapper_androidKt
+class androidx.compose.ui.semantics.AppendedSemanticsElement
+class androidx.compose.ui.semantics.ClearAndSetSemanticsElement
+class androidx.compose.ui.semantics.CoreSemanticsModifierNode
+class androidx.compose.ui.semantics.SemanticsConfiguration
+class androidx.compose.ui.semantics.SemanticsModifierKt
+class androidx.compose.ui.semantics.SemanticsOwner
+class androidx.compose.ui.text.AndroidParagraph
+class androidx.compose.ui.text.AnnotatedString
+class androidx.compose.ui.text.AnnotatedStringKt
+class androidx.compose.ui.text.MultiParagraph
+class androidx.compose.ui.text.MultiParagraphIntrinsics
+class androidx.compose.ui.text.ParagraphStyle
+class androidx.compose.ui.text.ParagraphStyleKt
+class androidx.compose.ui.text.PlatformTextStyle
+class androidx.compose.ui.text.SpanStyle
+class androidx.compose.ui.text.TextStyle
+class androidx.compose.ui.text.TextStyleKt
+class androidx.compose.ui.text.intl.AndroidLocaleDelegateAPI24
+class androidx.compose.ui.text.platform.extensions.SpannableExtensions_androidKt
+class androidx.compose.ui.text.style.ColorStyle
+class androidx.compose.ui.text.style.LineHeightStyle
+class androidx.compose.ui.viewinterop.AndroidViewHolder
+class androidx.constraintlayout.helper.widget.Flow
+class androidx.constraintlayout.motion.utils.ViewSpline
+class androidx.core.animation.ValueAnimator
+class androidx.core.content.res.TypedArrayUtils
+class androidx.core.util.Pools
+class androidx.core.view.DifferentialMotionFlingController
+class androidx.core.view.ViewGroupKt
+class androidx.lifecycle.ClassesInfoCache
+class androidx.lifecycle.DefaultLifecycleObserverAdapter
+class androidx.lifecycle.Lifecycle
+class androidx.lifecycle.LifecycleCoroutineScopeImpl
+class androidx.lifecycle.LifecycleRegistry
+class androidx.lifecycle.Lifecycling
+class androidx.lifecycle.LiveData
+class androidx.lifecycle.ReflectiveGenericLifecycleObserver
+class androidx.lifecycle.RepeatOnLifecycleKt
+class androidx.window.layout.WindowMetricsCalculatorCompat
+class com.airbnb.lottie.LottieCompositionFactory
+class com.airbnb.lottie.LottieTask
+class com.airbnb.lottie.animation.content.ContentGroup
+class com.airbnb.lottie.animation.content.FillContent
+class com.airbnb.lottie.animation.content.ShapeContent
+class com.airbnb.lottie.animation.keyframe.BaseKeyframeAnimation
+class com.airbnb.lottie.animation.keyframe.PathKeyframe
+class com.airbnb.lottie.animation.keyframe.TransformKeyframeAnimation
+class com.airbnb.lottie.model.animatable.AnimatableShapeValue
+class com.airbnb.lottie.model.animatable.AnimatableTransform
+class com.airbnb.lottie.model.content.ShapeFill
+class com.airbnb.lottie.model.layer.CompositionLayer
+class com.airbnb.lottie.model.layer.ShapeLayer
+class com.airbnb.lottie.utils.LottieValueAnimator
+class com.airbnb.lottie.utils.Utils
+class com.airbnb.lottie.value.Keyframe
+class com.android.app.displaylib.DisplayRepositoryKt
+class com.android.keyguard.KeyguardSecurityContainer
+class com.android.keyguard.KeyguardSecurityViewFlipper
+class com.android.keyguard.KeyguardUpdateMonitor
+class com.android.keyguard.logging.ScrimLogger
+class com.android.keyguard.mediator.ScreenOnCoordinator
+class com.android.launcher3.icons.BubbleIconFactory
+class com.android.launcher3.icons.IconProvider
+class com.android.settingslib.RestrictedLockUtilsInternal
+class com.android.settingslib.volume.data.repository.MediaControllerRepositoryImpl
+class com.android.settingslib.volume.data.repository.ProducingVolumeController
+class com.android.settingslib.wifi.WifiStatusTracker
+class com.android.systemui.DejankUtils
+class com.android.systemui.Dependency
+class com.android.systemui.ExpandHelper
+class com.android.systemui.LauncherProxyService
+class com.android.systemui.ScreenDecorations
+class com.android.systemui.SwipeHelper
+class com.android.systemui.SystemUIService
+class com.android.systemui.accessibility.data.repository.AccessibilityRepositoryImpl
+class com.android.systemui.accessibility.data.repository.CaptioningRepositoryImpl
+class com.android.systemui.accessibility.domain.interactor.CaptioningInteractor
+class com.android.systemui.accessibility.floatingmenu.AccessibilityFloatingMenuController
+class com.android.systemui.animation.Expandable
+class com.android.systemui.animation.ShadeInterpolation
+class com.android.systemui.animation.TextAnimator
+class com.android.systemui.animation.TextInterpolator
+class com.android.systemui.animation.back.OnBackAnimationCallbackExtensionKt
+class com.android.systemui.back.domain.interactor.BackActionInteractor
+class com.android.systemui.biometrics.AuthController
+class com.android.systemui.biometrics.data.repository.FingerprintPropertyRepositoryImpl
+class com.android.systemui.biometrics.domain.interactor.FingerprintPropertyInteractor
+class com.android.systemui.biometrics.shared.model.FingerprintSensorTypeKt
+class com.android.systemui.bouncer.data.repository.SimBouncerRepositoryImpl
+class com.android.systemui.bouncer.domain.interactor.AlternateBouncerInteractor
+class com.android.systemui.bouncer.domain.interactor.PrimaryBouncerInteractor
+class com.android.systemui.bouncer.ui.binder.BouncerViewBinder
+class com.android.systemui.bouncer.ui.binder.LegacyBouncerDependencies
+class com.android.systemui.bouncer.ui.viewmodel.KeyguardBouncerViewModel
+class com.android.systemui.brightness.data.model.LinearBrightnessExtKt
+class com.android.systemui.charging.WiredChargingRippleController
+class com.android.systemui.classifier.BrightLineFalsingManager
+class com.android.systemui.classifier.FalsingCollectorImpl
+class com.android.systemui.classifier.FalsingManagerProxy
+class com.android.systemui.clock.domain.interactor.ClockInteractor
+class com.android.systemui.colorextraction.SysuiColorExtractor
+class com.android.systemui.common.buffer.RingBuffer
+class com.android.systemui.common.domain.interactor.SysUIStateDisplaysInteractor
+class com.android.systemui.common.shared.model.Icon
+class com.android.systemui.common.shared.model.NotificationContainerBounds
+class com.android.systemui.common.ui.binder.IconViewBinder
+class com.android.systemui.common.ui.compose.ContentDescriptionKt
+class com.android.systemui.common.ui.compose.IconKt
+class com.android.systemui.common.ui.view.LaunchableConstraintLayout
+class com.android.systemui.common.ui.view.TouchHandlingView
+class com.android.systemui.common.ui.view.ViewExtKt
+class com.android.systemui.communal.CommunalSuppressionStartable
+class com.android.systemui.communal.data.model.SuppressionReason
+class com.android.systemui.communal.data.repository.CommunalSettingsRepositoryImpl
+class com.android.systemui.communal.data.repository.CommunalTutorialDisabledRepositoryImpl
+class com.android.systemui.communal.domain.interactor.CommunalTutorialInteractor
+class com.android.systemui.communal.ui.viewmodel.BaseCommunalViewModel
+class com.android.systemui.communal.util.CommunalColorsImpl
+class com.android.systemui.communal.widgets.WidgetInteractionHandler
+class com.android.systemui.contextualeducation.GestureType
+class com.android.systemui.customization.clocks.AnimationState
+class com.android.systemui.customization.clocks.TypefaceCache
+class com.android.systemui.decor.CutoutDecorProviderFactory
+class com.android.systemui.decor.FaceScanningProviderFactoryImpl
+class com.android.systemui.decor.PrivacyDotDecorProviderFactory
+class com.android.systemui.decor.RoundedCornerDecorProviderFactory
+class com.android.systemui.development.ui.compose.BuildNumberKt
+class com.android.systemui.deviceentry.domain.interactor.DeviceEntryFingerprintAuthInteractor
+class com.android.systemui.deviceentry.domain.interactor.DeviceEntryHapticsInteractor
+class com.android.systemui.deviceentry.domain.interactor.DeviceEntryInteractor
+class com.android.systemui.deviceentry.domain.interactor.DeviceEntryUdfpsInteractor
+class com.android.systemui.display.data.repository.DeviceStateRepositoryImpl
+class com.android.systemui.display.data.repository.DisplayMetricsRepository
+class com.android.systemui.display.data.repository.DisplayStateRepositoryImpl
+class com.android.systemui.display.data.repository.DisplayTypeRepositoryImpl
+class com.android.systemui.display.data.repository.DisplayWindowPropertiesRepositoryImpl
+class com.android.systemui.dump.DumpManagerImpl
+class com.android.systemui.flags.FeatureFlagsClassicRelease
+class com.android.systemui.haptics.slider.SliderTracker
+class com.android.systemui.inputdevice.tutorial.data.repository.DeviceType
+class com.android.systemui.kairos.internal.Network
+class com.android.systemui.keyboard.shortcut.ui.composable.InteractionsConfig
+class com.android.systemui.keyboard.shortcut.ui.composable.ShortcutHelperIndication
+class com.android.systemui.keyboard.shortcut.ui.composable.ShortcutHelperInteractionsNode
+class com.android.systemui.keyevent.domain.interactor.SysUIKeyEventHandler
+class com.android.systemui.keyguard.KeyguardLifecyclesDispatcher
+class com.android.systemui.keyguard.KeyguardService
+class com.android.systemui.keyguard.KeyguardUiEvent
+class com.android.systemui.keyguard.Lifecycle
+class com.android.systemui.keyguard.LifecycleScreenStatusProvider
+class com.android.systemui.keyguard.WakefulnessLifecycle
+class com.android.systemui.keyguard.data.quickaffordance.HomeControlsKeyguardQuickAffordanceConfig
+class com.android.systemui.keyguard.domain.interactor.BurnInInteractor
+class com.android.systemui.keyguard.domain.interactor.DozeTouchInteractor
+class com.android.systemui.keyguard.domain.interactor.FromDozingTransitionInteractor
+class com.android.systemui.keyguard.domain.interactor.KeyguardEnabledInteractor
+class com.android.systemui.keyguard.domain.interactor.KeyguardInteractor
+class com.android.systemui.keyguard.domain.interactor.KeyguardOcclusionInteractor
+class com.android.systemui.keyguard.domain.interactor.KeyguardQuickAffordanceInteractor
+class com.android.systemui.keyguard.domain.interactor.KeyguardServiceShowLockscreenInteractor
+class com.android.systemui.keyguard.domain.interactor.KeyguardTransitionInteractor
+class com.android.systemui.keyguard.domain.interactor.KeyguardWakeDirectlyToGoneInteractor
+class com.android.systemui.keyguard.domain.interactor.LightRevealScrimInteractor
+class com.android.systemui.keyguard.domain.interactor.SwipeToDismissInteractor
+class com.android.systemui.keyguard.domain.interactor.TransitionInteractor
+class com.android.systemui.keyguard.shared.model.AuthenticationFlags
+class com.android.systemui.keyguard.shared.model.BurnInModel
+class com.android.systemui.keyguard.shared.model.Edge
+class com.android.systemui.keyguard.shared.model.KeyguardSection
+class com.android.systemui.keyguard.shared.model.KeyguardState
+class com.android.systemui.keyguard.shared.model.TransitionStep
+class com.android.systemui.keyguard.ui.binder.AccessibilityActionsViewBinder
+class com.android.systemui.keyguard.ui.binder.KeyguardIndicationAreaBinder
+class com.android.systemui.keyguard.ui.binder.KeyguardQuickAffordanceViewBinder
+class com.android.systemui.keyguard.ui.binder.KeyguardSettingsViewBinder
+class com.android.systemui.keyguard.ui.binder.KeyguardTouchViewBinder
+class com.android.systemui.keyguard.ui.composable.elements.IndicationAreaElementProvider
+class com.android.systemui.keyguard.ui.composable.elements.LockscreenElements
+class com.android.systemui.keyguard.ui.view.layout.blueprints.transitions.IntraBlueprintTransition
+class com.android.systemui.keyguard.ui.view.layout.sections.AodBurnInLayer
+class com.android.systemui.keyguard.ui.viewmodel.AccessibilityActionsViewModel
+class com.android.systemui.keyguard.ui.viewmodel.AodBurnInViewModel
+class com.android.systemui.keyguard.ui.viewmodel.BouncerToGoneFlows
+class com.android.systemui.keyguard.ui.viewmodel.DeviceEntryForegroundViewModel
+class com.android.systemui.keyguard.ui.viewmodel.GlanceableHubToLockscreenTransitionViewModel
+class com.android.systemui.keyguard.ui.viewmodel.GoneToAodTransitionViewModel
+class com.android.systemui.keyguard.ui.viewmodel.KeyguardClockViewModel
+class com.android.systemui.keyguard.ui.viewmodel.KeyguardIndicationAreaViewModel
+class com.android.systemui.keyguard.ui.viewmodel.KeyguardQuickAffordancesCombinedViewModel
+class com.android.systemui.keyguard.ui.viewmodel.KeyguardTouchHandlingViewModel
+class com.android.systemui.log.LogBuffer
+class com.android.systemui.log.LogMessageImpl
+class com.android.systemui.log.LogcatOnlyMessageBuffer
+class com.android.systemui.log.dagger.LogModule_Companion_ProvideWindowBackgroundBlurLogBufferFactory
+class com.android.systemui.lottie.LottieTaskExtKt
+class com.android.systemui.media.NotificationPlayer
+class com.android.systemui.media.controls.ui.controller.KeyguardMediaControllerLogger
+class com.android.systemui.media.controls.ui.controller.MediaCarouselController
+class com.android.systemui.media.controls.ui.controller.MediaHierarchyManager
+class com.android.systemui.media.controls.ui.controller.MediaViewLogger
+class com.android.systemui.navigationbar.gestural.domain.TaskInfo
+class com.android.systemui.plugins.DarkIconDispatcher
+class com.android.systemui.plugins.VolumeDialogController
+class com.android.systemui.plugins.keyguard.VMeasurePoint
+class com.android.systemui.plugins.keyguard.VMeasureSpec
+class com.android.systemui.plugins.keyguard.ui.clocks.ThemeConfig
+class com.android.systemui.power.data.repository.PowerRepository
+class com.android.systemui.power.shared.model.WakeSleepReason
+class com.android.systemui.process.domain.interactor.ProcessInteractor
+class com.android.systemui.qs.QSHostAdapter
+class com.android.systemui.qs.UserSettingObserver
+class com.android.systemui.qs.footer.domain.interactor.FooterActionsInteractorImpl
+class com.android.systemui.qs.panels.dagger.PanelsModuleBase_Companion_ProvidesQSFragmentComposeClippingLogFactory
+class com.android.systemui.qs.panels.data.repository.LargeTileSpanRepository
+class com.android.systemui.qs.panels.data.repository.QSColumnsRepository
+class com.android.systemui.qs.panels.data.repository.QuickQuickSettingsRowRepository
+class com.android.systemui.qs.panels.data.repository.ToggleTextFeedbackRepository
+class com.android.systemui.qs.panels.domain.interactor.TextFeedbackInteractor
+class com.android.systemui.qs.panels.ui.compose.infinitegrid.CommonTileDefaults
+class com.android.systemui.qs.panels.ui.compose.infinitegrid.CommonTileKt
+class com.android.systemui.qs.panels.ui.compose.infinitegrid.InfiniteGridLayout
+class com.android.systemui.qs.panels.ui.compose.infinitegrid.SquishTileKt
+class com.android.systemui.qs.panels.ui.compose.infinitegrid.TileColors
+class com.android.systemui.qs.panels.ui.compose.infinitegrid.TileDefaults
+class com.android.systemui.qs.panels.ui.compose.infinitegrid.TileKt
+class com.android.systemui.qs.panels.ui.viewmodel.toolbar.EditModeButtonViewModel
+class com.android.systemui.qs.pipeline.shared.TileSpec
+class com.android.systemui.qs.shared.ui.QuickSettings
+class com.android.systemui.qs.tiles.AirplaneModeTile
+class com.android.systemui.qs.tiles.AlarmTile
+class com.android.systemui.qs.tiles.BatterySaverTile
+class com.android.systemui.qs.tiles.CastTile
+class com.android.systemui.qs.tiles.LocationTile
+class com.android.systemui.qs.tiles.RotationLockTile
+class com.android.systemui.qs.tiles.ScreenRecordTile
+class com.android.systemui.qs.tiles.TileJavaAdapter
+class com.android.systemui.qs.tiles.UiModeNightTile
+class com.android.systemui.qs.tiles.WifiTile
+class com.android.systemui.qs.tiles.base.shared.model.QSTileState
+class com.android.systemui.qs.tiles.impl.wifi.ui.mapper.WifiTileMapper
+class com.android.systemui.qs.ui.composable.QuickSettingsShade
+class com.android.systemui.qs.ui.composable.QuickSettingsThemeKt
+class com.android.systemui.scene.data.model.SceneStackKt
+class com.android.systemui.scene.ui.view.WindowRootView
+class com.android.systemui.securelockdevice.data.repository.SecureLockDeviceRepositoryImpl
+class com.android.systemui.security.data.model.SecurityModel
+class com.android.systemui.security.data.repository.SecurityRepositoryImpl
+class com.android.systemui.settings.DisplayTrackerImpl
+class com.android.systemui.shade.data.repository.ShadeConfigRepository
+class com.android.systemui.shade.domain.interactor.ShadeInteractorImpl
+class com.android.systemui.shade.domain.interactor.ShadeInteractorKt
+class com.android.systemui.shade.domain.interactor.ShadeInteractorLegacyImpl
+class com.android.systemui.shade.ui.ShadeColors
+class com.android.systemui.shared.customization.data.SensorLocation
+class com.android.systemui.shared.recents.model.ThumbnailData
+class com.android.systemui.shared.recents.utilities.Utilities
+class com.android.systemui.shared.statusbar.phone.BarTransitions
+class com.android.systemui.shared.system.InputChannelCompat
+class com.android.systemui.shared.system.QuickStepContract
+class com.android.systemui.shared.system.TaskStackChangeListener
+class com.android.systemui.shared.system.TaskStackChangeListeners
+class com.android.systemui.statusbar.chips.notification.domain.interactor.StatusBarNotificationChipsInteractor
+class com.android.systemui.statusbar.connectivity.AccessPointControllerImpl
+class com.android.systemui.statusbar.connectivity.CallbackHandler
+class com.android.systemui.statusbar.connectivity.SignalController
+class com.android.systemui.statusbar.data.model.StatusBarAppearance
+class com.android.systemui.statusbar.data.repository.StatusBarModePerDisplayRepositoryImpl
+class com.android.systemui.statusbar.data.repository.StatusBarPerDisplayStoreImpl
+class com.android.systemui.statusbar.disableflags.shared.model.DisableFlagsModel
+class com.android.systemui.statusbar.domain.interactor.StatusBarIconRefreshPerDisplayInstanceProvider
+class com.android.systemui.statusbar.events.PrivacyDotViewControllerImpl
+class com.android.systemui.statusbar.events.ViewState
+class com.android.systemui.statusbar.gesture.StatusBarLongPressGestureDetector
+class com.android.systemui.statusbar.layout.ui.viewmodel.StatusBarBoundsViewModel
+class com.android.systemui.statusbar.notification.collection.BundleSpec
+class com.android.systemui.statusbar.notification.collection.ListAttachState
+class com.android.systemui.statusbar.notification.collection.NotificationEntry
+class com.android.systemui.statusbar.notification.collection.NotificationEntryAdapter
+class com.android.systemui.statusbar.notification.collection.ShadeListBuilder
+class com.android.systemui.statusbar.notification.collection.coordinator.dagger.ReferenceCoordinatorsModule_NotifCoordinatorsFactory
+class com.android.systemui.statusbar.notification.collection.inflation.NotifUiAdjustmentProvider
+class com.android.systemui.statusbar.notification.collection.inflation.NotificationRowBinderImpl
+class com.android.systemui.statusbar.notification.collection.listbuilder.NotifSection
+class com.android.systemui.statusbar.notification.collection.listbuilder.ShadeListBuilderLogger
+class com.android.systemui.statusbar.notification.collection.listbuilder.pluggable.Pluggable
+class com.android.systemui.statusbar.notification.collection.provider.DebugModeFilterProvider
+class com.android.systemui.statusbar.notification.collection.render.GroupExpansionManagerImpl
+class com.android.systemui.statusbar.notification.data.repository.ActiveNotificationsStore
+class com.android.systemui.statusbar.notification.icon.ui.viewbinder.StatusBarIconViewBinder
+class com.android.systemui.statusbar.notification.icon.ui.viewmodel.NotificationIconContainerStatusBarViewModel
+class com.android.systemui.statusbar.notification.init.NotificationsControllerImpl
+class com.android.systemui.statusbar.notification.interruption.HeadsUpViewBinder_Factory
+class com.android.systemui.statusbar.notification.interruption.KeyguardNotificationVisibilityProviderImpl
+class com.android.systemui.statusbar.notification.interruption.PeekDisabledSuppressor
+class com.android.systemui.statusbar.notification.logging.NotificationMemoryMonitor
+class com.android.systemui.statusbar.notification.logging.NotificationPanelLoggerImpl
+class com.android.systemui.statusbar.notification.logging.dagger.NotificationsLogModule_ProvideUnseenNotificationLogBufferFactory
+class com.android.systemui.statusbar.notification.people.PeopleNotificationIdentifierImpl
+class com.android.systemui.statusbar.notification.promoted.domain.interactor.PromotedNotificationsInteractor
+class com.android.systemui.statusbar.notification.row.icon.NotificationRowIconViewInflaterFactory
+class com.android.systemui.statusbar.notification.row.ui.viewbinder.ActivatableNotificationViewBinder
+class com.android.systemui.statusbar.notification.row.ui.viewmodel.ActivatableNotificationViewModelImpl
+class com.android.systemui.statusbar.notification.row.wrapper.NotificationHeaderViewWrapper
+class com.android.systemui.statusbar.notification.row.wrapper.NotificationTemplateViewWrapper
+class com.android.systemui.statusbar.notification.stack.domain.interactor.SharedNotificationContainerInteractor
+class com.android.systemui.statusbar.notification.stack.ui.viewbinder.NotificationStatsLoggerBinder
+class com.android.systemui.statusbar.notification.stack.ui.viewmodel.NotificationListViewModel
+class com.android.systemui.statusbar.notification.stack.ui.viewmodel.SharedNotificationContainerViewModel
+class com.android.systemui.statusbar.phone.dagger.StatusBarPhoneModule_Companion_ProvideStatusBarIconRefreshPerDisplayProviderFactory
+class com.android.systemui.statusbar.phone.domain.interactor.DarkIconInteractor
+class com.android.systemui.statusbar.pipeline.ethernet.domain.EthernetInteractor
+class com.android.systemui.statusbar.pipeline.mobile.data.repository.CarrierConfigCoreStartable
+class com.android.systemui.statusbar.pipeline.mobile.domain.interactor.MobileIconsInteractorImpl
+class com.android.systemui.statusbar.pipeline.mobile.ui.binder.MobileIconsBinder
+class com.android.systemui.statusbar.pipeline.mobile.ui.viewmodel.MobileIconsViewModel
+class com.android.systemui.statusbar.pipeline.satellite.ui.binder.DeviceBasedSatelliteIconBinder
+class com.android.systemui.statusbar.pipeline.shared.data.model.DefaultConnectionModel
+class com.android.systemui.statusbar.pipeline.shared.domain.interactor.StatusBarVisibilityInteractor
+class com.android.systemui.statusbar.pipeline.shared.ui.composable.StatusBarRootFactory
+class com.android.systemui.statusbar.pipeline.shared.ui.model.SystemInfoCombinedVisibilityModel
+class com.android.systemui.statusbar.pipeline.shared.ui.model.VisibilityModel
+class com.android.systemui.statusbar.pipeline.shared.ui.viewmodel.HomeStatusBarViewModelImpl
+class com.android.systemui.statusbar.pipeline.wifi.domain.interactor.WifiInteractorImpl
+class com.android.systemui.statusbar.pipeline.wifi.ui.model.WifiIcon
+class com.android.systemui.statusbar.pipeline.wifi.ui.view.ModernStatusBarWifiView
+class com.android.systemui.statusbar.policy.CallbackController
+class com.android.systemui.statusbar.policy.CastControllerImpl
+class com.android.systemui.statusbar.policy.Clock
+class com.android.systemui.statusbar.policy.DataSaverControllerImpl
+class com.android.systemui.statusbar.policy.DevicePostureControllerExtKt
+class com.android.systemui.statusbar.policy.ExtensionControllerImpl
+class com.android.systemui.statusbar.policy.HotspotControllerImpl
+class com.android.systemui.statusbar.policy.KeyguardStateControllerImpl
+class com.android.systemui.statusbar.policy.LocationControllerImpl
+class com.android.systemui.statusbar.policy.NextAlarmControllerImpl
+class com.android.systemui.statusbar.policy.RemoteInputQuickSettingsDisabler
+class com.android.systemui.statusbar.policy.RotationLockControllerImpl
+class com.android.systemui.statusbar.policy.SecurityControllerImpl
+class com.android.systemui.statusbar.policy.SecurityControllerStartable
+class com.android.systemui.statusbar.policy.SensorPrivacyControllerImpl
+class com.android.systemui.statusbar.policy.SplitShadeStateControllerImpl
+class com.android.systemui.statusbar.policy.UserInfoControllerImpl
+class com.android.systemui.statusbar.policy.VariableDateView
+class com.android.systemui.statusbar.policy.VariableDateViewController
+class com.android.systemui.statusbar.policy.ZenModesCleanupStartable
+class com.android.systemui.statusbar.policy.domain.interactor.ZenModeInteractor
+class com.android.systemui.statusbar.ui.SystemBarUtilsState
+class com.android.systemui.statusbar.window.StatusBarWindowControllerImpl
+class com.android.systemui.statusbar.window.shared.model.StatusBarWindowState
+class com.android.systemui.supervision.data.model.SupervisionModel
+class com.android.systemui.surfaceeffects.core.ripple.RippleShader
+class com.android.systemui.surfaceeffects.view.ripple.RippleView
+class com.android.systemui.toast.ToastFactory
+class com.android.systemui.toast.ToastUI
+class com.android.systemui.topui.TopUiControllerImpl
+class com.android.systemui.topwindoweffects.domain.interactor.SqueezeEffectInteractor
+class com.android.systemui.touchpad.data.repository.TouchpadRepositoryImpl
+class com.android.systemui.unfold.UnfoldInitializationStartable
+class com.android.systemui.unfold.UnfoldTraceLogger
+class com.android.systemui.unfold.data.repository.ScreenTimeoutPolicyRepository
+class com.android.systemui.unfold.domain.interactor.FoldableDisplaySwitchTrackingInteractor
+class com.android.systemui.usb.StorageNotification
+class com.android.systemui.user.domain.interactor.UserSwitcherInteractor
+class com.android.systemui.user.ui.binder.StatusBarUserChipViewBinder
+class com.android.systemui.user.ui.dialog.UserSwitcherDialogCoordinator
+class com.android.systemui.user.ui.viewmodel.StatusBarUserChipViewModel
+class com.android.systemui.util.Assert
+class com.android.systemui.util.ConvenienceExtensionsKt
+class com.android.systemui.util.DialogKt
+class com.android.systemui.util.NamedListenerSet
+class com.android.systemui.util.NoRemeasureMotionLayout
+class com.android.systemui.util.NotificationChannels
+class com.android.systemui.util.SafeMarqueeTextView
+class com.android.systemui.util.animation.UniqueObjectHostView
+class com.android.systemui.util.kotlin.BooleanFlowOperators
+class com.android.systemui.util.kotlin.FlowKt
+class com.android.systemui.util.kotlin.JavaAdapter
+class com.android.systemui.util.kotlin.JavaAdapterKt
+class com.android.systemui.util.kotlin.SimpleFlowDumper
+class com.android.systemui.util.kotlin.Utils
+class com.android.systemui.util.leak.RotationUtils
+class com.android.systemui.util.sensors.ProximitySensorImpl
+class com.android.systemui.util.settings.repository.UserAwareSettingsRepository
+class com.android.systemui.util.ui.AnimatedValueKt
+class com.android.systemui.util.view.ViewTreeObserverExtKt
+class com.android.systemui.utils.coroutines.flow.LatestConflatedKt
+class com.android.systemui.volume.dialog.ringer.domain.VolumeDialogRingerInteractor
+class com.android.systemui.volume.dialog.settings.domain.VolumeDialogSettingsButtonInteractor
+class com.android.systemui.volume.dialog.shared.VolumeDialogLogger
+class com.android.systemui.volume.dialog.sliders.ui.viewmodel.VolumeDialogSliderViewModel
+class com.android.systemui.volume.dialog.sliders.ui.viewmodel.VolumeDialogSlidersViewModel
+class com.android.systemui.volume.panel.component.mediaoutput.domain.interactor.MediaOutputInteractor
+class com.android.systemui.volume.panel.data.repository.VolumePanelGlobalStateRepository
+class com.android.systemui.volume.panel.shared.model.ResultKt
+class com.android.systemui.wallet.controller.QuickAccessWalletController
+class com.android.systemui.wallpapers.WallpaperPresentationManager
+class com.android.systemui.window.data.repository.WindowRootViewBlurRepositoryImpl
+class com.android.systemui.window.ui.BlurChoreographerModule_ProvidesBlurChoreographerFactory
+class com.android.wm.shell.activityembedding.ActivityEmbeddingController
+class com.android.wm.shell.animation.FlingAnimationUtils
+class com.android.wm.shell.appzoomout.AppZoomOutController
+class com.android.wm.shell.bubbles.BubblePositioner
+class com.android.wm.shell.bubbles.BubbleRootTask
+class com.android.wm.shell.bubbles.BubbleTaskStackListener
+class com.android.wm.shell.bubbles.BubblesTransitionObserver
+class com.android.wm.shell.bubbles.bar.DragToBubbleController
+class com.android.wm.shell.bubbles.logging.BubbleProtoLog
+class com.android.wm.shell.common.DisplayController
+class com.android.wm.shell.common.DisplayLayout
+class com.android.wm.shell.common.ExternalInterfaceBinder
+class com.android.wm.shell.common.HandlerExecutor
+class com.android.wm.shell.common.ImeListener
+class com.android.wm.shell.common.ShellExecutor
+class com.android.wm.shell.common.TaskStackListenerImpl
+class com.android.wm.shell.common.UserProfileContexts
+class com.android.wm.shell.common.pip.IPip
+class com.android.wm.shell.common.pip.PipDesktopState
+class com.android.wm.shell.common.split.SplitSpec
+class com.android.wm.shell.compatui.letterbox.DelegateLetterboxTransitionObserver
+class com.android.wm.shell.compatui.letterbox.LetterboxInputController
+class com.android.wm.shell.compatui.letterbox.MultiSurfaceLetterboxController
+class com.android.wm.shell.compatui.letterbox.SingleSurfaceLetterboxController
+class com.android.wm.shell.compatui.letterbox.state.LetterboxTaskInfoRepositoryKt
+class com.android.wm.shell.compatui.letterbox.state.LetterboxTaskListenerAdapter
+class com.android.wm.shell.desktopmode.DisplayDisconnectTransitionHandler
+class com.android.wm.shell.desktopmode.NormalAppLayerController
+class com.android.wm.shell.desktopmode.PipDisplayReconnectHandler
+class com.android.wm.shell.draganddrop.DragAndDropController
+class com.android.wm.shell.freeform.FreeformTaskTransitionObserver
+class com.android.wm.shell.keyguard.KeyguardTransitionHandler
+class com.android.wm.shell.packageupdate.PackageUpdateController
+class com.android.wm.shell.pip2.phone.PipController
+class com.android.wm.shell.pip2.phone.PipTransition
+class com.android.wm.shell.pip2.phone.transition.PipDisplayChangeObserver
+class com.android.wm.shell.pip2.phone.transition.PipRemoveHandler
+class com.android.wm.shell.pip2.phone.transition.PipTransitionUtils
+class com.android.wm.shell.protolog.ShellProtoLogGroup
+class com.android.wm.shell.shared.bubbles.DeviceConfig
+class com.android.wm.shell.shared.bubbles.DragZoneFactory
+class com.android.wm.shell.shared.bubbles.logging.BubbleEventHistoryLogger
+class com.android.wm.shell.shared.bubbles.logging.BubbleLog
+class com.android.wm.shell.shared.pip.PipFlags
+class com.android.wm.shell.splitscreen.SplitStatusBarHider
+class com.android.wm.shell.splitscreen.SplitscreenEventLogger
+class com.android.wm.shell.transition.tracing.PerfettoTransitionTracer
+class com.android.wm.shell.windowdecor.CaptionWindowDecorViewModel
+class com.google.android.msdl.data.repository.MSDLRepositoryImpl
+class com.google.android.msdl.domain.MSDLPlayerImpl
+class com.google.common.collect.ImmutableSet
+class com.google.common.collect.RegularImmutableSet
+class kotlin.internal.ProgressionUtilKt
+class kotlin.jvm.internal.ClassReference
+class kotlin.jvm.internal.FunctionReference
+class kotlin.jvm.internal.Intrinsics
+class kotlin.jvm.internal.PropertyReference
+class kotlin.jvm.internal.TypeIntrinsics
+class kotlin.math.MathKt
+class kotlin.text.StringsKt
+class kotlin.time.DurationKt
+class kotlinx.atomicfu.AtomicFU
+class kotlinx.coroutines.intrinsics.UndispatchedKt
+class lineageos.providers.LineageSettings
+class okio.-SegmentedByteString
+class okio.Buffer
+class okio.ByteString
+class okio.RealBufferedSource
+class okio.internal.-Buffer
+[DEDUPED]
+androidx.asynclayoutinflater.view.AsyncLayoutInflater$InflateThread.run
+androidx.collection.SimpleArrayMap.get
+androidx.compose.animation.AnimatedContentTransitionScopeImpl$SizeModifierNode$measure$1.invoke
+androidx.compose.animation.AnimatedVisibilityKt.AnimatedEnterExitImpl
+androidx.compose.animation.EnterExitTransitionKt.trackActiveEnter
+androidx.compose.foundation.contextmenu.ContextMenuUiKt$$ExternalSyntheticOutline0.m
+androidx.compose.foundation.gestures.ScrollableNode.applySemantics
+androidx.compose.foundation.gestures.ScrollableNode.onPointerEvent-H0pRuoY
+androidx.compose.foundation.gestures.TapGestureDetectorKt.awaitFirstDown
+androidx.compose.foundation.gestures.TapGestureDetectorKt.isChangedToDown$default
+androidx.compose.foundation.gestures.snapping.SnapFlingBehavior.equals
+androidx.compose.foundation.lazy.layout.CacheWindowLogic.hasValidBounds
+androidx.compose.foundation.text.BasicTextKt.BasicText-RWo7tUw
+androidx.compose.foundation.text.BasicTextKt.textModifier-CL7eQgs
+androidx.compose.foundation.text.input.internal.RecordingInputConnection$$ExternalSyntheticOutline0.m
+androidx.compose.foundation.text.modifiers.TextAnnotatedStringElement.equals
+androidx.compose.material3.DefaultSingleRowTopAppBarOverride$$ExternalSyntheticLambda4.invoke
+androidx.compose.material3.IconButtonKt.IconButton
+androidx.compose.material3.IconButtonKt.IconButtonImpl
+androidx.compose.material3.IconKt.Icon-ww6aTOc
+androidx.compose.material3.MaterialThemeKt.MaterialTheme
+androidx.compose.material3.OutlinedTextFieldMeasurePolicy$$ExternalSyntheticOutline0.m
+androidx.compose.material3.SliderState.getCoercedValueAsFraction
+androidx.compose.material3.TextKt.ProvideTextStyle
+androidx.compose.material3.TooltipStateImpl.isVisible
+androidx.compose.material3.Typography.equals
+androidx.compose.material3.internal.BasicTooltipKt.BasicTooltipBox
+androidx.compose.material3.internal.BasicTooltipKt.WrappedAnchor
+androidx.compose.ui.platform.WrappedComposition$setContent$1$2.invoke
+androidx.compose.ui.text.TextLayoutResult.<init>
+androidx.compose.ui.viewinterop.AndroidView_androidKt.AndroidView
+androidx.compose.ui.viewinterop.AndroidView_androidKt.createAndroidViewNodeFactory
+androidx.core.widget.NestedScrollView.<init>
+androidx.core.widget.NestedScrollView.requestLayout
+androidx.emoji2.text.EmojiCompat.isConfigured
+com.airbnb.lottie.LottieDrawable.<init>
+com.airbnb.lottie.LottieDrawable.addValueCallback
+com.airbnb.lottie.LottieDrawable.buildCompositionLayer
+com.airbnb.lottie.model.layer.BaseLayer.addValueCallback
+com.airbnb.lottie.model.layer.BaseLayer.setProgress
+com.android.app.displaylib.DisplayRepositoryImpl$allDisplayEvents$1$callback$1.onDisplayChanged
+com.android.app.displaylib.DisplayRepositoryImpl$special$$inlined$map$1$2.emit
+com.android.app.displaylib.DisplayRepositoryImpl$special$$inlined$map$1.collect
+com.android.app.displaylib.DisplayRepositoryImpl$special$$inlined$map$4.collect
+com.android.app.displaylib.PerDisplayInstanceRepositoryImpl.get
+com.android.app.displaylib.PerDisplayInstanceRepositoryImpl.getOrDefault
+com.android.internal.protolog.ProtoLogImpl_2006817261.getSingleInstance
+com.android.internal.protolog.ProtoLogImpl_2006817261.v
+com.android.keyguard.AdminSecondaryLockScreenController.<init>
+com.android.keyguard.ClockEventController$clockListener$1.onBoundsChanged-6Tt3RLE
+com.android.keyguard.ClockEventController$connectClock$10$onViewAttachedToWindow$1$1.onGlobalLayout
+com.android.keyguard.ClockEventController$listenForDozeAmountTransition$1$invokeSuspend$$inlined$map$1$2.emit
+com.android.keyguard.ClockEventController.access$handleDoze
+com.android.keyguard.KeyguardSecurityContainerController.<init>
+com.android.keyguard.KeyguardSecurityContainerController.configureMode
+com.android.keyguard.KeyguardSecurityContainerController.onInit
+com.android.keyguard.KeyguardSecurityContainerController.updateResources
+com.android.keyguard.KeyguardSliceView$Row.onMeasure
+com.android.keyguard.KeyguardSliceView$Row.onVisibilityAggregated
+com.android.launcher3.icons.BaseIconFactory.<init>
+com.android.personalcontext.ace.visualizer.templates.call.CallFeedbackKt$$ExternalSyntheticOutline0.m
+com.android.settingslib.bluetooth.BluetoothUtils.isAudioSharingSupported
+com.android.settingslib.notification.modes.ZenMode.getPolicy
+com.android.settingslib.volume.MediaSessions.access$onActiveSessionsUpdatedH
+com.android.systemui.KairosCoreStartable$start$1$$ExternalSyntheticLambda1.invoke
+com.android.systemui.SystemUIAppComponentFactoryBase.instantiateService
+com.android.systemui.accessibility.SystemActions.createRemoteAction
+com.android.systemui.accessibility.SystemActions.registerOrUnregisterDismissNotificationShadeAction
+com.android.systemui.biometrics.data.repository.FacePropertyRepositoryImpl$special$$inlined$flatMapLatest$1.invoke
+com.android.systemui.biometrics.data.repository.FacePropertyRepositoryImpl$special$$inlined$flatMapLatest$1.invokeSuspend
+com.android.systemui.biometrics.domain.interactor.LogContextInteractorImpl$displayState_delegate$lambda$1$$inlined$map$1$2.emit
+com.android.systemui.bouncer.ui.binder.KeyguardBouncerViewBinder$bind$2$1$8$1.emit
+com.android.systemui.common.ui.compose.PagerDotsKt.PagerDots-i5GaTEE
+com.android.systemui.communal.domain.interactor.CommunalSceneInteractor$special$$inlined$map$1$2$1.invokeSuspend
+com.android.systemui.communal.domain.interactor.CommunalSceneInteractor$special$$inlined$map$1$2.emit
+com.android.systemui.communal.domain.interactor.CommunalSettingsInteractor$getAllowedByDevicePolicy$1.invoke
+com.android.systemui.communal.domain.interactor.CommunalSettingsInteractor$getAllowedByDevicePolicy$1.invokeSuspend
+com.android.systemui.communal.domain.interactor.WidgetTrampolineInteractor.<init>
+com.android.systemui.communal.ui.viewmodel.CommunalViewModel.<init>
+com.android.systemui.controls.management.ControlsListingControllerImpl$addCallback$1.run
+com.android.systemui.demomode.DemoModeController.addCallback
+com.android.systemui.display.domain.interactor.ConnectedDisplayInteractorImpl$special$$inlined$filter$1.collect
+com.android.systemui.doze.DozeLog$1.onStartedWakingUp
+com.android.systemui.dreams.DreamOverlayStateController$addCallback$1.run
+com.android.systemui.education.data.repository.UserContextualEducationRepository$keyboardShortcutTriggered$1$listener$1.onKeyGestureEvent
+com.android.systemui.haptics.slider.compose.ui.SliderHapticsViewModel$onActivated$2.invokeSuspend
+com.android.systemui.kairos.BuildScopeKt$$ExternalSyntheticLambda3.invoke
+com.android.systemui.keyboard.shortcut.ShortcutHelperCoreStartable$$ExternalSyntheticLambda0.invoke
+com.android.systemui.keyboard.shortcut.ui.composable.SurfacesKt.ProvideShortcutHelperIndication
+com.android.systemui.keyguard.KeyguardViewMediator$$ExternalSyntheticLambda0.run
+com.android.systemui.keyguard.KeyguardViewMediator$$ExternalSyntheticLambda14.accept
+com.android.systemui.keyguard.KeyguardViewMediator$$ExternalSyntheticLambda4.run
+com.android.systemui.keyguard.KeyguardViewMediator$$ExternalSyntheticLambda5.run
+com.android.systemui.keyguard.KeyguardViewMediator$14.handleMessage
+com.android.systemui.keyguard.KeyguardViewMediator.adjustStatusBarLocked
+com.android.systemui.keyguard.KeyguardViewMediator.doKeyguardForChildProfilesLocked
+com.android.systemui.keyguard.KeyguardViewMediator.maybeSendUserPresentBroadcast
+com.android.systemui.keyguard.KeyguardViewMediator.onBootCompleted
+com.android.systemui.keyguard.KeyguardViewMediator.sendUserPresentBroadcast
+com.android.systemui.keyguard.KeyguardViewMediator.setOccluded
+com.android.systemui.keyguard.data.quickaffordance.QuickAccessWalletKeyguardQuickAffordanceConfig$lockScreenState$1$callback$1.onWalletCardRetrievalError
+com.android.systemui.keyguard.data.quickaffordance.QuickAccessWalletKeyguardQuickAffordanceConfig$lockScreenState$1.invokeSuspend
+com.android.systemui.keyguard.domain.interactor.FromLockscreenTransitionInteractor$listenForLockscreenToDreaming$1$1.emit
+com.android.systemui.keyguard.domain.interactor.FromPrimaryBouncerTransitionInteractor$special$$inlined$map$1$2.emit
+com.android.systemui.keyguard.domain.interactor.InWindowLauncherUnlockAnimationInteractor$updateIsLauncherUnderneath$1.invokeSuspend
+com.android.systemui.keyguard.domain.interactor.KeyguardBlueprintInteractor.refreshBlueprint
+com.android.systemui.keyguard.domain.interactor.KeyguardClockInteractor$special$$inlined$combine$2$3.invokeSuspend
+com.android.systemui.keyguard.domain.interactor.KeyguardTouchHandlingInteractor$special$$inlined$flatMapLatest$1.invokeSuspend
+com.android.systemui.keyguard.domain.interactor.KeyguardTransitionAuditLogger$start$1$1.emit
+com.android.systemui.keyguard.domain.interactor.WindowManagerLockscreenVisibilityInteractor$defaultSurfaceBehindVisibility$1.invoke
+com.android.systemui.keyguard.domain.interactor.WindowManagerLockscreenVisibilityInteractor$special$$inlined$map$2$2.emit
+com.android.systemui.keyguard.ui.binder.DeviceEntryIconViewBinder$bind$4$1$1.invokeSuspend
+com.android.systemui.keyguard.ui.binder.DeviceEntryIconViewBinder$bind$4$1.invokeSuspend
+com.android.systemui.keyguard.ui.binder.KeyguardClockViewBinder$bind$3$1.invoke
+com.android.systemui.keyguard.ui.binder.KeyguardJankBinder.access$bind$processStep
+com.android.systemui.keyguard.ui.binder.KeyguardRootViewBinder$OnLayoutChange.onLayoutChange
+com.android.systemui.keyguard.ui.binder.KeyguardRootViewBinder$bind$1.onTouch
+com.android.systemui.keyguard.ui.binder.KeyguardRootViewBinder$bind$2$1$5$1.emit
+com.android.systemui.keyguard.ui.binder.KeyguardRootViewBinder$bind$2$1$6$1.emit
+com.android.systemui.keyguard.ui.composable.elements.LockIconElementProvider.<init>
+com.android.systemui.keyguard.ui.viewmodel.DeviceEntryIconViewModel$alphaMultiplierFromShadeExpansion$1.invokeSuspend
+com.android.systemui.keyguard.ui.viewmodel.DeviceEntryIconViewModel$deviceEntryViewAlpha$2.invoke
+com.android.systemui.keyguard.ui.viewmodel.DeviceEntryIconViewModel$isUnlocked$1$1.invokeSuspend
+com.android.systemui.keyguard.ui.viewmodel.DeviceEntryIconViewModel$special$$inlined$flatMapLatest$3.invokeSuspend
+com.android.systemui.keyguard.ui.viewmodel.DozingTransitionFlows$lockscreenAlpha$$inlined$flatMapLatest$1.invokeSuspend
+com.android.systemui.keyguard.ui.viewmodel.DozingTransitionFlows$nonAuthUIAlpha$$inlined$filter$1$2.emit
+com.android.systemui.keyguard.ui.viewmodel.KeyguardRootViewModel$alpha$2.invoke
+com.android.systemui.keyguard.ui.viewmodel.KeyguardRootViewModel$alphaOnShadeExpansion$1.invoke
+com.android.systemui.keyguard.ui.viewmodel.KeyguardRootViewModel$special$$inlined$combine$1$3.invoke
+com.android.systemui.keyguard.ui.viewmodel.KeyguardRootViewModel$special$$inlined$combine$1$3.invokeSuspend
+com.android.systemui.keyguard.ui.viewmodel.LockscreenToAodTransitionViewModel$enterFromSideTranslationX$$inlined$transform$1.invokeSuspend
+com.android.systemui.keyguard.ui.viewmodel.OccludedToLockscreenTransitionViewModel$special$$inlined$flatMapLatest$1.invokeSuspend
+com.android.systemui.log.SessionTracker$2.onKeyguardShowingChanged
+com.android.systemui.log.SessionTracker.endSession
+com.android.systemui.media.controls.ui.controller.KeyguardMediaController$setUpListenersAndCallbacks$3.onConfigChanged
+com.android.systemui.media.controls.ui.controller.KeyguardMediaController.refreshMediaPosition
+com.android.systemui.media.controls.ui.controller.KeyguardMediaController.updateResources$5
+com.android.systemui.media.remedia.data.repository.MediaPipelineRepository$listenForLockscreenSettingChanges$1$3.invoke
+com.android.systemui.navigationbar.gestural.domain.GestureInteractor$getTopActivity$2.invokeSuspend
+com.android.systemui.plugins.keyguard.VPointF.getX-impl
+com.android.systemui.plugins.keyguard.VRectF.getCenter-ksJYWW8
+com.android.systemui.privacy.PrivacyItemController.addCallback
+com.android.systemui.qs.FgsManagerControllerImpl.getNumVisiblePackagesLocked
+com.android.systemui.qs.composefragment.viewmodel.QSFragmentComposeViewModel$$ExternalSyntheticLambda0.invoke
+com.android.systemui.qs.composefragment.viewmodel.QSFragmentComposeViewModel$special$$inlined$map$1$2.emit
+com.android.systemui.qs.composefragment.viewmodel.QSFragmentComposeViewModel.getQsScrollTranslationY
+com.android.systemui.qs.panels.domain.interactor.DynamicIconTilesInteractor$onActivated$$inlined$map$1.collect
+com.android.systemui.qs.pipeline.data.repository.InstalledTilesComponentRepositoryImpl$getInstalledTilesComponents$$inlined$map$1$2.emit
+com.android.systemui.qs.pipeline.data.repository.TileSpecSettingsRepository$tilesSpecs$$inlined$flatMapLatest$1.invokeSuspend
+com.android.systemui.qs.pipeline.data.repository.TileSpecSettingsRepository.tilesSpecs
+com.android.systemui.qs.pipeline.domain.interactor.CurrentTilesInteractorImpl$userAndTiles$2.invoke
+com.android.systemui.qs.pipeline.domain.interactor.CurrentTilesInteractorImpl.getCurrentTilesSpecs
+com.android.systemui.qs.tiles.impl.modes.domain.interactor.ModesTileDataInteractor$tileData$1.invokeSuspend
+com.android.systemui.screenrecord.data.repository.ScreenRecordingServiceRepository$special$$inlined$map$1$2.emit
+com.android.systemui.screenrecord.data.repository.ScreenRecordingServiceRepository$special$$inlined$map$1.collect
+com.android.systemui.selectiontoolbar.app.service.SysUiSelectionToolbarRenderService.<init>
+com.android.systemui.shade.display.StatusBarTouchShadeDisplayPolicy$updateExpansionIntent$1.invokeSuspend
+com.android.systemui.shade.domain.interactor.ShadeDisplaysInteractorImpl$listenForWindowContextConfigChanges$1.onConfigurationChanged
+com.android.systemui.shade.ui.viewmodel.ShadeHeaderViewModel$shorterDateText$2.invoke
+com.android.systemui.shared.plugins.PluginActionManager$loadAll$1.run
+com.android.systemui.shared.plugins.PluginActionManager.handleQueryPlugins
+com.android.systemui.statusbar.chips.uievents.StatusBarChipsUiEventLogger$hydrateUiEventLogging$2$1$2.emit
+com.android.systemui.statusbar.connectivity.NetworkControllerImpl$6.onCapabilitiesChanged
+com.android.systemui.statusbar.connectivity.WifiSignalController.copyWifiStates
+com.android.systemui.statusbar.events.SystemEventCoordinator$batteryStateListener$1.onBatteryLevelChanged
+com.android.systemui.statusbar.events.SystemEventCoordinator$startConnectedDisplayCollection$1.invokeSuspend
+com.android.systemui.statusbar.events.SystemStatusAnimationSchedulerImpl$1$2.emit
+com.android.systemui.statusbar.events.SystemStatusAnimationSchedulerImpl.addCallback
+com.android.systemui.statusbar.notification.collection.NotifCollection.dispatchEvents
+com.android.systemui.statusbar.notification.collection.render.BundleBarn.<init>
+com.android.systemui.statusbar.notification.emptyshade.ui.viewmodel.EmptyShadeViewModel$primaryLocale_delegate$lambda$2$$inlined$map$1$2.emit
+com.android.systemui.statusbar.notification.footer.ui.viewmodel.FooterViewModel$clearAllButton$5.invokeSuspend
+com.android.systemui.statusbar.notification.icon.IconManager.createIcons
+com.android.systemui.statusbar.notification.icon.IconManager.recalculateForImportantConversationChange
+com.android.systemui.statusbar.notification.icon.domain.interactor.NotificationIconsInteractor$filteredNotifSet$1$$ExternalSyntheticLambda0.invoke
+com.android.systemui.statusbar.notification.icon.ui.viewmodel.NotificationIconContainerAlwaysOnDisplayViewModel$$ExternalSyntheticLambda0.invoke
+com.android.systemui.statusbar.notification.interruption.VisualInterruptionDecisionProviderImpl.start
+com.android.systemui.statusbar.notification.stack.ui.viewbinder.SharedNotificationContainerBinder$$ExternalSyntheticLambda2.invoke
+com.android.systemui.statusbar.notification.stack.ui.viewbinder.SharedNotificationContainerBinder$bind$2$1$1$1.emit
+com.android.systemui.statusbar.notification.stack.ui.viewbinder.SharedNotificationContainerBinder$bind$4.run
+com.android.systemui.statusbar.pipeline.battery.data.repository.BatteryRepositoryImpl$estimate$1.invokeSuspend
+com.android.systemui.statusbar.pipeline.mobile.data.repository.MobileRepositorySwitcher$special$$inlined$flatMapLatest$9.invoke
+com.android.systemui.statusbar.pipeline.mobile.data.repository.MobileRepositorySwitcher$special$$inlined$flatMapLatest$9.invokeSuspend
+com.android.systemui.statusbar.pipeline.mobile.data.repository.prod.MobileConnectionsRepositoryImpl$isAnySimSecure$1.invoke
+com.android.systemui.statusbar.pipeline.mobile.data.repository.prod.MobileConnectionsRepositoryImpl$isAnySimSecure$1.invokeSuspend
+com.android.systemui.statusbar.pipeline.shared.ui.binder.HomeStatusBarViewBinderImpl$ClockState.equals
+com.android.systemui.statusbar.pipeline.shared.ui.binder.HomeStatusBarViewBinderImpl$bind$1$1$11$1.emit
+com.android.systemui.statusbar.pipeline.shared.ui.binder.HomeStatusBarViewBinderImpl.access$adjustVisibility
+com.android.systemui.statusbar.pipeline.shared.ui.composable.StatusBarRootKt$$ExternalSyntheticLambda6.invoke
+com.android.systemui.statusbar.pipeline.shared.ui.composable.StatusBarRootKt$$ExternalSyntheticLambda7.invoke
+com.android.systemui.statusbar.pipeline.shared.ui.composable.StatusBarRootKt$$ExternalSyntheticLambda9.invoke
+com.android.systemui.statusbar.pipeline.wifi.data.repository.WifiRepositorySwitcher$special$$inlined$flatMapLatest$7.invoke
+com.android.systemui.statusbar.pipeline.wifi.data.repository.prod.WifiRepositoryImpl$wifiPickerTrackerInfo$1$1$callback$1.onWifiEntriesChanged
+com.android.systemui.statusbar.pipeline.wifi.data.repository.prod.WifiRepositoryImpl.toWifiNetworkModel
+com.android.systemui.statusbar.policy.BatteryControllerImpl.removeCallback
+com.android.systemui.statusbar.policy.BluetoothControllerImpl.<init>
+com.android.systemui.statusbar.policy.DeviceProvisionedControllerImpl.isCurrentUserSetup
+com.android.systemui.statusbar.policy.data.repository.DeviceProvisioningRepositoryImpl.start
+com.android.systemui.statusbar.ui.viewmodel.StatusBarRegionSamplingViewModel$_endSideBounds$1$layoutListener$1.onLayoutChange
+com.android.systemui.statusbar.ui.viewmodel.StatusBarRegionSamplingViewModel$onActivated$2$1$1.emit
+com.android.systemui.unfold.DisplaySwitchLatencyTracker.<init>
+com.android.systemui.volume.dialog.sliders.ui.viewmodel.VolumeDialogOverscrollViewModel$special$$inlined$map$1.collect
+com.android.systemui.volume.domain.interactor.AudioSharingInteractorImpl$audioSharingVolumeBarAvailable$2.create
+com.android.systemui.wallpapers.ImageWallpaper$CanvasEngine$$ExternalSyntheticLambda0.run
+com.android.systemui.wallpapers.ImageWallpaper$CanvasEngine.onSurfaceRedrawNeeded
+com.android.systemui.wallpapers.data.repository.WallpaperRepositoryImpl$wallpaperSupportsAmbientMode$5.invoke
+com.android.systemui.window.ui.WindowRootViewBinder.bind
+com.android.wm.shell.apptoweb.AppToWebRepositoryImpl.logD
+com.android.wm.shell.apptoweb.AppToWebRepositoryImpl.onTaskVanished
+com.android.wm.shell.back.BackAnimationController$BackAnimationImpl$$ExternalSyntheticLambda0.run
+com.android.wm.shell.back.BackAnimationController$BackTransitionHandler.handleRequest
+com.android.wm.shell.back.BackAnimationController$BackTransitionObserver.onTransitionReady
+com.android.wm.shell.back.BackAnimationController.onConfigurationChanged
+com.android.wm.shell.bubbles.BubbleController$$ExternalSyntheticLambda10.onVisibilityChanged
+com.android.wm.shell.bubbles.BubbleController$$ExternalSyntheticLambda20.run
+com.android.wm.shell.bubbles.BubbleController$BubblesImpl$$ExternalSyntheticLambda1.run
+com.android.wm.shell.bubbles.BubbleController$IBubblesImpl$$ExternalSyntheticLambda12.accept
+com.android.wm.shell.bubbles.BubbleController.onConfigurationChanged
+com.android.wm.shell.bubbles.BubbleController.onStatusBarStateChanged
+com.android.wm.shell.bubbles.BubbleController.setLauncherHasBubbleBar
+com.android.wm.shell.bubbles.BubbleController.updateBubbleViews
+com.android.wm.shell.bubbles.BubbleData.getBubbleWithPredicate
+com.android.wm.shell.bubbles.transitions.BubbleTransitions.hasPendingEnterTransition
+com.android.wm.shell.common.DisplayInsetsController$PerDisplay$DisplayWindowInsetsControllerImpl$$ExternalSyntheticLambda4.run
+com.android.wm.shell.common.split.SplitLayout.getDisplayStableInsets
+com.android.wm.shell.common.split.SplitLayout.updateConfiguration
+com.android.wm.shell.common.split.SplitLayout.updateLayouts
+com.android.wm.shell.compatui.CompatUIController.onCompatInfoChanged
+com.android.wm.shell.compatui.CompatUIController.onKeyguardVisibilityChanged
+com.android.wm.shell.desktopmode.multidesks.RootTaskDesksOrganizer.getDeskAtEnd
+com.android.wm.shell.desktopmode.multidesks.RootTaskDesksOrganizer.getDeskMinimizationRootInChange
+com.android.wm.shell.draganddrop.DragLayout.onApplyWindowInsets
+com.android.wm.shell.onehanded.OneHandedController.stopOneHanded
+com.android.wm.shell.onehanded.OneHandedController.updateDisplayLayout
+com.android.wm.shell.pinnedlayer.phone.PinnedLayerController.onTransitionReady
+com.android.wm.shell.pinnedlayer.phone.PinnedLayerHandler.startAnimation
+com.android.wm.shell.pip2.phone.PipDismissTargetHandler.updateMagneticTargetSize
+com.android.wm.shell.pip2.phone.PipResizeGestureHandler.reloadResources$3
+com.android.wm.shell.splitscreen.SplitScreenController$$ExternalSyntheticLambda1.run
+com.android.wm.shell.splitscreen.SplitScreenController$SplitScreenImpl$$ExternalSyntheticLambda3.run
+com.android.wm.shell.splitscreen.StageCoordinator$$ExternalSyntheticLambda5.accept
+com.android.wm.shell.splitscreen.StageCoordinator.getStageOfTaskByParent
+com.android.wm.shell.splitscreen.StageCoordinator.handleRequest
+com.android.wm.shell.splitscreen.StageCoordinator.isSplitScreenVisible
+com.android.wm.shell.splitscreen.StageCoordinator.onTaskInfoChanged
+com.android.wm.shell.splitscreen.StageCoordinator.startAnimation
+com.android.wm.shell.splitscreen.StageTaskListener.onTaskInfoChanged
+com.google.protobuf.nano.CodedOutputByteBufferNano.encodedLength
+org.lineageos.internal.statusbar.NetworkTraffic$1.handleMessage

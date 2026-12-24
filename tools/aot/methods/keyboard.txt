@@ -1,0 +1,18 @@
+# The keyboard
+# Chosen from recordings of real use; the form is explained in tools/aot/blob.py.
+package com.android.inputmethod.keyboard
+package com.android.inputmethod.keyboard.internal
+package com.android.inputmethod.latin
+package com.android.inputmethod.latin.inputlogic
+package com.android.inputmethod.latin.utils
+class androidx.core.content.ContextCompat
+class androidx.recyclerview.widget.RecyclerView
+class com.android.inputmethod.compat.ViewOutlineProviderCompatUtilsLXX
+class com.android.inputmethod.event.CombinerChain
+class com.android.inputmethod.event.Event
+class com.android.inputmethod.keyboard.emoji.DynamicGridKeyboard
+class com.android.inputmethod.latin.common.InputPointers
+class com.android.inputmethod.latin.settings.SettingsValues
+class com.android.inputmethod.latin.suggestions.SuggestionStripLayoutHelper
+class com.android.inputmethod.latin.suggestions.SuggestionStripView
+[DEDUPED]
