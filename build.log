@@ -1,0 +1,171 @@
+ar: creating archive lib/libz.a
+-- The C compiler identification is AppleClang 21.0.0.21000101
+-- The CXX compiler identification is AppleClang 21.0.0.21000101
+-- The ASM compiler identification is AppleClang
+-- Found assembler: /usr/bin/cc
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Found Python3: /opt/homebrew/Frameworks/Python.framework/Versions/3.15/bin/python3.15 (found suitable version "3.15.3", minimum required is "3.11") found components: Interpreter
+-- The OBJCXX compiler identification is AppleClang 21.0.0.21000101
+-- Detecting OBJCXX compiler ABI info
+-- Detecting OBJCXX compiler ABI info - done
+-- Check for working OBJCXX compiler: /usr/bin/clang++ - skipped
+-- Configuring done (7.9s)
+-- Generating done (2.1s)
+-- Build files have been written to: /Users/runner/work/_temp/kernarium/.build/presets/macos-unit
+[1/145] Generating the AOT test libraries
+[2/145] Rewriting the AOT libraries
+[3/145] Building CXX object darwin/cpu/CMakeFiles/uml_arm64_execution_helpers.dir/arm64/code_synchronization.cpp.o
+[4/145] Building CXX object darwin/memory/CMakeFiles/uml_memory_heap.dir/domain_heap.cpp.o
+[5/145] Building ASM object darwin/cpu/CMakeFiles/uml_arm64_execution_helpers.dir/arm64/native_environment.S.o
+[6/145] Building CXX object darwin/cpu/CMakeFiles/uml_arm64_execution_helpers.dir/arm64/fp_environment.cpp.o
+[7/145] Building CXX object darwin/cpu/CMakeFiles/uml_arm64_execution_helpers.dir/arm64/floating_exception.cpp.o
+[8/145] Building CXX object darwin/cpu/arm64/aarch32/CMakeFiles/uml_arm64_aarch32_decoder.dir/a32_encodings.cpp.o
+[9/145] Building CXX object darwin/cpu/CMakeFiles/uml_arm64_execution_helpers.dir/arm64/detail/sm0_spill.cpp.o
+[10/145] Building CXX object darwin/cpu/CMakeFiles/uml_arm64_execution_helpers.dir/arm64/memory_transfer.cpp.o
+[11/145] Building CXX object darwin/cpu/CMakeFiles/uml_arm64_execution_helpers.dir/arm64/tlb.cpp.o
+[12/145] Building CXX object darwin/cpu/arm64/aarch32/CMakeFiles/uml_arm64_aarch32_decoder.dir/decode.cpp.o
+[13/145] Building CXX object darwin/cpu/arm64/aarch32/CMakeFiles/uml_arm64_aarch32_decoder.dir/form_operation.cpp.o
+[14/145] Building CXX object darwin/cpu/arm64/aarch32/CMakeFiles/uml_arm64_aarch32_decoder.dir/a32_operand_decode.cpp.o
+[15/145] Building CXX object darwin/cpu/arm64/aarch32/CMakeFiles/uml_arm64_aarch32_semantics.dir/semantics.cpp.o
+[16/145] Building CXX object darwin/cpu/arm64/aarch32/CMakeFiles/uml_arm64_aarch32_semantics.dir/semantics_armv8_integer.cpp.o
+[17/145] Building CXX object darwin/cpu/arm64/aarch32/CMakeFiles/uml_arm64_aarch32_semantics.dir/semantics_bf16.cpp.o
+[18/145] Building CXX object darwin/cpu/arm64/aarch32/CMakeFiles/uml_arm64_aarch32_semantics.dir/semantics_control.cpp.o
+[19/145] Building CXX object darwin/cpu/arm64/aarch32/CMakeFiles/uml_arm64_aarch32_semantics.dir/semantics_crypto.cpp.o
+[20/145] Building CXX object darwin/cpu/arm64/aarch32/CMakeFiles/uml_arm64_aarch32_semantics.dir/semantics_armv8_float.cpp.o
+[21/145] Building CXX object darwin/cpu/arm64/aarch32/CMakeFiles/uml_arm64_aarch32_semantics.dir/semantics_integer.cpp.o
+[22/145] Building CXX object darwin/cpu/arm64/aarch32/CMakeFiles/uml_arm64_aarch32_semantics.dir/semantics_memory.cpp.o
+[23/145] Building CXX object darwin/cpu/arm64/aarch32/CMakeFiles/uml_arm64_aarch32_semantics.dir/semantics_table.cpp.o
+[24/145] Building CXX object darwin/cpu/arm64/aarch32/CMakeFiles/uml_arm64_aarch32_semantics.dir/semantics_neon_shift.cpp.o
+[25/145] Checking the AOT units against the diagnostics tables
+[26/145] Building CXX object tests/CMakeFiles/uml_static_mmu_test_support.dir/unit/static_mmu/static_mmu_test_support.cpp.o
+[27/145] Linking CXX static library darwin/memory/libuml_memory_heap.a
+[28/145] Building CXX object darwin/cpu/arm64/aarch32/CMakeFiles/uml_arm64_aarch32_semantics.dir/semantics_vector_memory.cpp.o
+[29/145] Building CXX object darwin/cpu/arm64/aarch32/CMakeFiles/uml_arm64_aarch32_semantics.dir/semantics_vector_move.cpp.o
+[30/145] Building CXX object darwin/memory/CMakeFiles/uml_memory_shared_backing.dir/guest_ram_commitment.cpp.o
+[31/145] Building CXX object darwin/memory/CMakeFiles/uml_memory_shared_backing.dir/shared_backing.cpp.o
+[32/145] Building CXX object darwin/cpu/arm64/aarch32/CMakeFiles/uml_arm64_aarch32_semantics.dir/semantics_neon_integer.cpp.o
+[33/145] Building CXX object darwin/cpu/arm64/aarch32/CMakeFiles/uml_arm64_aarch32_semantics.dir/semantics_vector_float.cpp.o
+[34/145] Generating the arm64 streaming gadgets
+[35/145] Building CXX object tests/CMakeFiles/uml_host_capabilities_test_support.dir/unit/host_capabilities_test_support.cpp.o
+[36/145] Generating the arm64 AArch32 gadgets
+[37/145] Linking CXX static library tests/libuml_static_mmu_test_support.a
+[38/145] Building CXX object tests/unit/CMakeFiles/uml_test_allocation_failure.dir/allocation_failure.cpp.o
+[39/145] Building CXX object darwin/memory/CMakeFiles/uml_memory_shared_backing.dir/guest_ram_image.cpp.o
+[40/145] Building CXX object darwin/platform/CMakeFiles/uml_host_topology.dir/host_topology.cpp.o
+[41/145] Linking CXX static library darwin/memory/libuml_memory_shared_backing.a
+[42/145] Building CXX object darwin/memory/CMakeFiles/uml_static_mmu_audited.dir/mmu/address_layout.cpp.o
+[43/145] Building CXX object tests/CMakeFiles/uml_test_scratch_directory.dir/unit/scratch/scratch_directory.cpp.o
+[44/145] Building CXX object darwin/platform/CMakeFiles/uml_run_routing.dir/run_routing.cpp.o
+[45/145] Building CXX object darwin/memory/CMakeFiles/uml_static_mmu_audited.dir/mmu/code_holders.cpp.o
+[46/145] Building ASM object darwin/cpu/arm64/aot/CMakeFiles/uml_arm64_aot_framework.dir/aot_blob.S.o
+[47/145] Building CXX object darwin/memory/CMakeFiles/uml_static_mmu_audited.dir/mmu/execution_gate.cpp.o
+[48/145] Building CXX object darwin/memory/CMakeFiles/uml_static_mmu_audited.dir/mmu/mapped_backing.cpp.o
+[49/145] Building CXX object darwin/memory/CMakeFiles/uml_static_guest_memory.dir/static_guest_memory.cpp.o
+[50/145] Building CXX object darwin/cpu/CMakeFiles/uml_arm64_gadgets.dir/arm64/gadgets/afp_twin.cpp.o
+[51/145] Building CXX object darwin/cpu/CMakeFiles/uml_arm64_gadgets.dir/arm64/gadgets/execution_histogram.cpp.o
+[52/145] Building CXX object darwin/cpu/CMakeFiles/uml_arm64_gadgets.dir/arm64/gadgets/gadget_memory_selection.cpp.o
+[53/145] Building CXX object darwin/cpu/CMakeFiles/uml_arm64_gadgets.dir/arm64/gadgets/gadget_scalar_selection.cpp.o
+[54/145] Building CXX object darwin/cpu/CMakeFiles/uml_arm64_gadgets.dir/arm64/gadgets/gadget_simd_selection.cpp.o
+[55/145] Building CXX object darwin/cpu/CMakeFiles/uml_arm64_gadgets.dir/arm64/gadgets/scalar_forwarding.cpp.o
+[56/145] Building CXX object darwin/cpu/CMakeFiles/uml_arm64_gadgets.dir/arm64/gadgets/software_helpers.cpp.o
+[57/145] Building CXX object darwin/cpu/CMakeFiles/uml_arm64_gadgets.dir/arm64/gadgets/program_execution.cpp.o
+[58/145] Building CXX object darwin/memory/CMakeFiles/uml_static_mmu_audited.dir/mmu/address_space.cpp.o
+[59/145] Building CXX object darwin/cpu/CMakeFiles/uml_arm64_gadgets.dir/arm64/gadgets/guest_sampler.cpp.o
+[60/145] Building CXX object darwin/cpu/CMakeFiles/uml_arm64_gadgets.dir/arm64/gadgets/program_builder.cpp.o
+[61/145] Building CXX object darwin/cpu/CMakeFiles/uml_arm64_gadgets.dir/arm64/gadgets/software_floating_helpers.cpp.o
+[62/145] Building CXX object darwin/cpu/CMakeFiles/uml_arm64_gadgets.dir/arm64/gadgets/complex_memory_helpers.cpp.o
+[63/145] Building CXX object darwin/cpu/CMakeFiles/uml_arm64_gadgets.dir/arm64/gadgets/software_crypto_helpers.cpp.o
+[64/145] Building CXX object darwin/cpu/CMakeFiles/uml_arm64_gadgets.dir/arm64/gadgets/sme_helpers.cpp.o
+[65/145] Building CXX object darwin/cpu/CMakeFiles/uml_arm64_gadgets.dir/arm64/gadgets/program_builder_sme.cpp.o
+[66/145] Building CXX object darwin/cpu/CMakeFiles/uml_arm64_gadgets.dir/arm64/gadgets/program_builder_streaming.cpp.o
+[67/145] Building CXX object darwin/cpu/CMakeFiles/uml_arm64_gadgets.dir/arm64/gadgets/a32/program_builder_a32.cpp.o
+[68/145] Building CXX object darwin/cpu/CMakeFiles/uml_arm64_gadgets.dir/arm64/gadgets/a32/program_builder_a32_vfp.cpp.o
+[69/145] Building CXX object darwin/cpu/CMakeFiles/uml_arm64_gadgets.dir/arm64/gadgets/a32/program_builder_a32_neon.cpp.o
+[70/145] Building CXX object darwin/cpu/CMakeFiles/uml_arm64_gadgets.dir/arm64/gadgets/a32/program_builder_a32_armv8.cpp.o
+[71/145] Building CXX object darwin/cpu/CMakeFiles/uml_arm64_gadgets.dir/arm64/gadgets/a32/library_helpers.cpp.o
+[72/145] Building CXX object darwin/cpu/CMakeFiles/uml_arm64_jit.dir/arm64/jit/jit_arena.cpp.o
+[73/145] Building ASM object darwin/cpu/CMakeFiles/uml_arm64_jit.dir/arm64/jit/jit_tlb_translate.S.o
+[74/145] Building ASM object darwin/cpu/CMakeFiles/uml_arm64_jit.dir/arm64/jit/jit_a32_frame.S.o
+[75/145] Building CXX object darwin/cpu/CMakeFiles/uml_arm64_jit.dir/arm64/jit/jit_compiler_families.cpp.o
+[76/145] Building CXX object darwin/cpu/CMakeFiles/uml_arm64_jit.dir/arm64/jit/jit_compiler_simd_arithmetic.cpp.o
+[77/145] Building CXX object darwin/cpu/CMakeFiles/uml_arm64_jit.dir/arm64/jit/jit_emitter.cpp.o
+[78/145] Building CXX object darwin/cpu/CMakeFiles/uml_arm64_jit.dir/arm64/jit/v2/v2_cssc.cpp.o
+[79/145] Building CXX object darwin/cpu/CMakeFiles/uml_arm64_jit.dir/arm64/jit/v2/v2_fixups.cpp.o
+[80/145] Building CXX object darwin/cpu/CMakeFiles/uml_arm64_jit.dir/arm64/jit/v2/v2_compiler.cpp.o
+[81/145] Building CXX object darwin/cpu/CMakeFiles/uml_arm64_jit.dir/arm64/jit/v2/v2_fp.cpp.o
+[82/145] Building CXX object darwin/cpu/CMakeFiles/uml_arm64_jit.dir/arm64/jit/v2/v2_system.cpp.o
+[83/145] Building CXX object darwin/cpu/CMakeFiles/uml_arm64_jit.dir/arm64/jit/v2/v2_exclusive.cpp.o
+[84/145] Building CXX object darwin/cpu/CMakeFiles/uml_arm64_jit.dir/arm64/jit/v2/v2_memory.cpp.o
+[85/145] Building CXX object darwin/cpu/CMakeFiles/uml_arm64_jit.dir/arm64/jit/v2/v2_mops.cpp.o
+[86/145] Building ASM object darwin/cpu/CMakeFiles/uml_arm64_jit.dir/arm64/jit/v2/v2_trampolines.S.o
+[87/145] Building CXX object darwin/cpu/CMakeFiles/uml_arm64_jit.dir/arm64/jit/v2/v2_indirect.cpp.o
+[88/145] Building CXX object darwin/cpu/CMakeFiles/uml_arm64_jit.dir/arm64/jit/v2/v2_patch_table.cpp.o
+[89/145] Building ASM object darwin/cpu/CMakeFiles/uml_arm64_jit.dir/arm64/jit/jit_sme_transition.S.o
+[90/145] Building CXX object darwin/cpu/CMakeFiles/uml_arm64_jit.dir/arm64/jit/v2/v2_runtime.cpp.o
+[91/145] Building CXX object darwin/cpu/CMakeFiles/uml_arm64_jit.dir/arm64/jit/v2/v2_unit.cpp.o
+[92/145] Building CXX object darwin/cpu/CMakeFiles/uml_arm64_jit.dir/arm64/jit/a32/a32_compiler_alu.cpp.o
+[93/145] Building CXX object darwin/cpu/CMakeFiles/uml_arm64_jit.dir/arm64/jit/a32/a32_compiler.cpp.o
+[94/145] Building CXX object darwin/cpu/CMakeFiles/uml_arm64_jit.dir/arm64/jit/a32/a32_compiler_arith.cpp.o
+[95/145] Building CXX object darwin/cpu/CMakeFiles/uml_arm64_jit.dir/arm64/jit/a32/a32_compiler_armv8.cpp.o
+[96/145] Building CXX object darwin/cpu/CMakeFiles/uml_arm64_jit.dir/arm64/jit/a32/a32_compiler_cold.cpp.o
+[97/145] Building CXX object darwin/cpu/CMakeFiles/uml_arm64_jit.dir/arm64/jit/a32/a32_compiler_control.cpp.o
+[98/145] Building CXX object darwin/cpu/CMakeFiles/uml_arm64_jit.dir/arm64/jit/a32/a32_compiler_exclusive.cpp.o
+[99/145] Building CXX object darwin/cpu/CMakeFiles/uml_arm64_jit.dir/arm64/jit/a32/a32_compiler_memory.cpp.o
+[100/145] Building CXX object darwin/cpu/CMakeFiles/uml_arm64_jit.dir/arm64/jit/a32/a32_compiler_vector.cpp.o
+[101/145] Building CXX object darwin/cpu/CMakeFiles/uml_arm64_jit.dir/arm64/jit/a32/a32_compiler_vfp.cpp.o
+[102/145] Building CXX object darwin/cpu/CMakeFiles/uml_arm64_jit.dir/arm64/jit/a32/a32_compiler_neon.cpp.o
+[103/145] Building ASM object darwin/cpu/CMakeFiles/uml_arm64_gadgets.dir/arm64/gadgets/engine.S.o
+[104/145] Building CXX object darwin/cpu/CMakeFiles/uml_arm64_jit.dir/arm64/jit/a32/a32_compiler_neon_shift.cpp.o
+[105/145] Building CXX object darwin/cpu/CMakeFiles/uml_arm64_jit.dir/arm64/jit/a32/a32_compiler_neon_misc.cpp.o
+[106/145] Building CXX object darwin/cpu/CMakeFiles/uml_arm64_jit.dir/arm64/jit/a32/a32_compiler_vmem.cpp.o
+[107/145] Building CXX object darwin/cpu/CMakeFiles/uml_arm64_jit.dir/arm64/jit/a32/a32_operations.cpp.o
+[108/145] Building CXX object darwin/cpu/CMakeFiles/uml_arm64_jit.dir/arm64/jit/a32/a32_transfer.cpp.o
+[109/145] Building CXX object darwin/cpu/CMakeFiles/uml_arm64_jit.dir/arm64/jit/a32/a32_vector_operations.cpp.o
+[110/145] Building CXX object darwin/cpu/CMakeFiles/uml_arm64_jit_executor.dir/arm64/jit/a32/a32_execute.cpp.o
+[111/145] Building CXX object darwin/cpu/CMakeFiles/uml_arm64_jit_executor.dir/arm64/jit/a32/a32_loop.cpp.o
+[112/145] Building CXX object darwin/cpu/CMakeFiles/uml_arm64_jit_executor.dir/arm64/jit/jit_cache_geometry.cpp.o
+[113/145] Building CXX object darwin/cpu/CMakeFiles/uml_arm64_jit_executor.dir/arm64/jit/jit_executor_cache.cpp.o
+[114/145] Building CXX object darwin/cpu/CMakeFiles/uml_arm64_jit_executor.dir/arm64/jit/jit_executor_a32.cpp.o
+[115/145] Building CXX object darwin/cpu/CMakeFiles/uml_arm64_jit_executor.dir/arm64/jit/jit_executor_execution.cpp.o
+[116/145] Building CXX object darwin/cpu/CMakeFiles/uml_arm64_jit_executor.dir/arm64/jit/jit_executor_lifecycle.cpp.o
+[117/145] Building CXX object darwin/cpu/CMakeFiles/uml_arm64_jit_executor.dir/arm64/jit/jit_executor_pool.cpp.o
+[118/145] Building CXX object darwin/cpu/CMakeFiles/uml_arm64_jit_executor.dir/arm64/jit/jit_memory_preparation.cpp.o
+[119/145] Building CXX object darwin/cpu/CMakeFiles/uml_arm64_jit_executor.dir/arm64/jit/jit_executor_linking.cpp.o
+[120/145] Building CXX object darwin/cpu/CMakeFiles/uml_arm64_jit_executor.dir/arm64/jit/jit_linking.cpp.o
+[121/145] Building CXX object darwin/cpu/CMakeFiles/uml_arm64_jit_executor.dir/arm64/jit/jit_executor_v2.cpp.o
+[122/145] Building CXX object darwin/cpu/CMakeFiles/uml_arm64_jit_executor.dir/arm64/jit/jit_semantic_atomic.cpp.o
+[123/145] Building CXX object darwin/cpu/CMakeFiles/uml_arm64_jit_executor.dir/arm64/jit/jit_semantic_classes.cpp.o
+[124/145] Building CXX object darwin/cpu/CMakeFiles/uml_arm64_jit_executor.dir/arm64/jit/jit_publication_state.cpp.o
+[125/145] Building CXX object darwin/cpu/CMakeFiles/uml_arm64_jit_executor.dir/arm64/jit/jit_semantic_load_store.cpp.o
+[126/145] Building CXX object darwin/cpu/CMakeFiles/uml_arm64_jit_executor.dir/arm64/jit/jit_semantic_memory.cpp.o
+[127/145] Building CXX object darwin/cpu/CMakeFiles/uml_arm64_jit_executor.dir/arm64/jit/jit_semantic_sme.cpp.o
+[128/145] Building CXX object darwin/cpu/CMakeFiles/uml_arm64_jit_executor.dir/arm64/jit/jit_semantic_reservation.cpp.o
+[129/145] Building CXX object darwin/cpu/CMakeFiles/uml_arm64_gadget_engine.dir/arm64/gadgets/engine_adapter.cpp.o
+[130/145] Building CXX object darwin/cpu/CMakeFiles/uml_arm64_jit_engine.dir/arm64/jit/engine_adapter.cpp.o
+[131/145] Building CXX object darwin/cpu/jit_memory/CMakeFiles/uml_cpu_executable_memory.dir/executable_memory.cpp.o
+[132/145] Building CXX object darwin/cpu/CMakeFiles/uml_cpu_engine_factory.dir/engine_factory.cpp.o
+[133/145] Building CXX object darwin/cpu/CMakeFiles/uml_arm64_jit_test_support.dir/arm64/jit/jit_test_support.cpp.o
+[134/145] Building CXX object darwin/cpu/arm64/aot/CMakeFiles/uml_arm64_aot_runtime_diagnostics.dir/aot_cross_access.cpp.o
+[135/145] Building CXX object darwin/runtime/CMakeFiles/uml_static_runtime.dir/x86_gadget_runtime.cpp.o
+[136/145] Building CXX object darwin/runtime/CMakeFiles/uml_static_runtime.dir/x86_runtime_support.cpp.o
+[137/145] Building CXX object darwin/runtime/CMakeFiles/uml_static_runtime.dir/static_guest.cpp.o
+[138/145] Building CXX object darwin/runtime/CMakeFiles/uml_runtime_context.dir/native_kernel_layout.cpp.o
+[139/145] Linking CXX static library tests/unit/libuml_test_allocation_failure.a
+[140/145] Building CXX object darwin/runtime/CMakeFiles/uml_runtime_context.dir/context.cpp.o
+[141/145] Building CXX object darwin/cpu/CMakeFiles/uml_arm64_gadget_executor.dir/arm64/gadgets/executor.cpp.o
+[142/145] Building CXX object darwin/cpu/arm64/aot/CMakeFiles/uml_arm64_aot_runtime_diagnostics.dir/aot_runtime.cpp.o
+[143/145] Linking C shared library lib/UmlArm64Aot.framework/UmlArm64Aot; Code-signing UmlArm64Aot.framework
+ld: warning: atom '_uml_aot_blob' (/Users/runner/work/_temp/kernarium/.build/presets/macos-unit/darwin/cpu/arm64/aot/CMakeFiles/uml_arm64_aot_framework.dir/aot_blob.S.o) is larger than the max code size between branch island clusters, this may lead to unreachable branches
+/Users/runner/work/_temp/kernarium/.build/presets/macos-unit/lib/UmlArm64Aot.framework: replacing existing signature
+[144/145] Building CXX object tests/unit/arm64/CMakeFiles/uml_arm64_aot_differential_tests.dir/arm64_aot_differential_tests.cpp.o
+[145/145] Linking CXX executable tests/unit/arm64/uml_arm64_aot_differential_tests
+ld: warning: ignoring duplicate libraries: 'tests/libuml_static_mmu_test_support.a'
