@@ -22,60 +22,115 @@ permissions:
   contents: read
 
 jobs:
-  core-tests:
-    needs: [program, apple-chip, screens]   # one Mac at a time: with three, some were never given
-    if: ${{ !cancelled() }}
+  # The program, its screens and its rules. GitHub gives up a job that has waited fifteen minutes for a Mac with
+  # Xcode 27, so there are five tries: each begins only if the one before it never had its Mac.
+  iphone:
     runs-on: xcode-27
-    timeout-minutes: 45
-    steps:
-      - uses: actions/checkout@v5
-      - name: Prepare
-        run: python3 ios/build/prepare.py
-      - name: The project's own check of the texts
-        if: always()
-        run: python3 ios/build/report.py texts.log python3 ios/source/Andarium/scripts/localization.py check
-      - name: Test this version's own rules
-        if: always()
-        run: python3 ios/build/report.py rules.log swift test --package-path ios/source/Andarium/AndariumCore --filter 'RefreshRate|StartPreset|StartFolder|DisplayChoices|OwnPreset|StartCaution|PerformanceMeasurement|PreparedCode'
-      - name: Test the rest of the core
-        if: always()
-        run: python3 ios/build/report.py core.log swift test --package-path ios/source/Andarium/AndariumCore --skip SendFeedbackFilesTests
-      - name: Test the files of a report (it measures the memory in use, so nothing runs beside it)
-        if: always()
-        run: python3 ios/build/report.py files.log swift test --package-path ios/source/Andarium/AndariumCore --filter SendFeedbackFilesTests
-
-  program:
-    runs-on: xcode-27
-    timeout-minutes: 60
+    timeout-minutes: 170
     permissions:
-      contents: write           # for the last step alone
+      contents: write           # for the branch the program is left in
     steps:
       - uses: actions/checkout@v5
-      - name: Prepare
-        run: python3 ios/build/prepare.py
-      - name: Build
-        run: python3 ios/build/report.py build-steps.log sh ios/build/build.sh out
+      - run: sh ios/build/ci.sh
+        env:
+          TOKEN: ${{ github.token }}
       - uses: actions/upload-artifact@v5
         if: always()
         with:
-          name: orbe-program
-          path: out/
+          name: iphone
+          path: |
+            out/orbe-program.zip
+            out/build.log
+            screens.xcresult
           retention-days: 7
-      - name: Leave the program in the branch "program"
-        run: |
-          mkdir deposit && cp out/orbe-program.zip deposit/
-          cd deposit
-          shasum -a 256 orbe-program.zip > orbe-program.zip.sha256
-          printf '%s\n' "Compiled from commit $GITHUB_SHA of this repository, whose sources and licence (GPL-2.0-or-later) go with it." \
-            "It is one part of an app and cannot be installed by itself. Not Samsung software; no warranty." > README.md
-          git init -q -b program
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A && git commit -q -m "Program of $GITHUB_SHA"
-          git -c "http.extraheader=AUTHORIZATION: basic $(printf 'x-access-token:%s' "$TOKEN" | base64)" \
-            push -q --force "https://github.com/$GITHUB_REPOSITORY.git" program
+
+  iphone-2:
+    needs: iphone
+    if: ${{ !cancelled() && needs.iphone.result == 'cancelled' }}
+    runs-on: xcode-27
+    timeout-minutes: 170
+    permissions:
+      contents: write           # for the branch the program is left in
+    steps:
+      - uses: actions/checkout@v5
+      - run: sh ios/build/ci.sh
         env:
           TOKEN: ${{ github.token }}
+      - uses: actions/upload-artifact@v5
+        if: always()
+        with:
+          name: iphone-2
+          path: |
+            out/orbe-program.zip
+            out/build.log
+            screens.xcresult
+          retention-days: 7
+
+  iphone-3:
+    needs: iphone-2
+    if: ${{ !cancelled() && needs.iphone-2.result == 'cancelled' }}
+    runs-on: xcode-27
+    timeout-minutes: 170
+    permissions:
+      contents: write           # for the branch the program is left in
+    steps:
+      - uses: actions/checkout@v5
+      - run: sh ios/build/ci.sh
+        env:
+          TOKEN: ${{ github.token }}
+      - uses: actions/upload-artifact@v5
+        if: always()
+        with:
+          name: iphone-3
+          path: |
+            out/orbe-program.zip
+            out/build.log
+            screens.xcresult
+          retention-days: 7
+
+  iphone-4:
+    needs: iphone-3
+    if: ${{ !cancelled() && needs.iphone-3.result == 'cancelled' }}
+    runs-on: xcode-27
+    timeout-minutes: 170
+    permissions:
+      contents: write           # for the branch the program is left in
+    steps:
+      - uses: actions/checkout@v5
+      - run: sh ios/build/ci.sh
+        env:
+          TOKEN: ${{ github.token }}
+      - uses: actions/upload-artifact@v5
+        if: always()
+        with:
+          name: iphone-4
+          path: |
+            out/orbe-program.zip
+            out/build.log
+            screens.xcresult
+          retention-days: 7
+
+  iphone-5:
+    needs: iphone-4
+    if: ${{ !cancelled() && needs.iphone-4.result == 'cancelled' }}
+    runs-on: xcode-27
+    timeout-minutes: 170
+    permissions:
+      contents: write           # for the branch the program is left in
+    steps:
+      - uses: actions/checkout@v5
+      - run: sh ios/build/ci.sh
+        env:
+          TOKEN: ${{ github.token }}
+      - uses: actions/upload-artifact@v5
+        if: always()
+        with:
+          name: iphone-5
+          path: |
+            out/orbe-program.zip
+            out/build.log
+            screens.xcresult
+          retention-days: 7
 
   prepared-code:
     # Translates Android's files for the Apple chip, as units.sh does for the app, with the test's own two beside them.
@@ -110,10 +165,11 @@ jobs:
 
   apple-chip:
     # The translated code against the engine that interprets every instruction, on the Mac's own Apple chip.
-    needs: [program, prepared-code]
-    if: ${{ !cancelled() && needs.prepared-code.result == 'success' }}
-    runs-on: xcode-27
+    needs: prepared-code
+    runs-on: macos-26           # any Apple chip will do, and there are more of these
     timeout-minutes: 170
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_26.6.app/Contents/Developer
     permissions:
       contents: write           # for the last step alone
     steps:
@@ -140,28 +196,3 @@ jobs:
             push -q --force "https://github.com/$GITHUB_REPOSITORY.git" test-results
         env:
           TOKEN: ${{ github.token }}
-
-  screens:
-    # The Display sheet and Home in the Simulator, in the preview app that has no engine.
-    needs: [program, apple-chip]
-    if: ${{ !cancelled() }}
-    runs-on: xcode-27
-    timeout-minutes: 60
-    continue-on-error: true
-    steps:
-      - uses: actions/checkout@v5
-      - name: Prepare
-        run: python3 ios/build/prepare.py
-      - name: Test the Display sheet
-        run: |
-          DEVICE=$(xcrun simctl list devices available | grep -oE 'iPhone [0-9]+[^(]*' | head -1 | sed 's/ *$//')
-          python3 ios/build/report.py screens.log xcodebuild -project ios/source/Andarium/Andarium.xcodeproj -scheme AndariumPreview \
-            -destination "platform=iOS Simulator,name=$DEVICE" -derivedDataPath out/derived \
-            -resultBundlePath out/screens.xcresult \
-            -only-testing:AndariumPreviewUITests/DisplayUITests test
-      - uses: actions/upload-artifact@v5
-        if: always()
-        with:
-          name: screens
-          path: out/screens.xcresult
-          retention-days: 7

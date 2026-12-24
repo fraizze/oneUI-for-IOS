@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-2.0-or-later
-"""Runs a command, keeps its output in a log, and on failure shows the errors as GitHub annotations.
+"""Runs a command, keeps its output in a log, and shows the errors, or how many tests passed, as GitHub annotations.
 
     report.py LOG COMMAND [ARGUMENT...]
 """
@@ -26,4 +26,9 @@ if code:
         for i in range(0, min(len(text), 14000), 3500):
             chunk = text[i:i + 3500].replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
             print(f"::error title={title} {i // 3500 + 1}::{chunk}")
+else:
+    # How many tests that was, as an annotation too: it can be read without an account.
+    said = [l for l in lines if re.search(r"Test run with \d+ test|Executed \d+ tests?,", l)]
+    if said:
+        print("::notice::" + f"{log}: {said[-1].strip()}".replace("%", "%25"))
 sys.exit(1 if code else 0)
