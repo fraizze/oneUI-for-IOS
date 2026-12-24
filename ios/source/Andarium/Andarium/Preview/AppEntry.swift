@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
+// Modified for oneUI for iOS, 2026-12-24: "-preparedCode YES" shows Home's Prepared code, as a build that carries it does.
 
 import AndariumCore
 import Foundation
@@ -317,6 +318,7 @@ struct AppEntry {
         let freeze = !play
         // Home without JIT has no Performance section (`home-no-performance`).
         model.jitAvailable = screen != "home-no-performance"
+        model.translatedLibrariesAvailable = UserDefaults.standard.bool(forKey: "preparedCode")
         // The preview's image passes Android's media through only on the
         // screens of the Background section that say so: an image without the
         // media reader tool offers no Keep media playing
