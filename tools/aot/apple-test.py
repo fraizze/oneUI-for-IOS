@@ -46,10 +46,19 @@ def reduce_build(k: pathlib.Path, units: pathlib.Path):
     # The report's tables: 128 files, and this list has more.
     edit(k / "darwin/cpu/arm64/aot/aot_diagnostics.hpp", (
         "inline constexpr std::size_t library_slots = 128;", "inline constexpr std::size_t library_slots = 512;"))
-    # A check of the switch itself, which wants a short function that ends by itself: the first file of the whole set has
-    # one, a small file run alone may not.
-    edit(k / "tests/unit/arm64/arm64_aot_differential_tests.cpp", (
-        "\t\tif (!scenarios_done) {\n", "\t\tif (!scenarios_done && cfg.library < 0) {\n"))
+    # Each file is run by itself here, several at a time. What the test does once for the whole set, it does with the
+    # file it takes for its scenarios (libz.so).
+    one = "(cfg.library < 0 || static_cast<std::size_t>(cfg.library) == scenario_index)"
+    edit(k / "tests/unit/arm64/arm64_aot_differential_tests.cpp",
+         ("\t\tif (!scenarios_done) {\n", f"\t\tif (!scenarios_done && {one}) {{\n"),
+         ("\t\t    (cfg.library < 0 && !cfg.fixture_only && !cfg.words_only &&\n",
+          f"\t\t    ({one} && !cfg.fixture_only && !cfg.words_only &&\n"),
+         ("\tif (libraries.size() > 1 && cfg.library < 0 && !cfg.fixture_only) {\n",
+          f"\tif (libraries.size() > 1 && {one} && !cfg.fixture_only) {{\n"),
+         # A table of 16 KiB, which wants the largest file to fill half of it at most. Android's interface has 12546
+         # pages; the app's own table has 1 MiB. Rounded up, as another scenario of the same test does it.
+         ("\tconst std::size_t ring = aot_runtime::host_page_bytes;\n",
+          "\tconst std::size_t ring = (2 * big_pages + aot_runtime::host_page_bytes - 1) & ~(aot_runtime::host_page_bytes - 1);\n"))
     tests = k / "tests/unit/CMakeLists.txt"
     text = tests.read_text(encoding="utf-8")
     head = text[:text.index("add_subdirectory(arm64)")]
