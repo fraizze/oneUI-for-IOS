@@ -1594,9 +1594,9 @@ final class AppModel {
     var presetToKeep: StartPreset? { refreshRateDecidedByLaunch ? nil : pickedPreset }
     /// How large Android draws things from the next start, and which way up it
     /// starts. Kept for the install (`DisplayDensityPreference`,
-    /// `GuestOrientationPreference`).
+    /// `StartOrientationPreference`).
     var density = DisplayDensity.standard
-    var guestOrientation = GuestOrientation.auto
+    var guestOrientation = StartOrientation.auto
     /// The settings the person saved as their own profile; nil until they do.
     /// Kept for the install (`OwnPresetPreference`).
     var ownPreset: OwnPreset?

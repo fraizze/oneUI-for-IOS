@@ -53,7 +53,7 @@ public enum StartFolder {
     /// changes, so what the person sets inside Android stays until something
     /// else is picked here.
     public static func words(
-        preset: StartPreset?, rate: RefreshRate, orientation: GuestOrientation = .auto
+        preset: StartPreset?, rate: RefreshRate, orientation: StartOrientation = .auto
     ) -> [String] {
         var words: [String] = []
         if let preset { words.append("androidboot.orbe.profile=\(preset.rawValue)") }

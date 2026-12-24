@@ -21,7 +21,7 @@ enum DisplayWords {
     /// breaks after a dot, never inside a name.
     static func summary(
         layout: GuestDisplayLayout?, area: ScreenArea?, rate: RefreshRate?, density: DisplayDensity = .standard,
-        orientation: GuestOrientation = .auto
+        orientation: StartOrientation = .auto
     ) -> String {
         let names = names(area: area, rate: rate, density: density, orientation: orientation)
             .map { $0.replacingOccurrences(of: " ", with: "\u{00A0}") }
@@ -32,14 +32,14 @@ enum DisplayWords {
     /// What VoiceOver reads for the row.
     static func spokenSummary(
         layout: GuestDisplayLayout?, area: ScreenArea?, rate: RefreshRate?, density: DisplayDensity = .standard,
-        orientation: GuestOrientation = .auto
+        orientation: StartOrientation = .auto
     ) -> String {
         ([title] + [layout.map { ResolutionWords.spokenPixels($0) }].compactMap { $0 }
             + names(area: area, rate: rate, density: density, orientation: orientation)).joined(separator: ", ")
     }
 
     private static func names(
-        area: ScreenArea?, rate: RefreshRate?, density: DisplayDensity, orientation: GuestOrientation
+        area: ScreenArea?, rate: RefreshRate?, density: DisplayDensity, orientation: StartOrientation
     ) -> [String] {
         let all: [String?] = [
             area.map { ScreenAreaWords.name(of: $0) }, rate.map { RefreshRateWords.name(of: $0) },
@@ -188,7 +188,7 @@ enum DensityWords {
 enum OrientationWords {
     static let title = String(localized: "Screen orientation")
 
-    static func name(of orientation: GuestOrientation) -> String {
+    static func name(of orientation: StartOrientation) -> String {
         switch orientation {
         case .auto: String(localized: "Automatic")
         case .portrait: String(localized: "Portrait")
@@ -196,7 +196,7 @@ enum OrientationWords {
         }
     }
 
-    static func line(of orientation: GuestOrientation) -> String {
+    static func line(of orientation: StartOrientation) -> String {
         switch orientation {
         case .auto: String(localized: "Android turns with the device.")
         case .portrait: String(localized: "Android stays upright.")
@@ -231,7 +231,7 @@ struct DisplaySheet: View {
     @State private var rate: RefreshRate?
     /// The density and the orientation picked; nil until a row is.
     @State private var density: DisplayDensity?
-    @State private var orientation: GuestOrientation?
+    @State private var orientation: StartOrientation?
     @State private var detent = PresentationDetent.large
     /// VoiceOver has run with the sheet up.
     @State private var voiceOverRan = false
@@ -278,7 +278,7 @@ struct DisplaySheet: View {
     /// The display's shorter side as the ticked choices give it, which the densities on offer follow.
     private var shownShorterSide: Double? { shownPoints.map { Double(min($0.width, $0.height)) } }
     private var shownDensity: DisplayDensity { (density ?? model.density).shown(points: shownShorterSide) }
-    private var shownOrientation: GuestOrientation { orientation ?? model.guestOrientation }
+    private var shownOrientation: StartOrientation { orientation ?? model.guestOrientation }
     /// As for the rate: a stored density whose row is not drawn reads as the largest that is, and stays stored.
     private var densityChanged: Bool { shownDensity != model.density.shown(points: shownShorterSide) }
     private var orientationChanged: Bool { shownOrientation != model.guestOrientation }
@@ -295,7 +295,7 @@ struct DisplaySheet: View {
         let densities = DisplayDensity.choices(points: shownShorterSide)
         let height = Self.height(
             areas: areas.count, rates: rates.count, rateNote: saysScreenShowsSixty,
-            resolutions: model.resolutionChoices.count, others: densities.count + GuestOrientation.allCases.count)
+            resolutions: model.resolutionChoices.count, others: densities.count + StartOrientation.allCases.count)
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 8) {
@@ -539,7 +539,7 @@ struct DisplaySheet: View {
     }
 
     private func orientationRows() -> some View {
-        let choices = GuestOrientation.allCases
+        let choices = StartOrientation.allCases
         let chosen = shownOrientation
         return ForEach(choices, id: \.self) { choice in
             if choice != choices.first { Divider().padding(.leading, 54) }

@@ -20,7 +20,7 @@ diff --git a/Andarium/Andarium/Live/AppEntry.swift b/Andarium/Andarium/Live/AppE
 +        model.thirtyFramesOn = ThirtyFramesPreference().launch(automated: !refresh.keepsChanges)
 +        model.pickedPreset = StartPresetPreference().launch(automated: !refresh.keepsChanges)
 +        model.density = DisplayDensityPreference().launch(automated: !refresh.keepsChanges)
-+        model.guestOrientation = GuestOrientationPreference().launch(automated: !refresh.keepsChanges)
++        model.guestOrientation = StartOrientationPreference().launch(automated: !refresh.keepsChanges)
 +        model.ownPreset = OwnPresetPreference().launch(automated: !refresh.keepsChanges)
 +        model.preparedCodeOn = PreparedCodePreference().launch(automated: !refresh.keepsChanges)
 +        model.refreshRateDecidedByLaunch = !refresh.keepsChanges
@@ -155,7 +155,7 @@ diff --git a/Andarium/Andarium/Live/PreferenceKeeper.swift b/Andarium/Andarium/L
 +            // Only what differs from what is read is written, as for the keys above.
 +            let density = DisplayDensityPreference(defaults: defaults)
 +            if density.density != model.density { density.keep(model.density) }
-+            let orientation = GuestOrientationPreference(defaults: defaults)
++            let orientation = StartOrientationPreference(defaults: defaults)
 +            if orientation.orientation != model.guestOrientation { orientation.keep(model.guestOrientation) }
 +            let own = OwnPresetPreference(defaults: defaults)
 +            if own.preset != model.ownPreset { own.keep(model.ownPreset) }
@@ -254,7 +254,7 @@ diff --git a/Andarium/Andarium/Shared/DisplaySheet.swift b/Andarium/Andarium/Sha
 -        let parts = [layout.map { ResolutionWords.pixels($0) }, name, rate].compactMap { $0 }
 +    static func summary(
 +        layout: GuestDisplayLayout?, area: ScreenArea?, rate: RefreshRate?, density: DisplayDensity = .standard,
-+        orientation: GuestOrientation = .auto
++        orientation: StartOrientation = .auto
 +    ) -> String {
 +        let names = names(area: area, rate: rate, density: density, orientation: orientation)
 +            .map { $0.replacingOccurrences(of: " ", with: "\u{00A0}") }
@@ -269,14 +269,14 @@ diff --git a/Andarium/Andarium/Shared/DisplaySheet.swift b/Andarium/Andarium/Sha
 -            highRefresh ? HighRefreshWords.title : nil,
 +    static func spokenSummary(
 +        layout: GuestDisplayLayout?, area: ScreenArea?, rate: RefreshRate?, density: DisplayDensity = .standard,
-+        orientation: GuestOrientation = .auto
++        orientation: StartOrientation = .auto
 +    ) -> String {
 +        ([title] + [layout.map { ResolutionWords.spokenPixels($0) }].compactMap { $0 }
 +            + names(area: area, rate: rate, density: density, orientation: orientation)).joined(separator: ", ")
 +    }
 +
 +    private static func names(
-+        area: ScreenArea?, rate: RefreshRate?, density: DisplayDensity, orientation: GuestOrientation
++        area: ScreenArea?, rate: RefreshRate?, density: DisplayDensity, orientation: StartOrientation
 +    ) -> [String] {
 +        let all: [String?] = [
 +            area.map { ScreenAreaWords.name(of: $0) }, rate.map { RefreshRateWords.name(of: $0) },
@@ -400,7 +400,7 @@ diff --git a/Andarium/Andarium/Shared/DisplaySheet.swift b/Andarium/Andarium/Sha
 +enum OrientationWords {
 +    static let title = String(localized: "Screen orientation")
 +
-+    static func name(of orientation: GuestOrientation) -> String {
++    static func name(of orientation: StartOrientation) -> String {
 +        switch orientation {
 +        case .auto: String(localized: "Automatic")
 +        case .portrait: String(localized: "Portrait")
@@ -408,7 +408,7 @@ diff --git a/Andarium/Andarium/Shared/DisplaySheet.swift b/Andarium/Andarium/Sha
 +        }
 +    }
 +
-+    static func line(of orientation: GuestOrientation) -> String {
++    static func line(of orientation: StartOrientation) -> String {
 +        switch orientation {
 +        case .auto: String(localized: "Android turns with the device.")
 +        case .portrait: String(localized: "Android stays upright.")
@@ -440,7 +440,7 @@ diff --git a/Andarium/Andarium/Shared/DisplaySheet.swift b/Andarium/Andarium/Sha
 +    @State private var rate: RefreshRate?
 +    /// The density and the orientation picked; nil until a row is.
 +    @State private var density: DisplayDensity?
-+    @State private var orientation: GuestOrientation?
++    @State private var orientation: StartOrientation?
      @State private var detent = PresentationDetent.large
      /// VoiceOver has run with the sheet up.
      @State private var voiceOverRan = false
@@ -483,7 +483,7 @@ diff --git a/Andarium/Andarium/Shared/DisplaySheet.swift b/Andarium/Andarium/Sha
 +    /// The display's shorter side as the ticked choices give it, which the densities on offer follow.
 +    private var shownShorterSide: Double? { shownPoints.map { Double(min($0.width, $0.height)) } }
 +    private var shownDensity: DisplayDensity { (density ?? model.density).shown(points: shownShorterSide) }
-+    private var shownOrientation: GuestOrientation { orientation ?? model.guestOrientation }
++    private var shownOrientation: StartOrientation { orientation ?? model.guestOrientation }
 +    /// As for the rate: a stored density whose row is not drawn reads as the largest that is, and stays stored.
 +    private var densityChanged: Bool { shownDensity != model.density.shown(points: shownShorterSide) }
 +    private var orientationChanged: Bool { shownOrientation != model.guestOrientation }
@@ -501,7 +501,7 @@ diff --git a/Andarium/Andarium/Shared/DisplaySheet.swift b/Andarium/Andarium/Sha
          let height = Self.height(
 -            areas: areas.count, resolutions: model.resolutionChoices.count, highRefresh: highRefreshOffered)
 +            areas: areas.count, rates: rates.count, rateNote: saysScreenShowsSixty,
-+            resolutions: model.resolutionChoices.count, others: densities.count + GuestOrientation.allCases.count)
++            resolutions: model.resolutionChoices.count, others: densities.count + StartOrientation.allCases.count)
          NavigationStack {
              ScrollView {
                  VStack(alignment: .leading, spacing: 8) {
@@ -655,7 +655,7 @@ diff --git a/Andarium/Andarium/Shared/DisplaySheet.swift b/Andarium/Andarium/Sha
 +    }
 +
 +    private func orientationRows() -> some View {
-+        let choices = GuestOrientation.allCases
++        let choices = StartOrientation.allCases
 +        let chosen = shownOrientation
 +        return ForEach(choices, id: \.self) { choice in
 +            if choice != choices.first { Divider().padding(.leading, 54) }
@@ -857,9 +857,9 @@ diff --git a/Andarium/Andarium/Shared/Model.swift b/Andarium/Andarium/Shared/Mod
 +    var presetToKeep: StartPreset? { refreshRateDecidedByLaunch ? nil : pickedPreset }
 +    /// How large Android draws things from the next start, and which way up it
 +    /// starts. Kept for the install (`DisplayDensityPreference`,
-+    /// `GuestOrientationPreference`).
++    /// `StartOrientationPreference`).
 +    var density = DisplayDensity.standard
-+    var guestOrientation = GuestOrientation.auto
++    var guestOrientation = StartOrientation.auto
 +    /// The settings the person saved as their own profile; nil until they do.
 +    /// Kept for the install (`OwnPresetPreference`).
 +    var ownPreset: OwnPreset?
@@ -1773,52 +1773,6 @@ diff --git a/Andarium/AndariumCore/Sources/AndariumCore/DisplayDensity.swift b/A
 +    /// person's own, the standard one on a harness's, which keeps nothing.
 +    public func launch(automated: Bool) -> DisplayDensity { automated ? .standard : density }
 +}
-diff --git a/Andarium/AndariumCore/Sources/AndariumCore/GuestOrientation.swift b/Andarium/AndariumCore/Sources/AndariumCore/GuestOrientation.swift
---- a/Andarium/AndariumCore/Sources/AndariumCore/GuestOrientation.swift
-+++ b/Andarium/AndariumCore/Sources/AndariumCore/GuestOrientation.swift
-@@ -0,0 +1,42 @@
-+// SPDX-License-Identifier: GPL-2.0-or-later
-+//
-+// Added for oneUI for iOS (2026-12-23); not part of Andarium.
-+
-+import Foundation
-+
-+/// The Display sheet's "Orientation": which way up Android starts. The engine
-+/// tells Android how the iPhone is held; what Android does with it is its own
-+/// setting, which the image this application carries sets from the start's
-+/// words (`StartFolder`) at every start. The person can still turn on
-+/// Auto-rotate inside Android, and has it until the next start.
-+public enum GuestOrientation: String, CaseIterable, Equatable, Sendable {
-+    /// Android turns with the device.
-+    case auto
-+    case portrait
-+    case landscape
-+}
-+
-+/// The orientation the person chose; automatic until they do.
-+public struct GuestOrientationPreference {
-+    /// The stored value's key in the defaults database: a string, the raw
-+    /// value of a `GuestOrientation`.
-+    public static let key = "orbe.orientation"
-+
-+    private let defaults: UserDefaults
-+
-+    public init(defaults: UserDefaults = .standard) {
-+        self.defaults = defaults
-+    }
-+
-+    public var orientation: GuestOrientation {
-+        defaults.string(forKey: Self.key).flatMap(GuestOrientation.init(rawValue:)) ?? .auto
-+    }
-+
-+    public func keep(_ orientation: GuestOrientation) {
-+        defaults.set(orientation.rawValue, forKey: Self.key)
-+    }
-+
-+    /// The value a launch begins with: the kept one on a launch of the
-+    /// person's own, automatic on a harness's, which keeps nothing.
-+    public func launch(automated: Bool) -> GuestOrientation { automated ? .auto : orientation }
-+}
 diff --git a/Andarium/AndariumCore/Sources/AndariumCore/OwnPreset.swift b/Andarium/AndariumCore/Sources/AndariumCore/OwnPreset.swift
 --- a/Andarium/AndariumCore/Sources/AndariumCore/OwnPreset.swift
 +++ b/Andarium/AndariumCore/Sources/AndariumCore/OwnPreset.swift
@@ -1839,11 +1793,11 @@ diff --git a/Andarium/AndariumCore/Sources/AndariumCore/OwnPreset.swift b/Andari
 +    public var scale: GuestDisplayScale
 +    public var rate: RefreshRate
 +    public var density: DisplayDensity
-+    public var orientation: GuestOrientation
++    public var orientation: StartOrientation
 +
 +    public init(
 +        cores: Int, memoryMiB: Int, scale: GuestDisplayScale, rate: RefreshRate, density: DisplayDensity,
-+        orientation: GuestOrientation
++        orientation: StartOrientation
 +    ) {
 +        self.cores = cores
 +        self.memoryMiB = memoryMiB
@@ -1877,7 +1831,7 @@ diff --git a/Andarium/AndariumCore/Sources/AndariumCore/OwnPreset.swift b/Andari
 +        rate = (try? values.decode(Int.self, forKey: .rate)).flatMap(RefreshRate.init(rawValue:)) ?? .standard
 +        density = (try? values.decode(String.self, forKey: .density)).flatMap(DisplayDensity.init(rawValue:)) ?? .standard
 +        orientation = (try? values.decode(String.self, forKey: .orientation))
-+            .flatMap(GuestOrientation.init(rawValue:)) ?? .auto
++            .flatMap(StartOrientation.init(rawValue:)) ?? .auto
 +    }
 +
 +    public func encode(to encoder: any Encoder) throws {
@@ -2386,7 +2340,7 @@ diff --git a/Andarium/AndariumCore/Sources/AndariumCore/StartFolder.swift b/Anda
 +    /// changes, so what the person sets inside Android stays until something
 +    /// else is picked here.
 +    public static func words(
-+        preset: StartPreset?, rate: RefreshRate, orientation: GuestOrientation = .auto
++        preset: StartPreset?, rate: RefreshRate, orientation: StartOrientation = .auto
 +    ) -> [String] {
 +        var words: [String] = []
 +        if let preset { words.append("androidboot.orbe.profile=\(preset.rawValue)") }
@@ -2462,6 +2416,52 @@ diff --git a/Andarium/AndariumCore/Sources/AndariumCore/StartFolder.swift b/Anda
 +        }
 +        return folder
 +    }
++}
+diff --git a/Andarium/AndariumCore/Sources/AndariumCore/StartOrientation.swift b/Andarium/AndariumCore/Sources/AndariumCore/StartOrientation.swift
+--- a/Andarium/AndariumCore/Sources/AndariumCore/StartOrientation.swift
++++ b/Andarium/AndariumCore/Sources/AndariumCore/StartOrientation.swift
+@@ -0,0 +1,42 @@
++// SPDX-License-Identifier: GPL-2.0-or-later
++//
++// Added for oneUI for iOS (2026-12-23); not part of Andarium.
++
++import Foundation
++
++/// The Display sheet's "Orientation": which way up Android starts. The engine
++/// tells Android how the iPhone is held; what Android does with it is its own
++/// setting, which the image this application carries sets from the start's
++/// words (`StartFolder`) at every start. The person can still turn on
++/// Auto-rotate inside Android, and has it until the next start.
++public enum StartOrientation: String, CaseIterable, Equatable, Sendable {
++    /// Android turns with the device.
++    case auto
++    case portrait
++    case landscape
++}
++
++/// The orientation the person chose; automatic until they do.
++public struct StartOrientationPreference {
++    /// The stored value's key in the defaults database: a string, the raw
++    /// value of a `StartOrientation`.
++    public static let key = "orbe.orientation"
++
++    private let defaults: UserDefaults
++
++    public init(defaults: UserDefaults = .standard) {
++        self.defaults = defaults
++    }
++
++    public var orientation: StartOrientation {
++        defaults.string(forKey: Self.key).flatMap(StartOrientation.init(rawValue:)) ?? .auto
++    }
++
++    public func keep(_ orientation: StartOrientation) {
++        defaults.set(orientation.rawValue, forKey: Self.key)
++    }
++
++    /// The value a launch begins with: the kept one on a launch of the
++    /// person's own, automatic on a harness's, which keeps nothing.
++    public func launch(automated: Bool) -> StartOrientation { automated ? .auto : orientation }
 +}
 diff --git a/Andarium/AndariumCore/Sources/AndariumCore/StartPreset.swift b/Andarium/AndariumCore/Sources/AndariumCore/StartPreset.swift
 --- a/Andarium/AndariumCore/Sources/AndariumCore/StartPreset.swift
@@ -2715,12 +2715,12 @@ diff --git a/Andarium/AndariumCore/Tests/AndariumCoreTests/DisplayChoicesTests.s
 +
 +    @Test func theOrientationIsKeptAndAHarnessLaunchHasTheAutomaticOne() throws {
 +        try withDefaults { defaults in
-+            let kept = GuestOrientationPreference(defaults: defaults)
++            let kept = StartOrientationPreference(defaults: defaults)
 +            #expect(kept.orientation == .auto, "nothing chosen")
 +            kept.keep(.landscape)
 +            #expect(kept.orientation == .landscape && kept.launch(automated: false) == .landscape)
 +            #expect(kept.launch(automated: true) == .auto)
-+            defaults.set("sideways", forKey: GuestOrientationPreference.key)
++            defaults.set("sideways", forKey: StartOrientationPreference.key)
 +            #expect(kept.orientation == .auto)
 +        }
 +    }
@@ -2731,7 +2731,7 @@ diff --git a/Andarium/AndariumCore/Tests/AndariumCoreTests/DisplayChoicesTests.s
 +        #expect(StartFolder.words(preset: .eco, rate: .thirty, orientation: .landscape) == [
 +            "androidboot.orbe.profile=eco", "androidboot.orbe.refresh=30", "androidboot.orbe.orientation=landscape",
 +        ])
-+        for orientation in GuestOrientation.allCases {
++        for orientation in StartOrientation.allCases {
 +            #expect(StartFolder.words(preset: .eco, rate: .sixty, orientation: orientation).allSatisfy(StartFolder.isAdmitted))
 +        }
 +    }
@@ -2801,7 +2801,7 @@ diff --git a/Andarium/AndariumCore/Tests/AndariumCoreTests/OwnPresetTests.swift 
 +            #expect(kept.preset == nil)
 +            for rate in RefreshRate.allCases {
 +                for density in DisplayDensity.allCases {
-+                    for orientation in GuestOrientation.allCases {
++                    for orientation in StartOrientation.allCases {
 +                        let profile = OwnPreset(
 +                            cores: 5, memoryMiB: 2304, scale: scale, rate: rate, density: density,
 +                            orientation: orientation)
@@ -4671,7 +4671,7 @@ diff --git a/Andarium/AndariumTests/PresetSectionTests.swift b/Andarium/Andarium
 +        model.saveOwnPreset()
 +        await (try #require(keeper.pending, "nothing was queued")).value
 +        #expect(DisplayDensityPreference(defaults: defaults).density == .small)
-+        #expect(GuestOrientationPreference(defaults: defaults).orientation == .portrait)
++        #expect(StartOrientationPreference(defaults: defaults).orientation == .portrait)
 +        #expect(OwnPresetPreference(defaults: defaults).preset == model.ownPreset)
 +
 +        model.refreshRateDecidedByLaunch = true

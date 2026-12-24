@@ -61,12 +61,12 @@ struct DisplayChoicesTests {
 
     @Test func theOrientationIsKeptAndAHarnessLaunchHasTheAutomaticOne() throws {
         try withDefaults { defaults in
-            let kept = GuestOrientationPreference(defaults: defaults)
+            let kept = StartOrientationPreference(defaults: defaults)
             #expect(kept.orientation == .auto, "nothing chosen")
             kept.keep(.landscape)
             #expect(kept.orientation == .landscape && kept.launch(automated: false) == .landscape)
             #expect(kept.launch(automated: true) == .auto)
-            defaults.set("sideways", forKey: GuestOrientationPreference.key)
+            defaults.set("sideways", forKey: StartOrientationPreference.key)
             #expect(kept.orientation == .auto)
         }
     }
@@ -77,7 +77,7 @@ struct DisplayChoicesTests {
         #expect(StartFolder.words(preset: .eco, rate: .thirty, orientation: .landscape) == [
             "androidboot.orbe.profile=eco", "androidboot.orbe.refresh=30", "androidboot.orbe.orientation=landscape",
         ])
-        for orientation in GuestOrientation.allCases {
+        for orientation in StartOrientation.allCases {
             #expect(StartFolder.words(preset: .eco, rate: .sixty, orientation: orientation).allSatisfy(StartFolder.isAdmitted))
         }
     }

@@ -14,11 +14,11 @@ public struct OwnPreset: Codable, Equatable, Sendable {
     public var scale: GuestDisplayScale
     public var rate: RefreshRate
     public var density: DisplayDensity
-    public var orientation: GuestOrientation
+    public var orientation: StartOrientation
 
     public init(
         cores: Int, memoryMiB: Int, scale: GuestDisplayScale, rate: RefreshRate, density: DisplayDensity,
-        orientation: GuestOrientation
+        orientation: StartOrientation
     ) {
         self.cores = cores
         self.memoryMiB = memoryMiB
@@ -52,7 +52,7 @@ public struct OwnPreset: Codable, Equatable, Sendable {
         rate = (try? values.decode(Int.self, forKey: .rate)).flatMap(RefreshRate.init(rawValue:)) ?? .standard
         density = (try? values.decode(String.self, forKey: .density)).flatMap(DisplayDensity.init(rawValue:)) ?? .standard
         orientation = (try? values.decode(String.self, forKey: .orientation))
-            .flatMap(GuestOrientation.init(rawValue:)) ?? .auto
+            .flatMap(StartOrientation.init(rawValue:)) ?? .auto
     }
 
     public func encode(to encoder: any Encoder) throws {

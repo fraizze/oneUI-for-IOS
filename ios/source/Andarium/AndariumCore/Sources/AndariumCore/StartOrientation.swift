@@ -9,7 +9,7 @@ import Foundation
 /// setting, which the image this application carries sets from the start's
 /// words (`StartFolder`) at every start. The person can still turn on
 /// Auto-rotate inside Android, and has it until the next start.
-public enum GuestOrientation: String, CaseIterable, Equatable, Sendable {
+public enum StartOrientation: String, CaseIterable, Equatable, Sendable {
     /// Android turns with the device.
     case auto
     case portrait
@@ -17,9 +17,9 @@ public enum GuestOrientation: String, CaseIterable, Equatable, Sendable {
 }
 
 /// The orientation the person chose; automatic until they do.
-public struct GuestOrientationPreference {
+public struct StartOrientationPreference {
     /// The stored value's key in the defaults database: a string, the raw
-    /// value of a `GuestOrientation`.
+    /// value of a `StartOrientation`.
     public static let key = "orbe.orientation"
 
     private let defaults: UserDefaults
@@ -28,15 +28,15 @@ public struct GuestOrientationPreference {
         self.defaults = defaults
     }
 
-    public var orientation: GuestOrientation {
-        defaults.string(forKey: Self.key).flatMap(GuestOrientation.init(rawValue:)) ?? .auto
+    public var orientation: StartOrientation {
+        defaults.string(forKey: Self.key).flatMap(StartOrientation.init(rawValue:)) ?? .auto
     }
 
-    public func keep(_ orientation: GuestOrientation) {
+    public func keep(_ orientation: StartOrientation) {
         defaults.set(orientation.rawValue, forKey: Self.key)
     }
 
     /// The value a launch begins with: the kept one on a launch of the
     /// person's own, automatic on a harness's, which keeps nothing.
-    public func launch(automated: Bool) -> GuestOrientation { automated ? .auto : orientation }
+    public func launch(automated: Bool) -> StartOrientation { automated ? .auto : orientation }
 }

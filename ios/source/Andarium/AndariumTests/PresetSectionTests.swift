@@ -131,7 +131,7 @@ struct PresetSectionTests {
         model.saveOwnPreset()
         await (try #require(keeper.pending, "nothing was queued")).value
         #expect(DisplayDensityPreference(defaults: defaults).density == .small)
-        #expect(GuestOrientationPreference(defaults: defaults).orientation == .portrait)
+        #expect(StartOrientationPreference(defaults: defaults).orientation == .portrait)
         #expect(OwnPresetPreference(defaults: defaults).preset == model.ownPreset)
 
         model.refreshRateDecidedByLaunch = true

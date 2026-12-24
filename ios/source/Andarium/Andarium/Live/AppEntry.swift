@@ -362,7 +362,7 @@ struct AppEntry {
         model.thirtyFramesOn = ThirtyFramesPreference().launch(automated: !refresh.keepsChanges)
         model.pickedPreset = StartPresetPreference().launch(automated: !refresh.keepsChanges)
         model.density = DisplayDensityPreference().launch(automated: !refresh.keepsChanges)
-        model.guestOrientation = GuestOrientationPreference().launch(automated: !refresh.keepsChanges)
+        model.guestOrientation = StartOrientationPreference().launch(automated: !refresh.keepsChanges)
         model.ownPreset = OwnPresetPreference().launch(automated: !refresh.keepsChanges)
         model.preparedCodeOn = PreparedCodePreference().launch(automated: !refresh.keepsChanges)
         model.refreshRateDecidedByLaunch = !refresh.keepsChanges

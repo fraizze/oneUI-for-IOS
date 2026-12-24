@@ -46,7 +46,7 @@ final class PreferenceKeeper {
             // Only what differs from what is read is written, as for the keys above.
             let density = DisplayDensityPreference(defaults: defaults)
             if density.density != model.density { density.keep(model.density) }
-            let orientation = GuestOrientationPreference(defaults: defaults)
+            let orientation = StartOrientationPreference(defaults: defaults)
             if orientation.orientation != model.guestOrientation { orientation.keep(model.guestOrientation) }
             let own = OwnPresetPreference(defaults: defaults)
             if own.preset != model.ownPreset { own.keep(model.ownPreset) }

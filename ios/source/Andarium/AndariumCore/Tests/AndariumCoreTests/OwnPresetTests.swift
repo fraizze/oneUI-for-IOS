@@ -32,7 +32,7 @@ struct OwnPresetTests {
             #expect(kept.preset == nil)
             for rate in RefreshRate.allCases {
                 for density in DisplayDensity.allCases {
-                    for orientation in GuestOrientation.allCases {
+                    for orientation in StartOrientation.allCases {
                         let profile = OwnPreset(
                             cores: 5, memoryMiB: 2304, scale: scale, rate: rate, density: density,
                             orientation: orientation)
