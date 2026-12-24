@@ -192,6 +192,20 @@ jobs:
         env:
           TOKEN: ${{ github.token }}
 
+  check:
+    # What can be checked without Xcode 27, on the Macs GitHub has more of.
+    runs-on: macos-26
+    timeout-minutes: 60
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_26.6.app/Contents/Developer
+    permissions:
+      contents: write           # for the branch the results are left in
+    steps:
+      - uses: actions/checkout@v5
+      - run: sh ios/build/check.sh
+        env:
+          TOKEN: ${{ github.token }}
+
   prepared-code:
     # Translates Android's files for the Apple chip, as units.sh does for the app, with the test's own two beside them.
     # "[program only]" in the message of a push leaves this and the next job out, when only the iPhone program changed.
