@@ -1,0 +1,31 @@
+...
+Andarium/Andarium/Live/BackgroundMedia.swift:519:36: error: type 'AVAudioSession' has no member 'didBecomeInactiveNotification'
+Andarium/Andarium/Live/BackgroundMedia.swift:520:112: error: 'DeactivationContext' is not a member type of class 'AVFAudio.AVAudioSession'
+Andarium/Andarium/Live/BackgroundMedia.swift:520:69: error: type 'AVAudioSession' has no member 'deactivationContextKey'
+Andarium/Andarium/Live/BackgroundMedia.swift:523:36: error: type 'AVAudioSession' has no member 'resumptionRecommendationNotification'
+Andarium/Andarium/Live/BackgroundMedia.swift:524:110: error: 'ResumptionContext' is not a member type of class 'AVFAudio.AVAudioSession'
+Andarium/Andarium/Live/BackgroundMedia.swift:524:69: error: type 'AVAudioSession' has no member 'resumptionContextKey'
+Andarium/Andarium/Live/MotionSensors.swift:282:69: error: type 'CMMotionManager' has no member 'authorizationStatus'
+Andarium/Andarium/Live/SpeechPCM.swift:104:24: error: value of type 'AVAudioEngine' has no member 'connectNode'
+Andarium/Andarium/Live/SpeechPCM.swift:105:24: error: value of type 'AVAudioEngine' has no member 'connectNode'
+Andarium/Andarium/Live/SpeechPCM.swift:107:24: error: value of type 'AVAudioPlayerNode' has no member 'playAudio'
+Andarium/Andarium/Shared/AndroidAppIntents.swift:118:28: error: cannot find type 'IndexedEntityQuery' in scope
+Andarium/Andarium/Shared/AndroidAppIntents.swift:123:84: error: cannot find type 'CSSearchableIndexDescription' in scope
+Andarium/Andarium/Shared/AndroidAppIntents.swift:127:47: error: cannot find type 'CSSearchableIndexDescription' in scope
+Andarium/Andarium/Shared/FoldSceneReader.swift:37:27: error: cannot find 'UIHingeInteraction' in scope
+Andarium/Andarium/Shared/FoldSceneReader.swift:37:60: error: cannot infer type of closure parameter '_' without a type annotation
+Andarium/Andarium/Shared/FoldSceneReader.swift:37:63: error: cannot infer type of closure parameter 'update' without a type annotation
+Andarium/Andarium/Shared/FoldSceneReader.swift:49:44: error: cannot find type 'UIHinge' in scope
+Andarium/Andarium/Shared/FoldSceneReader.swift:69:29: error: value of type 'UIView' has no member 'reservedRegions'
+Andarium/Andarium/Shared/FoldSceneReader.swift:69:52: error: cannot infer contextual base in reference to member 'division'
+Andarium/Andarium/Shared/FoldSceneReader.swift:69:72: error: cannot infer contextual base in reference to member 'includeInactive'
+Andarium/Andarium/Shared/FoldSceneReader.swift:71:31: error: value of type 'UIView' has no member 'reservedRegions'
+Andarium/Andarium/Shared/FoldSceneReader.swift:71:54: error: cannot infer contextual base in reference to member 'occlusion'
+Andarium/Andarium/Shared/FoldSceneReader.swift:71:69: error: cannot infer key path type from context; consider explicitly specifying a root type
+Andarium/Andarium/Shared/ScreenSceneReader.swift:54:31: error: value of type 'UIView' has no member 'reservedRegions'
+Andarium/Andarium/Shared/ScreenSceneReader.swift:54:54: error: cannot infer contextual base in reference to member 'occlusion'
+Andarium/Andarium/Shared/ScreenSceneReader.swift:54:69: error: cannot infer key path type from context; consider explicitly specifying a root type
+Andarium/Andarium/Shared/SystemCameraSource.swift:92:19: error: binary operator '+=' cannot be applied to operands of type '[AVCaptureDevice.DeviceType]' and 'Array<AVCaptureDevice.DeviceType>.Stride'
+GuestHost/Sources/GuestPictureInPicture.swift:124:55: error: 'Receiver' is not a member type of class 'AVFoundation.AVSampleBufferVideoRenderer'
+GuestHost/Sources/GuestPictureInPicture.swift:129:33: error: value of type 'AVSampleBufferRenderSynchronizer' has no member 'sampleBufferReceiver'
+GuestHost/UI/JitDisplayFrame.swift:23:30: error: value of type 'UIWindowScene' has no member 'displayLink'

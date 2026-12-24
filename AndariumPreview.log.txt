@@ -1,0 +1,77 @@
+/Users/runner/work/oneUI-for-IOS/oneUI-for-IOS/ios/source/Andarium/Andarium/Shared/SystemCameraSource.swift:92:19: error: binary operator '+=' cannot be applied to operands of type '[AVCaptureDevice.DeviceType]' and 'Array<AVCaptureDevice.DeviceType>.Stride'
+    |                   `- error: binary operator '+=' cannot be applied to operands of type '[AVCaptureDevice.DeviceType]' and 'Array<AVCaptureDevice.DeviceType>.Stride'
+/Users/runner/work/oneUI-for-IOS/oneUI-for-IOS/ios/source/Andarium/Andarium/Shared/AndroidAppIntents.swift:118:28: error: cannot find type 'IndexedEntityQuery' in scope
+    |                            `- error: cannot find type 'IndexedEntityQuery' in scope
+/Users/runner/work/oneUI-for-IOS/oneUI-for-IOS/ios/source/Andarium/Andarium/Shared/AndroidAppIntents.swift:123:84: error: cannot find type 'CSSearchableIndexDescription' in scope
+    |                                                                                    `- error: cannot find type 'CSSearchableIndexDescription' in scope
+/Users/runner/work/oneUI-for-IOS/oneUI-for-IOS/ios/source/Andarium/Andarium/Shared/AndroidAppIntents.swift:127:47: error: cannot find type 'CSSearchableIndexDescription' in scope
+    |                                               `- error: cannot find type 'CSSearchableIndexDescription' in scope
+/Users/runner/work/oneUI-for-IOS/oneUI-for-IOS/ios/source/Andarium/Andarium/Shared/ScreenSceneReader.swift:54:31: error: value of type 'UIView' has no member 'reservedRegions'
+   |                               `- error: value of type 'UIView' has no member 'reservedRegions'
+/Users/runner/work/oneUI-for-IOS/oneUI-for-IOS/ios/source/Andarium/Andarium/Shared/ScreenSceneReader.swift:54:54: error: cannot infer contextual base in reference to member 'occlusion'
+   |                                                      `- error: cannot infer contextual base in reference to member 'occlusion'
+/Users/runner/work/oneUI-for-IOS/oneUI-for-IOS/ios/source/Andarium/Andarium/Shared/ScreenSceneReader.swift:54:69: error: cannot infer key path type from context; consider explicitly specifying a root type
+   |                                                                     `- error: cannot infer key path type from context; consider explicitly specifying a root type
+/Users/runner/work/oneUI-for-IOS/oneUI-for-IOS/ios/source/Andarium/Andarium/Shared/FoldSceneReader.swift:49:44: error: cannot find type 'UIHinge' in scope
+   |                                            `- error: cannot find type 'UIHinge' in scope
+/Users/runner/work/oneUI-for-IOS/oneUI-for-IOS/ios/source/Andarium/Andarium/Shared/FoldSceneReader.swift:37:27: error: cannot find 'UIHingeInteraction' in scope
+   |                           `- error: cannot find 'UIHingeInteraction' in scope
+/Users/runner/work/oneUI-for-IOS/oneUI-for-IOS/ios/source/Andarium/Andarium/Shared/FoldSceneReader.swift:37:60: error: cannot infer type of closure parameter '_' without a type annotation
+   |                                                            `- error: cannot infer type of closure parameter '_' without a type annotation
+/Users/runner/work/oneUI-for-IOS/oneUI-for-IOS/ios/source/Andarium/Andarium/Shared/FoldSceneReader.swift:37:63: error: cannot infer type of closure parameter 'update' without a type annotation
+   |                                                               `- error: cannot infer type of closure parameter 'update' without a type annotation
+/Users/runner/work/oneUI-for-IOS/oneUI-for-IOS/ios/source/Andarium/Andarium/Shared/FoldSceneReader.swift:69:29: error: value of type 'UIView' has no member 'reservedRegions'
+   |                             `- error: value of type 'UIView' has no member 'reservedRegions'
+/Users/runner/work/oneUI-for-IOS/oneUI-for-IOS/ios/source/Andarium/Andarium/Shared/FoldSceneReader.swift:69:52: error: cannot infer contextual base in reference to member 'division'
+   |                                                    `- error: cannot infer contextual base in reference to member 'division'
+/Users/runner/work/oneUI-for-IOS/oneUI-for-IOS/ios/source/Andarium/Andarium/Shared/FoldSceneReader.swift:69:72: error: cannot infer contextual base in reference to member 'includeInactive'
+   |                                                                        `- error: cannot infer contextual base in reference to member 'includeInactive'
+/Users/runner/work/oneUI-for-IOS/oneUI-for-IOS/ios/source/Andarium/Andarium/Shared/FoldSceneReader.swift:71:31: error: value of type 'UIView' has no member 'reservedRegions'
+   |                               `- error: value of type 'UIView' has no member 'reservedRegions'
+/Users/runner/work/oneUI-for-IOS/oneUI-for-IOS/ios/source/Andarium/Andarium/Shared/FoldSceneReader.swift:71:54: error: cannot infer contextual base in reference to member 'occlusion'
+   |                                                      `- error: cannot infer contextual base in reference to member 'occlusion'
+/Users/runner/work/oneUI-for-IOS/oneUI-for-IOS/ios/source/Andarium/Andarium/Shared/FoldSceneReader.swift:71:69: error: cannot infer key path type from context; consider explicitly specifying a root type
+   |                                                                     `- error: cannot infer key path type from context; consider explicitly specifying a root type
+/Users/runner/work/oneUI-for-IOS/oneUI-for-IOS/ios/source/GuestHost/UI/JitDisplayFrame.swift:23:30: error: value of type 'UIWindowScene' has no member 'displayLink'
+   |                              `- error: value of type 'UIWindowScene' has no member 'displayLink'
+...
+
+/Users/runner/work/oneUI-for-IOS/oneUI-for-IOS/ios/source/Andarium/Andarium/Shared/FoldSceneReader.swift:69:72: error: cannot infer contextual base in reference to member 'includeInactive'
+67 |         let window = view.bounds
+68 |         let safe = window.inset(by: view.safeAreaInsets)
+69 |         let division = view.reservedRegions(kind: .division, options: .includeInactive).first
+   |                                                                        `- error: cannot infer contextual base in reference to member 'includeInactive'
+70 |             .map { FoldReading.Region(frame: $0.frame, isActive: $0.isActive) }
+71 |         let occlusions = view.reservedRegions(kind: .occlusion).map(\.frame)
+
+/Users/runner/work/oneUI-for-IOS/oneUI-for-IOS/ios/source/Andarium/Andarium/Shared/FoldSceneReader.swift:71:31: error: value of type 'UIView' has no member 'reservedRegions'
+69 |         let division = view.reservedRegions(kind: .division, options: .includeInactive).first
+70 |             .map { FoldReading.Region(frame: $0.frame, isActive: $0.isActive) }
+71 |         let occlusions = view.reservedRegions(kind: .occlusion).map(\.frame)
+   |                               `- error: value of type 'UIView' has no member 'reservedRegions'
+72 |         return FoldReading(window: window, safeArea: safe, hinge: hinge, division: division, occlusions: occlusions)
+73 |     }
+
+/Users/runner/work/oneUI-for-IOS/oneUI-for-IOS/ios/source/Andarium/Andarium/Shared/FoldSceneReader.swift:71:54: error: cannot infer contextual base in reference to member 'occlusion'
+69 |         let division = view.reservedRegions(kind: .division, options: .includeInactive).first
+70 |             .map { FoldReading.Region(frame: $0.frame, isActive: $0.isActive) }
+71 |         let occlusions = view.reservedRegions(kind: .occlusion).map(\.frame)
+   |                                                      `- error: cannot infer contextual base in reference to member 'occlusion'
+72 |         return FoldReading(window: window, safeArea: safe, hinge: hinge, division: division, occlusions: occlusions)
+73 |     }
+
+/Users/runner/work/oneUI-for-IOS/oneUI-for-IOS/ios/source/Andarium/Andarium/Shared/FoldSceneReader.swift:71:69: error: cannot infer key path type from context; consider explicitly specifying a root type
+69 |         let division = view.reservedRegions(kind: .division, options: .includeInactive).first
+70 |             .map { FoldReading.Region(frame: $0.frame, isActive: $0.isActive) }
+71 |         let occlusions = view.reservedRegions(kind: .occlusion).map(\.frame)
+   |                                                                     `- error: cannot infer key path type from context; consider explicitly specifying a root type
+72 |         return FoldReading(window: window, safeArea: safe, hinge: hinge, division: division, occlusions: occlusions)
+73 |     }
+
+/Users/runner/work/oneUI-for-IOS/oneUI-for-IOS/ios/source/GuestHost/UI/JitDisplayFrame.swift:23:30: error: value of type 'UIWindowScene' has no member 'displayLink'
+21 |             let link: CADisplayLink?
+22 |             if #available(iOS 27, *) {
+23 |                 link = scene.displayLink(target: target, selector: selector)
+   |                              `- error: value of type 'UIWindowScene' has no member 'displayLink'
+24 |             } else {
+25 |                 link = scene.screen.displayLink(withTarget: target, selector: selector)

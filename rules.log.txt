@@ -1,0 +1,180 @@
+/Users/runner/work/oneUI-for-IOS/oneUI-for-IOS/ios/source/Andarium/AndariumCore/Tests/AndariumCoreTests/Adb/NetworkBridgeTests.swift:216:10: error: ambiguous use of 'withUnsafeMutableBytes'
+     |          `- error: ambiguous use of 'withUnsafeMutableBytes'
+/Users/runner/work/oneUI-for-IOS/oneUI-for-IOS/ios/source/Andarium/AndariumCore/Tests/AndariumCoreTests/Adb/NetworkBridgeTests.swift:216:10: error: ambiguous use of 'withUnsafeMutableBytes'
+     |          `- error: ambiguous use of 'withUnsafeMutableBytes'
+/Users/runner/work/oneUI-for-IOS/oneUI-for-IOS/ios/source/Andarium/AndariumCore/Tests/AndariumCoreTests/Adb/NetworkBridgeTests.swift:216:10: error: ambiguous use of 'withUnsafeMutableBytes'
+     |          `- error: ambiguous use of 'withUnsafeMutableBytes'
+/Users/runner/work/oneUI-for-IOS/oneUI-for-IOS/ios/source/Andarium/AndariumCore/Tests/AndariumCoreTests/Adb/NetworkBridgeTests.swift:216:10: error: ambiguous use of 'withUnsafeMutableBytes'
+     |          `- error: ambiguous use of 'withUnsafeMutableBytes'
+/Users/runner/work/oneUI-for-IOS/oneUI-for-IOS/ios/source/Andarium/AndariumCore/Tests/AndariumCoreTests/Adb/NetworkBridgeTests.swift:216:10: error: ambiguous use of 'withUnsafeMutableBytes'
+     |          `- error: ambiguous use of 'withUnsafeMutableBytes'
+/Users/runner/work/oneUI-for-IOS/oneUI-for-IOS/ios/source/Andarium/AndariumCore/Tests/AndariumCoreTests/Adb/NetworkBridgeTests.swift:216:10: error: ambiguous use of 'withUnsafeMutableBytes'
+     |          `- error: ambiguous use of 'withUnsafeMutableBytes'
+/Users/runner/work/oneUI-for-IOS/oneUI-for-IOS/ios/source/Andarium/AndariumCore/Tests/AndariumCoreTests/Adb/NetworkBridgeTests.swift:216:10: error: ambiguous use of 'withUnsafeMutableBytes'
+     |          `- error: ambiguous use of 'withUnsafeMutableBytes'
+/Users/runner/work/oneUI-for-IOS/oneUI-for-IOS/ios/source/Andarium/AndariumCore/Tests/AndariumCoreTests/Adb/NetworkBridgeTests.swift:216:10: error: ambiguous use of 'withUnsafeMutableBytes'
+     |          `- error: ambiguous use of 'withUnsafeMutableBytes'
+/Users/runner/work/oneUI-for-IOS/oneUI-for-IOS/ios/source/Andarium/AndariumCore/Tests/AndariumCoreTests/Adb/NetworkBridgeTests.swift:216:10: error: ambiguous use of 'withUnsafeMutableBytes'
+     |          `- error: ambiguous use of 'withUnsafeMutableBytes'
+/Users/runner/work/oneUI-for-IOS/oneUI-for-IOS/ios/source/Andarium/AndariumCore/Tests/AndariumCoreTests/Adb/NetworkBridgeTests.swift:216:10: error: ambiguous use of 'withUnsafeMutableBytes'
+     |          `- error: ambiguous use of 'withUnsafeMutableBytes'
+/Users/runner/work/oneUI-for-IOS/oneUI-for-IOS/ios/source/Andarium/AndariumCore/Tests/AndariumCoreTests/Adb/NetworkBridgeTests.swift:216:10: error: ambiguous use of 'withUnsafeMutableBytes'
+     |          `- error: ambiguous use of 'withUnsafeMutableBytes'
+/Users/runner/work/oneUI-for-IOS/oneUI-for-IOS/ios/source/Andarium/AndariumCore/Tests/AndariumCoreTests/Adb/NetworkBridgeTests.swift:216:10: error: ambiguous use of 'withUnsafeMutableBytes'
+     |          `- error: ambiguous use of 'withUnsafeMutableBytes'
+/Users/runner/work/oneUI-for-IOS/oneUI-for-IOS/ios/source/Andarium/AndariumCore/Tests/AndariumCoreTests/Adb/NetworkBridgeTests.swift:216:10: error: ambiguous use of 'withUnsafeMutableBytes'
+     |          `- error: ambiguous use of 'withUnsafeMutableBytes'
+/Users/runner/work/oneUI-for-IOS/oneUI-for-IOS/ios/source/Andarium/AndariumCore/Tests/AndariumCoreTests/Adb/NetworkBridgeTests.swift:216:10: error: ambiguous use of 'withUnsafeMutableBytes'
+     |          `- error: ambiguous use of 'withUnsafeMutableBytes'
+/Users/runner/work/oneUI-for-IOS/oneUI-for-IOS/ios/source/Andarium/AndariumCore/Tests/AndariumCoreTests/Adb/NetworkBridgeTests.swift:216:10: error: ambiguous use of 'withUnsafeMutableBytes'
+     |          `- error: ambiguous use of 'withUnsafeMutableBytes'
+/Users/runner/work/oneUI-for-IOS/oneUI-for-IOS/ios/source/Andarium/AndariumCore/Tests/AndariumCoreTests/Adb/NetworkBridgeTests.swift:216:10: error: ambiguous use of 'withUnsafeMutableBytes'
+     |          `- error: ambiguous use of 'withUnsafeMutableBytes'
+/Users/runner/work/oneUI-for-IOS/oneUI-for-IOS/ios/source/Andarium/AndariumCore/Tests/AndariumCoreTests/Adb/NetworkBridgeTests.swift:216:10: error: ambiguous use of 'withUnsafeMutableBytes'
+     |          `- error: ambiguous use of 'withUnsafeMutableBytes'
+/Users/runner/work/oneUI-for-IOS/oneUI-for-IOS/ios/source/Andarium/AndariumCore/Tests/AndariumCoreTests/Adb/NetworkBridgeTests.swift:216:10: error: ambiguous use of 'withUnsafeMutableBytes'
+     |          `- error: ambiguous use of 'withUnsafeMutableBytes'
+/Users/runner/work/oneUI-for-IOS/oneUI-for-IOS/ios/source/Andarium/AndariumCore/Tests/AndariumCoreTests/Adb/NetworkBridgeTests.swift:216:10: error: ambiguous use of 'withUnsafeMutableBytes'
+     |          `- error: ambiguous use of 'withUnsafeMutableBytes'
+/Users/runner/work/oneUI-for-IOS/oneUI-for-IOS/ios/source/Andarium/AndariumCore/Tests/AndariumCoreTests/Adb/NetworkBridgeTests.swift:216:10: error: ambiguous use of 'withUnsafeMutableBytes'
+     |          `- error: ambiguous use of 'withUnsafeMutableBytes'
+/Users/runner/work/oneUI-for-IOS/oneUI-for-IOS/ios/source/Andarium/AndariumCore/Tests/AndariumCoreTests/Adb/NetworkBridgeTests.swift:216:10: error: ambiguous use of 'withUnsafeMutableBytes'
+     |          `- error: ambiguous use of 'withUnsafeMutableBytes'
+/Users/runner/work/oneUI-for-IOS/oneUI-for-IOS/ios/source/Andarium/AndariumCore/Tests/AndariumCoreTests/Adb/NetworkBridgeTests.swift:216:10: error: ambiguous use of 'withUnsafeMutableBytes'
+     |          `- error: ambiguous use of 'withUnsafeMutableBytes'
+/Users/runner/work/oneUI-for-IOS/oneUI-for-IOS/ios/source/Andarium/AndariumCore/Tests/AndariumCoreTests/Adb/NetworkBridgeTests.swift:216:10: error: ambiguous use of 'withUnsafeMutableBytes'
+     |          `- error: ambiguous use of 'withUnsafeMutableBytes'
+macro expansion #expect:1:1: error: the compiler is unable to type-check this expression in reasonable time; try breaking up the expression into distinct sub-expressions
+    |  | `- error: the compiler is unable to type-check this expression in reasonable time; try breaking up the expression into distinct sub-expressions
+macro expansion #expect:1:1: error: the compiler is unable to type-check this expression in reasonable time; try breaking up the expression into distinct sub-expressions
+    |  | `- error: the compiler is unable to type-check this expression in reasonable time; try breaking up the expression into distinct sub-expressions
+macro expansion #expect:1:1: error: the compiler is unable to type-check this expression in reasonable time; try breaking up the expression into distinct sub-expressions
+    |  | `- error: the compiler is unable to type-check this expression in reasonable time; try breaking up the expression into distinct sub-expressions
+macro expansion #expect:1:1: error: the compiler is unable to type-check this expression in reasonable time; try breaking up the expression into distinct sub-expressions
+    |  | `- error: the compiler is unable to type-check this expression in reasonable time; try breaking up the expression into distinct sub-expressions
+macro expansion #expect:1:1: error: the compiler is unable to type-check this expression in reasonable time; try breaking up the expression into distinct sub-expressions
+    |  | `- error: the compiler is unable to type-check this expression in reasonable time; try breaking up the expression into distinct sub-expressions
+macro expansion #expect:1:1: error: the compiler is unable to type-check this expression in reasonable time; try breaking up the expression into distinct sub-expressions
+    |  | `- error: the compiler is unable to type-check this expression in reasonable time; try breaking up the expression into distinct sub-expressions
+macro expansion #expect:1:1: error: the compiler is unable to type-check this expression in reasonable time; try breaking up the expression into distinct sub-expressions
+    |  | `- error: the compiler is unable to type-check this expression in reasonable time; try breaking up the expression into distinct sub-expressions
+macro expansion #expect:1:1: error: the compiler is unable to type-check this expression in reasonable time; try breaking up the expression into distinct sub-expressions
+    |  | `- error: the compiler is unable to type-check this expression in reasonable time; try breaking up the expression into distinct sub-expressions
+macro expansion #expect:1:1: error: the compiler is unable to type-check this expression in reasonable time; try breaking up the expression into distinct sub-expressions
+    |  | `- error: the compiler is unable to type-check this expression in reasonable time; try breaking up the expression into distinct sub-expressions
+macro expansion #expect:1:1: error: the compiler is unable to type-check this expression in reasonable time; try breaking up the expression into distinct sub-expressions
+    |  | `- error: the compiler is unable to type-check this expression in reasonable time; try breaking up the expression into distinct sub-expressions
+macro expansion #expect:1:1: error: the compiler is unable to type-check this expression in reasonable time; try breaking up the expression into distinct sub-expressions
+    |  | `- error: the compiler is unable to type-check this expression in reasonable time; try breaking up the expression into distinct sub-expressions
+macro expansion #expect:1:1: error: the compiler is unable to type-check this expression in reasonable time; try breaking up the expression into distinct sub-expressions
+    |  | `- error: the compiler is unable to type-check this expression in reasonable time; try breaking up the expression into distinct sub-expressions
+macro expansion #expect:1:1: error: the compiler is unable to type-check this expression in reasonable time; try breaking up the expression into distinct sub-expressions
+    |  | `- error: the compiler is unable to type-check this expression in reasonable time; try breaking up the expression into distinct sub-expressions
+macro expansion #expect:1:1: error: the compiler is unable to type-check this expression in reasonable time; try breaking up the expression into distinct sub-expressions
+    |  | `- error: the compiler is unable to type-check this expression in reasonable time; try breaking up the expression into distinct sub-expressions
+macro expansion #expect:1:1: error: the compiler is unable to type-check this expression in reasonable time; try breaking up the expression into distinct sub-expressions
+    |  | `- error: the compiler is unable to type-check this expression in reasonable time; try breaking up the expression into distinct sub-expressions
+macro expansion #expect:1:1: error: the compiler is unable to type-check this expression in reasonable time; try breaking up the expression into distinct sub-expressions
+    |  | `- error: the compiler is unable to type-check this expression in reasonable time; try breaking up the expression into distinct sub-expressions
+macro expansion #expect:1:1: error: the compiler is unable to type-check this expression in reasonable time; try breaking up the expression into distinct sub-expressions
+    |  | `- error: the compiler is unable to type-check this expression in reasonable time; try breaking up the expression into distinct sub-expressions
+macro expansion #expect:1:1: error: the compiler is unable to type-check this expression in reasonable time; try breaking up the expression into distinct sub-expressions
+    |  | `- error: the compiler is unable to type-check this expression in reasonable time; try breaking up the expression into distinct sub-expressions
+macro expansion #expect:1:1: error: the compiler is unable to type-check this expression in reasonable time; try breaking up the expression into distinct sub-expressions
+    |  | `- error: the compiler is unable to type-check this expression in reasonable time; try breaking up the expression into distinct sub-expressions
+macro expansion #expect:1:1: error: the compiler is unable to type-check this expression in reasonable time; try breaking up the expression into distinct sub-expressions
+    |  | `- error: the compiler is unable to type-check this expression in reasonable time; try breaking up the expression into distinct sub-expressions
+macro expansion #expect:1:1: error: the compiler is unable to type-check this expression in reasonable time; try breaking up the expression into distinct sub-expressions
+    |  | `- error: the compiler is unable to type-check this expression in reasonable time; try breaking up the expression into distinct sub-expressions
+macro expansion #expect:1:1: error: the compiler is unable to type-check this expression in reasonable time; try breaking up the expression into distinct sub-expressions
+    |  | `- error: the compiler is unable to type-check this expression in reasonable time; try breaking up the expression into distinct sub-expressions
+macro expansion #expect:1:1: error: the compiler is unable to type-check this expression in reasonable time; try breaking up the expression into distinct sub-expressions
+    |  | `- error: the compiler is unable to type-check this expression in reasonable time; try breaking up the expression into distinct sub-expressions
+/Users/runner/work/oneUI-for-IOS/oneUI-for-IOS/ios/source/Andarium/AndariumCore/Tests/AndariumCoreTests/SendFeedbackArchiveTests.swift:416:33: error: cannot pass function of type '() async throws -> SendFeedbackTextWindow' to parameter expecting synchronous function type
+    |                                 `- error: cannot pass function of type '() async throws -> SendFeedbackTextWindow' to parameter expecting synchronous function type
+/Users/runner/work/oneUI-for-IOS/oneUI-for-IOS/ios/source/Andarium/AndariumCore/Tests/AndariumCoreTests/SendFeedbackArchiveTests.swift:416:33: error: cannot pass function of type '() async throws -> SendFeedbackTextWindow' to parameter expecting synchronous function type
+    |                                 `- error: cannot pass function of type '() async throws -> SendFeedbackTextWindow' to parameter expecting synchronous function type
+/Users/runner/work/oneUI-for-IOS/oneUI-for-IOS/ios/source/Andarium/AndariumCore/Tests/AndariumCoreTests/SendFeedbackArchiveTests.swift:416:33: error: cannot pass function of type '() async throws -> SendFeedbackTextWindow' to parameter expecting synchronous function type
+    |                                 `- error: cannot pass function of type '() async throws -> SendFeedbackTextWindow' to parameter expecting synchronous function type
+/Users/runner/work/oneUI-for-IOS/oneUI-for-IOS/ios/source/Andarium/AndariumCore/Tests/AndariumCoreTests/SendFeedbackArchiveTests.swift:416:33: error: cannot pass function of type '() async throws -> SendFeedbackTextWindow' to parameter expecting synchronous function type
+    |                                 `- error: cannot pass function of type '() async throws -> SendFeedbackTextWindow' to parameter expecting synchronous function type
+/Users/runner/work/oneUI-for-IOS/oneUI-for-IOS/ios/source/Andarium/AndariumCore/Tests/AndariumCoreTests/SendFeedbackArchiveTests.swift:416:33: error: cannot pass function of type '() async throws -> SendFeedbackTextWindow' to parameter expecting synchronous function type
+    |                                 `- error: cannot pass function of type '() async throws -> SendFeedbackTextWindow' to parameter expecting synchronous function type
+/Users/runner/work/oneUI-for-IOS/oneUI-for-IOS/ios/source/Andarium/AndariumCore/Tests/AndariumCoreTests/SendFeedbackArchiveTests.swift:416:33: error: cannot pass function of type '() async throws -> SendFeedbackTextWindow' to parameter expecting synchronous function type
+    |                                 `- error: cannot pass function of type '() async throws -> SendFeedbackTextWindow' to parameter expecting synchronous function type
+/Users/runner/work/oneUI-for-IOS/oneUI-for-IOS/ios/source/Andarium/AndariumCore/Tests/AndariumCoreTests/SendFeedbackArchiveTests.swift:416:33: error: cannot pass function of type '() async throws -> SendFeedbackTextWindow' to parameter expecting synchronous function type
+    |                                 `- error: cannot pass function of type '() async throws -> SendFeedbackTextWindow' to parameter expecting synchronous function type
+/Users/runner/work/oneUI-for-IOS/oneUI-for-IOS/ios/source/Andarium/AndariumCore/Tests/AndariumCoreTests/SendFeedbackArchiveTests.swift:416:33: error: cannot pass function of type '() async throws -> SendFeedbackTextWindow' to parameter expecting synchronous function type
+    |                                 `- error: cannot pass function of type '() async throws -> SendFeedbackTextWindow' to parameter expecting synchronous function type
+/Users/runner/work/oneUI-for-IOS/oneUI-for-IOS/ios/source/Andarium/AndariumCore/Tests/AndariumCoreTests/SendFeedbackArchiveTests.swift:416:33: error: cannot pass function of type '() async throws -> SendFeedbackTextWindow' to parameter expecting synchronous function type
+    |                                 `- error: cannot pass function of type '() async throws -> SendFeedbackTextWindow' to parameter expecting synchronous function type
+/Users/runner/work/oneUI-for-IOS/oneUI-for-IOS/ios/source/Andarium/AndariumCore/Tests/AndariumCoreTests/SendFeedbackArchiveTests.swift:416:33: error: cannot pass function of type '() async throws -> SendFeedbackTextWindow' to parameter expecting synchronous function type
+    |                                 `- error: cannot pass function of type '() async throws -> SendFeedbackTextWindow' to parameter expecting synchronous function type
+/Users/runner/work/oneUI-for-IOS/oneUI-for-IOS/ios/source/Andarium/AndariumCore/Tests/AndariumCoreTests/SendFeedbackArchiveTests.swift:416:33: error: cannot pass function of type '() async throws -> SendFeedbackTextWindow' to parameter expecting synchronous function type
+    |                                 `- error: cannot pass function of type '() async throws -> SendFeedbackTextWindow' to parameter expecting synchronous function type
+/Users/runner/work/oneUI-for-IOS/oneUI-for-IOS/ios/source/Andarium/AndariumCore/Tests/AndariumCoreTests/SendFeedbackArchiveTests.swift:416:33: error: cannot pass function of type '() async throws -> SendFeedbackTextWindow' to parameter expecting synchronous function type
+    |                                 `- error: cannot pass function of type '() async throws -> SendFeedbackTextWindow' to parameter expecting synchronous function type
+/Users/runner/work/oneUI-for-IOS/oneUI-for-IOS/ios/source/Andarium/AndariumCore/Tests/AndariumCoreTests/SendFeedbackArchiveTests.swift:416:33: error: cannot pass function of type '() async throws -> SendFeedbackTextWindow' to parameter expecting synchronous function type
+    |                                 `- error: cannot pass function of type '() async throws -> SendFeedbackTextWindow' to parameter expecting synchronous function type
+/Users/runner/work/oneUI-for-IOS/oneUI-for-IOS/ios/source/Andarium/AndariumCore/Tests/AndariumCoreTests/SendFeedbackArchiveTests.swift:416:33: error: cannot pass function of type '() async throws -> SendFeedbackTextWindow' to parameter expecting synchronous function type
+    |                                 `- error: cannot pass function of type '() async throws -> SendFeedbackTextWindow' to parameter expecting synchronous function type
+/Users/runner/work/oneUI-for-IOS/oneUI-for-IOS/ios/source/Andarium/AndariumCore/Tests/AndariumCoreTests/SendFeedbackArchiveTests.swift:416:33: error: cannot pass function of type '() async throws -> SendFeedbackTextWindow' to parameter expecting synchronous function type
+    |                                 `- error: cannot pass function of type '() async throws -> SendFeedbackTextWindow' to parameter expecting synchronous function type
+/Users/runner/work/oneUI-for-IOS/oneUI-for-IOS/ios/source/Andarium/AndariumCore/Tests/AndariumCoreTests/SendFeedbackArchiveTests.swift:416:33: error: cannot pass function of type '() async throws -> SendFeedbackTextWindow' to parameter expecting synchronous function type
+    |                                 `- error: cannot pass function of type '() async throws -> SendFeedbackTextWindow' to parameter expecting synchronous function type
+/Users/runner/work/oneUI-for-IOS/oneUI-for-IOS/ios/source/Andarium/AndariumCore/Tests/AndariumCoreTests/SendFeedbackArchiveTests.swift:416:33: error: cannot pass function of type '() async throws -> SendFeedbackTextWindow' to parameter expecting synchronous function type
+    |                                 `- error: cannot pass function of type '() async throws -> SendFeedbackTextWindow' to parameter expecting synchronous function type
+/Users/runner/work/oneUI-for-IOS/oneUI-for-IOS/ios/source/Andarium/AndariumCore/Tests/AndariumCoreTests/SendFeedbackArchiveTests.swift:416:33: error: cannot pass function of type '() async throws -> SendFeedbackTextWindow' to parameter expecting synchronous function type
+    |                                 `- error: cannot pass function of type '() async throws -> SendFeedbackTextWindow' to parameter expecting synchronous function type
+/Users/runner/work/oneUI-for-IOS/oneUI-for-IOS/ios/source/Andarium/AndariumCore/Tests/AndariumCoreTests/SendFeedbackArchiveTests.swift:416:33: error: cannot pass function of type '() async throws -> SendFeedbackTextWindow' to parameter expecting synchronous function type
+    |                                 `- error: cannot pass function of type '() async throws -> SendFeedbackTextWindow' to parameter expecting synchronous function type
+/Users/runner/work/oneUI-for-IOS/oneUI-for-IOS/ios/source/Andarium/AndariumCore/Tests/AndariumCoreTests/SendFeedbackArchiveTests.swift:416:33: error: cannot pass function of type '() async throws -> SendFeedbackTextWindow' to parameter expecting synchronous function type
+    |                                 `- error: cannot pass function of type '() async throws -> SendFeedbackTextWindow' to parameter expecting synchronous function type
+/Users/runner/work/oneUI-for-IOS/oneUI-for-IOS/ios/source/Andarium/AndariumCore/Tests/AndariumCoreTests/SendFeedbackArchiveTests.swift:416:33: error: cannot pass function of type '() async throws -> SendFeedbackTextWindow' to parameter expecting synchronous function type
+    |                                 `- error: cannot pass function of type '() async throws -> SendFeedbackTextWindow' to parameter expecting synchronous function type
+/Users/runner/work/oneUI-for-IOS/oneUI-for-IOS/ios/source/Andarium/AndariumCore/Tests/AndariumCoreTests/SendFeedbackArchiveTests.swift:416:33: error: cannot pass function of type '() async throws -> SendFeedbackTextWindow' to parameter expecting synchronous function type
+    |                                 `- error: cannot pass function of type '() async throws -> SendFeedbackTextWindow' to parameter expecting synchronous function type
+/Users/runner/work/oneUI-for-IOS/oneUI-for-IOS/ios/source/Andarium/AndariumCore/Tests/AndariumCoreTests/SendFeedbackArchiveTests.swift:416:33: error: cannot pass function of type '() async throws -> SendFeedbackTextWindow' to parameter expecting synchronous function type
+    |                                 `- error: cannot pass function of type '() async throws -> SendFeedbackTextWindow' to parameter expecting synchronous function type
+error: fatalError
+...
+[591/631] Compiling AndariumCoreTests SetUpGuardTests.swift
+[592/631] Compiling AndariumCoreTests SideKeysPreferenceTests.swift
+[593/631] Compiling AndariumCoreTests SlowStartTests.swift
+[594/631] Compiling AndariumCoreTests SmsFixture.swift
+[595/631] Compiling AndariumCoreTests SnapshotCrashTests.swift
+[596/631] Compiling AndariumCoreTests SnapshotFaultTests.swift
+[597/631] Compiling AndariumCoreTests SnapshotFaults.swift
+[598/631] Compiling AndariumCoreTests SnapshotFixture.swift
+[599/631] Compiling AndariumCoreTests SnapshotFolderTests.swift
+[600/631] Compiling AndariumCoreTests SnapshotMeasureTests.swift
+[601/631] Compiling AndariumCoreTests SnapshotRulesTests.swift
+[602/631] Compiling AndariumCoreTests SnapshotStoreTests.swift
+[603/631] Compiling AndariumCoreTests SpeechPolicyTests.swift
+[604/631] Compiling AndariumCoreTests SpeechProtocolTests.swift
+[605/631] Compiling AndariumCoreTests SpeechSessionTests.swift
+[606/631] Compiling AndariumCoreTests StallRecordTests.swift
+[607/631] Compiling AndariumCoreTests StartCautionTests.swift
+[608/631] Compiling AndariumCoreTests StartFolderTests.swift
+[609/631] Compiling AndariumCoreTests StartPlanTests.swift
+[610/631] Compiling AndariumCoreTests StartPresetTests.swift
+[611/631] Compiling AndariumCoreTests StartReserveTests.swift
+[612/631] Compiling AndariumCoreTests StatsPreferenceTests.swift
+[613/631] Compiling AndariumCoreTests StorageTests.swift
+[614/631] Compiling AndariumCoreTests SymbolNamesTests.swift
+[615/631] Compiling AndariumCoreTests SystemPauseTimersTests.swift
+[616/631] Compiling AndariumCoreTests TextBarKeyboardTests.swift
+[617/631] Compiling AndariumCoreTests TextMessageNoticeTests.swift
+[618/631] Compiling AndariumCoreTests ThermalFixture.swift
+[619/631] Compiling AndariumCoreTests ThermalNoticeTests.swift
+[620/631] Compiling AndariumCoreTests ThermalPolicyTests.swift
+[621/631] Compiling AndariumCoreTests ThermalProtocolTests.swift
+[622/631] Compiling AndariumCoreTests ThermalSessionTests.swift
+[623/631] Compiling AndariumCoreTests ThermalStreamTests.swift
+[624/631] Compiling AndariumCoreTests TranslatedLibrariesTests.swift
+[625/631] Compiling AndariumCoreTests UpdateKeepsakeTests.swift
+[626/631] Compiling AndariumCoreTests VirtualMachinesTests.swift
+[627/631] Compiling AndariumCoreTests WhatsNewTests.swift
+[628/631] Compiling AndariumCoreTests ZipArchiveTests.swift
+[629/631] Compiling AndariumCoreTests ZipFixture.swift
+error: fatalError
