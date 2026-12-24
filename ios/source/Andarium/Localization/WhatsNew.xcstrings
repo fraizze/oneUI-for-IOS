@@ -48,7 +48,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Un enregistrement vidéo se termine et s’enregistre maintenant quand vous quittez Orbe"
+            "value" : "Un enregistrement vidéo se termine et s’enregistre maintenant quand vous quittez Andarium"
           }
         },
         "ja" : {
@@ -258,7 +258,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Orbe suit maintenant le dernier lecteur d’écran utilisé par Android, et plus seulement TalkBack"
+            "value" : "Andarium suit maintenant le dernier lecteur d’écran utilisé par Android, et plus seulement TalkBack"
           }
         },
         "ja" : {
@@ -293,7 +293,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Orbe fonctionne maintenant avec VoiceOver. Pour entendre l’écran d’Android, activez TalkBack, le lecteur d’écran d’Android, sous Accessibilité."
+            "value" : "Andarium fonctionne maintenant avec VoiceOver. Pour entendre l’écran d’Android, activez TalkBack, le lecteur d’écran d’Android, sous Accessibilité."
           }
         },
         "ja" : {
@@ -2151,7 +2151,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "La musique et les podcasts continuent maintenant quand vous quittez Orbe, avec des commandes sur l’écran verrouillé et dans la Dynamic Island. C’est le choix par défaut sous Arrière-plan, sur l’accueil."
+            "value" : "La musique et les podcasts continuent maintenant quand vous quittez Andarium, avec des commandes sur l’écran verrouillé et dans la Dynamic Island. C’est le choix par défaut sous Arrière-plan, sur l’accueil."
           }
         },
         "ja" : {
@@ -3310,7 +3310,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Utilisez Installer un APK pour installer une app conçue pour une version d’Android bien plus ancienne. Orbe vous prévient d’abord qu’elle risque de mal fonctionner."
+            "value" : "Utilisez Installer un APK pour installer une app conçue pour une version d’Android bien plus ancienne. Andarium vous prévient d’abord qu’elle risque de mal fonctionner."
           }
         },
         "ja" : {

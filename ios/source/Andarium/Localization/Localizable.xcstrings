@@ -322,7 +322,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ : désactivé pour Orbe"
+            "value" : "%@ : désactivé pour Andarium"
           }
         },
         "ja" : {
@@ -2654,7 +2654,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "La restauration d’un instantané n’est pas terminée, et Orbe ne peut pas lire lequel."
+            "value" : "La restauration d’un instantané n’est pas terminée, et Andarium ne peut pas lire lequel."
           }
         },
         "ja" : {
@@ -3438,7 +3438,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Déjà choisi pour le prochain démarrage. Fermez puis rouvrez Orbe."
+            "value" : "Déjà choisi pour le prochain démarrage. Fermez puis rouvrez Andarium."
           }
         },
         "ja" : {
@@ -3542,7 +3542,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Orbe"
+            "value" : "Andarium"
           }
         },
         "ja" : {
@@ -3577,7 +3577,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Orbe ne peut pas utiliser la position"
+            "value" : "Andarium ne peut pas utiliser la position"
           }
         },
         "ja" : {
@@ -3612,7 +3612,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Orbe contient du code machine traduit à partir des bibliothèques du système Android qu’il exécute, pour qu’elles démarrent et tournent plus vite. Ce code traduit dérive des bibliothèques d’origine et reste sous leurs licences : licence Apache 2.0 pour l’Android Open Source Project et LineageOS, et licences BSD, MIT, zlib et autres pour les bibliothèques qu’ils incluent. Tous les avis qui s’appliquent à une bibliothèque traduite figurent dans Bibliothèques système traduites."
+            "value" : "Andarium contient du code machine traduit à partir des bibliothèques du système Android qu’il exécute, pour qu’elles démarrent et tournent plus vite. Ce code traduit dérive des bibliothèques d’origine et reste sous leurs licences : licence Apache 2.0 pour l’Android Open Source Project et LineageOS, et licences BSD, MIT, zlib et autres pour les bibliothèques qu’ils incluent. Tous les avis qui s’appliquent à une bibliothèque traduite figurent dans Bibliothèques système traduites."
           }
         },
         "ja" : {
@@ -3646,7 +3646,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Orbe n’a pas pu faire de la place pour la copie."
+            "value" : "Andarium n’a pas pu faire de la place pour la copie."
           }
         },
         "ja" : {
@@ -3680,7 +3680,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Orbe n’a pas pu récupérer le fichier dans Fichiers."
+            "value" : "Andarium n’a pas pu récupérer le fichier dans Fichiers."
           }
         },
         "ja" : {
@@ -3714,7 +3714,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Orbe est incomplet"
+            "value" : "Andarium est incomplet"
           }
         },
         "ja" : {
@@ -3748,7 +3748,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Orbe n’est pas autorisé à utiliser le Bluetooth. Activer ce réglage propose d’ouvrir Réglages."
+            "value" : "Andarium n’est pas autorisé à utiliser le Bluetooth. Activer ce réglage propose d’ouvrir Réglages."
           }
         },
         "ja" : {
@@ -3782,7 +3782,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Orbe n’est pas autorisé à utiliser l’appareil photo. Activer ce réglage propose d’ouvrir Réglages."
+            "value" : "Andarium n’est pas autorisé à utiliser l’appareil photo. Activer ce réglage propose d’ouvrir Réglages."
           }
         },
         "ja" : {
@@ -3816,7 +3816,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Orbe n’est pas autorisé à utiliser la position. Activer ce réglage propose d’ouvrir Réglages."
+            "value" : "Andarium n’est pas autorisé à utiliser la position. Activer ce réglage propose d’ouvrir Réglages."
           }
         },
         "ja" : {
@@ -3850,7 +3850,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Orbe n’est pas autorisé à utiliser le micro. Activer ce réglage propose d’ouvrir Réglages."
+            "value" : "Andarium n’est pas autorisé à utiliser le micro. Activer ce réglage propose d’ouvrir Réglages."
           }
         },
         "ja" : {
@@ -4021,7 +4021,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Android l’a demandée. Autorisez la localisation pour Orbe dans Réglages."
+            "value" : "Android l’a demandée. Autorisez la localisation pour Andarium dans Réglages."
           }
         },
         "ja" : {
@@ -4261,7 +4261,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Android n’a pas accepté la clé d’Orbe. Redémarrez Android et réessayez."
+            "value" : "Android n’a pas accepté la clé d’Andarium. Redémarrez Android et réessayez."
           }
         },
         "ja" : {
@@ -4501,7 +4501,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Android est hors ligne. Autorisez les données sans fil pour Orbe dans Réglages."
+            "value" : "Android est hors ligne. Autorisez les données sans fil pour Andarium dans Réglages."
           }
         },
         "ja" : {
@@ -4536,7 +4536,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Android est hors ligne. Activez les données cellulaires pour Orbe dans Réglages."
+            "value" : "Android est hors ligne. Activez les données cellulaires pour Andarium dans Réglages."
           }
         },
         "ja" : {
@@ -5362,7 +5362,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Android, LineageOS, Linux et les autres noms et marques cités ici appartiennent à leurs propriétaires. Ils désignent les logiciels intégrés à Orbe et n’impliquent aucune approbation. Orbe est une version modifiée d’Andarium et n’est pas publiée par ses auteurs."
+            "value" : "Android, LineageOS, Linux et les autres noms et marques cités ici appartiennent à leurs propriétaires. Ils désignent les logiciels intégrés à Andarium et n’impliquent aucune approbation."
           }
         },
         "ja" : {
@@ -7288,7 +7288,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Les données cellulaires sont désactivées pour Orbe"
+            "value" : "Les données cellulaires sont désactivées pour Andarium"
           }
         },
         "ja" : {
@@ -7666,7 +7666,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Choisissez « %@ » pour le prochain démarrage, puis fermez et rouvrez Orbe."
+            "value" : "Choisissez « %@ » pour le prochain démarrage, puis fermez et rouvrez Andarium."
           }
         },
         "ja" : {
@@ -7906,7 +7906,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Fermez puis rouvrez Orbe"
+            "value" : "Fermez puis rouvrez Andarium"
           }
         },
         "ja" : {
@@ -7940,7 +7940,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Fermez puis rouvrez Orbe pour démarrer « %@ »."
+            "value" : "Fermez puis rouvrez Andarium pour démarrer « %@ »."
           }
         },
         "ja" : {
@@ -7974,7 +7974,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Fermez puis rouvrez Orbe pour réessayer."
+            "value" : "Fermez puis rouvrez Andarium pour réessayer."
           }
         },
         "ja" : {
@@ -12756,7 +12756,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "iOS a fermé Orbe"
+            "value" : "iOS a fermé Andarium"
           }
         },
         "ja" : {
@@ -12824,7 +12824,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "iOS n’autorise pas Orbe à utiliser le Bluetooth. Activez le Bluetooth pour Orbe dans Réglages, puis revenez pour l’utiliser."
+            "value" : "iOS n’autorise pas Andarium à utiliser le Bluetooth. Activez le Bluetooth pour Andarium dans Réglages, puis revenez pour l’utiliser."
           }
         },
         "ja" : {
@@ -12926,7 +12926,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Elle a tourné en dernier avec une version plus récente d’Orbe. Installez une version plus récente, restaurez un ancien instantané, ou effacez la machine virtuelle pour repartir de zéro."
+            "value" : "Elle a tourné en dernier avec une version plus récente d’Andarium. Installez une version plus récente, restaurez un ancien instantané, ou effacez la machine virtuelle pour repartir de zéro."
           }
         },
         "ja" : {
@@ -13029,7 +13029,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Il s’ouvre sur la page d’Orbe."
+            "value" : "Il s’ouvre sur la page d’Andarium."
           }
         },
         "ja" : {
@@ -13200,7 +13200,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Il vient de %@, plus récent que la version %@ de cette app. Mettez Orbe à jour pour le restaurer."
+            "value" : "Il vient de %@, plus récent que la version %@ de cette app. Mettez Andarium à jour pour le restaurer."
           }
         },
         "ja" : {
@@ -13234,7 +13234,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Il vient d’une version plus récente que la version %@ de cette app. Mettez Orbe à jour pour le restaurer."
+            "value" : "Il vient d’une version plus récente que la version %@ de cette app. Mettez Andarium à jour pour le restaurer."
           }
         },
         "ja" : {
@@ -15137,7 +15137,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nécessite une version plus récente d’Orbe"
+            "value" : "Nécessite une version plus récente d’Andarium"
           }
         },
         "ja" : {
@@ -15481,7 +15481,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Aucune app ne peut obtenir le root tant que l’app Magisk n’est pas installée. Orbe réessaiera au prochain démarrage."
+            "value" : "Aucune app ne peut obtenir le root tant que l’app Magisk n’est pas installée. Andarium réessaiera au prochain démarrage."
           }
         },
         "ja" : {
@@ -17226,7 +17226,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ouvre la page d’Orbe dans Réglages."
+            "value" : "Ouvre la page d’Andarium dans Réglages."
           }
         },
         "ja" : {
@@ -17260,7 +17260,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ouvre la page d’Orbe dans Raccourcis."
+            "value" : "Ouvre la page d’Andarium dans Raccourcis."
           }
         },
         "ja" : {
@@ -18307,7 +18307,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "La position exacte est désactivée : Android ne voit que votre zone. Activez-la pour Orbe dans Réglages."
+            "value" : "La position exacte est désactivée : Android ne voit que votre zone. Activez-la pour Andarium dans Réglages."
           }
         },
         "ja" : {
@@ -19542,7 +19542,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sa restauration nécessite une version plus récente d’Orbe."
+            "value" : "Sa restauration nécessite une version plus récente d’Andarium."
           }
         },
         "ja" : {
@@ -20643,7 +20643,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Configuration d’Orbe avec %@."
+            "value" : "Configuration d’Andarium avec %@."
           }
         },
         "ja" : {
@@ -23174,7 +23174,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Arrêté quand Orbe a quitté le premier plan."
+            "value" : "Arrêté quand Andarium a quitté le premier plan."
           }
         },
         "ja" : {
@@ -26361,7 +26361,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Cet Android est trop ancien pour ouvrir des apps directement. Mettez Orbe à jour et réessayez."
+            "value" : "Cet Android est trop ancien pour ouvrir des apps directement. Mettez Andarium à jour et réessayez."
           }
         },
         "ja" : {
@@ -26769,7 +26769,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Cette copie d’Orbe ne contient pas de système."
+            "value" : "Cette copie d’Andarium ne contient pas de système."
           }
         },
         "ja" : {
@@ -26803,7 +26803,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Cette copie d’Orbe ne contient pas de système utilisable : %@"
+            "value" : "Cette copie d’Andarium ne contient pas de système utilisable : %@"
           }
         },
         "ja" : {
@@ -26837,7 +26837,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Cet appareil n’a pas pu lui donner %@ de mémoire. Fermez Orbe dans le sélecteur d’apps et rouvrez-le, puis réduisez la mémoire avec Modifier sous Machine virtuelle."
+            "value" : "Cet appareil n’a pas pu lui donner %@ de mémoire. Fermez Andarium dans le sélecteur d’apps et rouvrez-le, puis réduisez la mémoire avec Modifier sous Machine virtuelle."
           }
         },
         "ja" : {
@@ -26872,7 +26872,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "L’appareil chauffe davantage, la batterie se vide plus vite, et iOS peut fermer Orbe."
+            "value" : "L’appareil chauffe davantage, la batterie se vide plus vite, et iOS peut fermer Andarium."
           }
         },
         "ja" : {
@@ -26907,7 +26907,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "L’appareil chauffe davantage, la batterie se vide plus vite, et iOS peut fermer Orbe. Vous pouvez la réactiver dans Réglages › Performances."
+            "value" : "L’appareil chauffe davantage, la batterie se vide plus vite, et iOS peut fermer Andarium. Vous pouvez la réactiver dans Réglages › Performances."
           }
         },
         "ja" : {
@@ -27147,7 +27147,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Les réglages de cet appareil, comme Temps d’écran ou un profil, n’autorisent pas les apps à utiliser le Bluetooth : Orbe ne peut pas le partager."
+            "value" : "Les réglages de cet appareil, comme Temps d’écran ou un profil, n’autorisent pas les apps à utiliser le Bluetooth : Andarium ne peut pas le partager."
           }
         },
         "ja" : {
@@ -27181,7 +27181,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ce n’est pas une app Android qu’Orbe peut ouvrir."
+            "value" : "Ce n’est pas une app Android qu’Andarium peut ouvrir."
           }
         },
         "ja" : {
@@ -27455,7 +27455,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pour la redémarrer, fermez Orbe dans le sélecteur d’apps et rouvrez-le."
+            "value" : "Pour la redémarrer, fermez Andarium dans le sélecteur d’apps et rouvrez-le."
           }
         },
         "ja" : {
@@ -27765,7 +27765,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Réessayez, ou fermez et rouvrez Orbe."
+            "value" : "Réessayez, ou fermez et rouvrez Andarium."
           }
         },
         "ja" : {
@@ -28148,7 +28148,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Activez l’appareil photo pour Orbe dans Réglages."
+            "value" : "Activez l’appareil photo pour Andarium dans Réglages."
           }
         },
         "ja" : {
@@ -28217,7 +28217,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Activez la localisation pour Orbe dans Réglages."
+            "value" : "Activez la localisation pour Andarium dans Réglages."
           }
         },
         "ja" : {
@@ -28251,7 +28251,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Activez le micro pour Orbe dans Réglages."
+            "value" : "Activez le micro pour Andarium dans Réglages."
           }
         },
         "ja" : {
@@ -29590,7 +29590,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Vous pouvez encore attendre, ou l’arrêter. Pour redémarrer après un arrêt, fermez et rouvrez Orbe."
+            "value" : "Vous pouvez encore attendre, ou l’arrêter. Pour redémarrer après un arrêt, fermez et rouvrez Andarium."
           }
         },
         "ja" : {
@@ -29952,7 +29952,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "« %1$@ » démarrera à la prochaine ouverture d’Orbe. D’ici là, Orbe continue d’utiliser « %2$@ »."
+            "value" : "« %1$@ » démarrera à la prochaine ouverture d’Andarium. D’ici là, Andarium continue d’utiliser « %2$@ »."
           }
         },
         "ja" : {

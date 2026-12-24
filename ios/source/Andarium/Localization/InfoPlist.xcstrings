@@ -18,7 +18,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Orbe"
+            "value" : "Andarium"
           }
         },
         "ja" : {
@@ -58,7 +58,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Orbe"
+            "value" : "Andarium"
           }
         },
         "ja" : {
@@ -98,7 +98,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Orbe n’utilise le Bluetooth que lorsque vous activez Bluetooth LE, pour que les apps de la machine virtuelle puissent s’en servir."
+            "value" : "Andarium n’utilise le Bluetooth que lorsque vous activez Bluetooth LE, pour que les apps de la machine virtuelle puissent s’en servir."
           }
         },
         "ja" : {
@@ -138,7 +138,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Orbe n’utilise l’appareil photo que lorsque vous activez Appareil photo, pour que les apps de la machine virtuelle puissent s’en servir."
+            "value" : "Andarium n’utilise l’appareil photo que lorsque vous activez Appareil photo, pour que les apps de la machine virtuelle puissent s’en servir."
           }
         },
         "ja" : {
@@ -178,7 +178,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Les apps qui tournent dans Orbe s’en servent pour se connecter aux appareils de votre réseau local. L’accès à Internet n’en a pas besoin."
+            "value" : "Les apps qui tournent dans Andarium s’en servent pour se connecter aux appareils de votre réseau local. L’accès à Internet n’en a pas besoin."
           }
         },
         "ja" : {
@@ -218,7 +218,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Orbe ne partage la position de cet appareil que lorsque vous activez Position, pour que les apps de la machine virtuelle puissent s’en servir."
+            "value" : "Andarium ne partage la position de cet appareil que lorsque vous activez Position, pour que les apps de la machine virtuelle puissent s’en servir."
           }
         },
         "ja" : {
@@ -258,7 +258,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Orbe n’enregistre avec le micro que lorsque vous activez Micro, pour que les apps de la machine virtuelle puissent s’en servir."
+            "value" : "Andarium n’enregistre avec le micro que lorsque vous activez Micro, pour que les apps de la machine virtuelle puissent s’en servir."
           }
         },
         "ja" : {
