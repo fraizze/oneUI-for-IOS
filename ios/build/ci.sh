@@ -16,8 +16,20 @@ deposit() {     # branch, folder, message
 			push -q --force "https://github.com/$GITHUB_REPOSITORY.git" "$1")
 }
 
+# What went wrong, or how many tests passed, in a branch of its own.
+results() {
+	mkdir -p results
+	[ -f out/build.log ] && grep -E 'error:|warning: .*(Orbe|oneUI)|BUILD' out/build.log | sort -u | head -300 >results/build.txt
+	for log in *.log; do
+		[ -f "$log" ] && { grep -E "error:|failed|Test run with|Executed [0-9]+ test|Suite .* failed|Test .* recorded an issue" "$log" | head -200; echo ...; tail -40 "$log"; } >"results/$log.txt"
+	done
+	printf '%s\n' "Logs of ios/build/ci.sh for commit $GITHUB_SHA: $1" >results/README.md
+	rm -rf results/.git
+	deposit iphone-results results "Results of $GITHUB_SHA"
+}
+
 python3 ios/build/prepare.py || exit 1
-report build-steps.log sh ios/build/build.sh out || exit 1
+report build-steps.log sh ios/build/build.sh out || { results "the program was not built"; exit 1; }
 mkdir -p deposit && cp out/orbe-program.zip deposit/
 (cd deposit && shasum -a 256 orbe-program.zip >orbe-program.zip.sha256 && printf '%s\n' \
 	"Compiled from commit $GITHUB_SHA of this repository, whose sources and licence (GPL-2.0-or-later) go with it." \
@@ -44,4 +56,5 @@ report core.log swift test --package-path $core --skip SendFeedbackFilesTests ||
 # It measures the memory in use, so nothing runs beside it.
 report files.log swift test --package-path $core --filter SendFeedbackFilesTests || code=1
 echo "::endgroup::"
+results "ended with $code"
 exit $code

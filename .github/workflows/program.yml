@@ -23,114 +23,174 @@ permissions:
 
 jobs:
   # The program, its screens and its rules. GitHub gives up a job that has waited fifteen minutes for a Mac with
-  # Xcode 27, so there are five tries: each begins only if the one before it never had its Mac.
-  iphone:
+  # Xcode 27, so there are 10 tries: each begins only if no one before it had its Mac.
+  iphone-1:
     runs-on: xcode-27
     timeout-minutes: 170
+    outputs:
+      began: ${{ steps.began.outputs.yes }}
     permissions:
-      contents: write           # for the branch the program is left in
+      contents: write           # for the branches the program and the results are left in
     steps:
+      - id: began
+        run: echo "yes=1" >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@v5
       - run: sh ios/build/ci.sh
         env:
           TOKEN: ${{ github.token }}
-      - uses: actions/upload-artifact@v5
-        if: always()
-        with:
-          name: iphone
-          path: |
-            out/orbe-program.zip
-            out/build.log
-            screens.xcresult
-          retention-days: 7
 
   iphone-2:
-    needs: iphone
-    if: ${{ !cancelled() && needs.iphone.result == 'cancelled' }}
+    needs: [iphone-1]
+    if: ${{ !cancelled() && !(needs.iphone-1.outputs.began) }}
     runs-on: xcode-27
     timeout-minutes: 170
+    outputs:
+      began: ${{ steps.began.outputs.yes }}
     permissions:
-      contents: write           # for the branch the program is left in
+      contents: write           # for the branches the program and the results are left in
     steps:
+      - id: began
+        run: echo "yes=1" >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@v5
       - run: sh ios/build/ci.sh
         env:
           TOKEN: ${{ github.token }}
-      - uses: actions/upload-artifact@v5
-        if: always()
-        with:
-          name: iphone-2
-          path: |
-            out/orbe-program.zip
-            out/build.log
-            screens.xcresult
-          retention-days: 7
 
   iphone-3:
-    needs: iphone-2
-    if: ${{ !cancelled() && needs.iphone-2.result == 'cancelled' }}
+    needs: [iphone-1, iphone-2]
+    if: ${{ !cancelled() && !(needs.iphone-1.outputs.began || needs.iphone-2.outputs.began) }}
     runs-on: xcode-27
     timeout-minutes: 170
+    outputs:
+      began: ${{ steps.began.outputs.yes }}
     permissions:
-      contents: write           # for the branch the program is left in
+      contents: write           # for the branches the program and the results are left in
     steps:
+      - id: began
+        run: echo "yes=1" >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@v5
       - run: sh ios/build/ci.sh
         env:
           TOKEN: ${{ github.token }}
-      - uses: actions/upload-artifact@v5
-        if: always()
-        with:
-          name: iphone-3
-          path: |
-            out/orbe-program.zip
-            out/build.log
-            screens.xcresult
-          retention-days: 7
 
   iphone-4:
-    needs: iphone-3
-    if: ${{ !cancelled() && needs.iphone-3.result == 'cancelled' }}
+    needs: [iphone-1, iphone-2, iphone-3]
+    if: ${{ !cancelled() && !(needs.iphone-1.outputs.began || needs.iphone-2.outputs.began || needs.iphone-3.outputs.began) }}
     runs-on: xcode-27
     timeout-minutes: 170
+    outputs:
+      began: ${{ steps.began.outputs.yes }}
     permissions:
-      contents: write           # for the branch the program is left in
+      contents: write           # for the branches the program and the results are left in
     steps:
+      - id: began
+        run: echo "yes=1" >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@v5
       - run: sh ios/build/ci.sh
         env:
           TOKEN: ${{ github.token }}
-      - uses: actions/upload-artifact@v5
-        if: always()
-        with:
-          name: iphone-4
-          path: |
-            out/orbe-program.zip
-            out/build.log
-            screens.xcresult
-          retention-days: 7
 
   iphone-5:
-    needs: iphone-4
-    if: ${{ !cancelled() && needs.iphone-4.result == 'cancelled' }}
+    needs: [iphone-1, iphone-2, iphone-3, iphone-4]
+    if: ${{ !cancelled() && !(needs.iphone-1.outputs.began || needs.iphone-2.outputs.began || needs.iphone-3.outputs.began || needs.iphone-4.outputs.began) }}
     runs-on: xcode-27
     timeout-minutes: 170
+    outputs:
+      began: ${{ steps.began.outputs.yes }}
     permissions:
-      contents: write           # for the branch the program is left in
+      contents: write           # for the branches the program and the results are left in
     steps:
+      - id: began
+        run: echo "yes=1" >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@v5
       - run: sh ios/build/ci.sh
         env:
           TOKEN: ${{ github.token }}
-      - uses: actions/upload-artifact@v5
-        if: always()
-        with:
-          name: iphone-5
-          path: |
-            out/orbe-program.zip
-            out/build.log
-            screens.xcresult
-          retention-days: 7
+
+  iphone-6:
+    needs: [iphone-1, iphone-2, iphone-3, iphone-4, iphone-5]
+    if: ${{ !cancelled() && !(needs.iphone-1.outputs.began || needs.iphone-2.outputs.began || needs.iphone-3.outputs.began || needs.iphone-4.outputs.began || needs.iphone-5.outputs.began) }}
+    runs-on: xcode-27
+    timeout-minutes: 170
+    outputs:
+      began: ${{ steps.began.outputs.yes }}
+    permissions:
+      contents: write           # for the branches the program and the results are left in
+    steps:
+      - id: began
+        run: echo "yes=1" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v5
+      - run: sh ios/build/ci.sh
+        env:
+          TOKEN: ${{ github.token }}
+
+  iphone-7:
+    needs: [iphone-1, iphone-2, iphone-3, iphone-4, iphone-5, iphone-6]
+    if: ${{ !cancelled() && !(needs.iphone-1.outputs.began || needs.iphone-2.outputs.began || needs.iphone-3.outputs.began || needs.iphone-4.outputs.began || needs.iphone-5.outputs.began || needs.iphone-6.outputs.began) }}
+    runs-on: xcode-27
+    timeout-minutes: 170
+    outputs:
+      began: ${{ steps.began.outputs.yes }}
+    permissions:
+      contents: write           # for the branches the program and the results are left in
+    steps:
+      - id: began
+        run: echo "yes=1" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v5
+      - run: sh ios/build/ci.sh
+        env:
+          TOKEN: ${{ github.token }}
+
+  iphone-8:
+    needs: [iphone-1, iphone-2, iphone-3, iphone-4, iphone-5, iphone-6, iphone-7]
+    if: ${{ !cancelled() && !(needs.iphone-1.outputs.began || needs.iphone-2.outputs.began || needs.iphone-3.outputs.began || needs.iphone-4.outputs.began || needs.iphone-5.outputs.began || needs.iphone-6.outputs.began || needs.iphone-7.outputs.began) }}
+    runs-on: xcode-27
+    timeout-minutes: 170
+    outputs:
+      began: ${{ steps.began.outputs.yes }}
+    permissions:
+      contents: write           # for the branches the program and the results are left in
+    steps:
+      - id: began
+        run: echo "yes=1" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v5
+      - run: sh ios/build/ci.sh
+        env:
+          TOKEN: ${{ github.token }}
+
+  iphone-9:
+    needs: [iphone-1, iphone-2, iphone-3, iphone-4, iphone-5, iphone-6, iphone-7, iphone-8]
+    if: ${{ !cancelled() && !(needs.iphone-1.outputs.began || needs.iphone-2.outputs.began || needs.iphone-3.outputs.began || needs.iphone-4.outputs.began || needs.iphone-5.outputs.began || needs.iphone-6.outputs.began || needs.iphone-7.outputs.began || needs.iphone-8.outputs.began) }}
+    runs-on: xcode-27
+    timeout-minutes: 170
+    outputs:
+      began: ${{ steps.began.outputs.yes }}
+    permissions:
+      contents: write           # for the branches the program and the results are left in
+    steps:
+      - id: began
+        run: echo "yes=1" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v5
+      - run: sh ios/build/ci.sh
+        env:
+          TOKEN: ${{ github.token }}
+
+  iphone-10:
+    needs: [iphone-1, iphone-2, iphone-3, iphone-4, iphone-5, iphone-6, iphone-7, iphone-8, iphone-9]
+    if: ${{ !cancelled() && !(needs.iphone-1.outputs.began || needs.iphone-2.outputs.began || needs.iphone-3.outputs.began || needs.iphone-4.outputs.began || needs.iphone-5.outputs.began || needs.iphone-6.outputs.began || needs.iphone-7.outputs.began || needs.iphone-8.outputs.began || needs.iphone-9.outputs.began) }}
+    runs-on: xcode-27
+    timeout-minutes: 170
+    outputs:
+      began: ${{ steps.began.outputs.yes }}
+    permissions:
+      contents: write           # for the branches the program and the results are left in
+    steps:
+      - id: began
+        run: echo "yes=1" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v5
+      - run: sh ios/build/ci.sh
+        env:
+          TOKEN: ${{ github.token }}
 
   prepared-code:
     # Translates Android's files for the Apple chip, as units.sh does for the app, with the test's own two beside them.
