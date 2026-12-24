@@ -34,7 +34,8 @@ rules() {
 screens() {
 	device=$(xcrun simctl list devices available | grep -oE 'iPhone [0-9]+[^(]*' | head -1 | sed 's/ *$//')
 	echo "::group::screens on $device"
-	for class in OwnScreensUITests DisplayUITests; do
+	[ $# -gt 0 ] || set -- OwnScreensUITests DisplayUITests
+	for class in "$@"; do
 		report "$class.log" xcodebuild -project ios/source/Andarium/Andarium.xcodeproj -scheme AndariumPreview \
 			-destination "platform=iOS Simulator,name=$device" -derivedDataPath out/derived -resultBundlePath "$class.xcresult" \
 			-only-testing:"AndariumPreviewUITests/$class" test || code=1
@@ -67,7 +68,7 @@ rest() {
 
 # "[screens only]" in the message of a push: the program and its rules have not changed.
 case "$(git log -1 --format=%B)" in
-*"[screens only]"*) screens ;;
+*"[screens only]"*) screens OwnScreensUITests ;;
 *) program && rules && screens && rest ;;
 esac
 results iphone-results "ended with $code"

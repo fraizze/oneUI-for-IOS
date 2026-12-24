@@ -56,7 +56,8 @@ final class OwnScreensUITests: XCTestCase {
         app.buttons["home-preset-own"].tap()
         XCTAssertTrue(app.buttons["home-preset-own"].isSelected, "my profile is not in force")
         picture("3-mon-profil")
-        let prepared = app.switches["prepared-code"]
+        // A switch is there twice for the test: the row's and the control in it.
+        let prepared = app.switches.matching(identifier: "prepared-code").firstMatch
         reach(prepared, in: app, "Prepared code")
         XCTAssertEqual(prepared.value as? String, "1", "the prepared code is not on")
         picture("4-code-prepare")
