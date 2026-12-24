@@ -1,0 +1,1820 @@
+{
+ "here": {
+  "AcknowledgementsTests/aLicensePageOpensOnTheListAboveIt()": {
+   "duration": "0.0092s",
+   "result": "Passed",
+   "said": []
+  },
+  "AcknowledgementsTests/eachCarriesItsLicenceTextAndNamesWhereTheSourceIs()": {
+   "duration": "0.01s",
+   "result": "Passed",
+   "said": []
+  },
+  "AcknowledgementsTests/everyGroupListsItsProjectsOnce()": {
+   "duration": "0.01s",
+   "result": "Passed",
+   "said": []
+  },
+  "AcknowledgementsTests/everyProjectHasAGroupAndAText()": {
+   "duration": "0.0093s",
+   "result": "Passed",
+   "said": []
+  },
+  "AcknowledgementsTests/graphicsNoticesFollowThePackagedFrameworks()": {
+   "duration": "0.039s",
+   "result": "Passed",
+   "said": []
+  },
+  "AcknowledgementsTests/magiskAndBusyBoxAreListedOnlyWhereTheReleaseCarriesRoot()": {
+   "duration": "0.013s",
+   "result": "Passed",
+   "said": []
+  },
+  "AcknowledgementsTests/mesaShowsItsOwnNoticeAndHeaderInsteadOfAFilledTemplate()": {
+   "duration": "0.01s",
+   "result": "Passed",
+   "said": []
+  },
+  "AcknowledgementsTests/theBundledNoticeKeepsOriginalWrapsAndCommentMarkers()": {
+   "duration": "0.012s",
+   "result": "Passed",
+   "said": []
+  },
+  "AcknowledgementsTests/theBundledResourceDecodes()": {
+   "duration": "0.02s",
+   "result": "Passed",
+   "said": []
+  },
+  "AcknowledgementsTests/theSystemIsFirstAndUserModeLinuxIsNotListed()": {
+   "duration": "0.0095s",
+   "result": "Passed",
+   "said": []
+  },
+  "AcknowledgementsTests/theTranslatedLibrariesHaveTheirOwnParagraphAndTitle()": {
+   "duration": "0.0099s",
+   "result": "Passed",
+   "said": []
+  },
+  "AcknowledgementsTests/translatedLibrariesAreOpenedFromAndroidAndShownOnlyWithTheirFramework()": {
+   "duration": "0.012s",
+   "result": "Passed",
+   "said": []
+  },
+  "AutomationHoldTests/anAutomationLaunchHoldsTheHostForTheRequestedTime()": {
+   "duration": "0.00018s",
+   "result": "Passed",
+   "said": []
+  },
+  "BackupRowTests/theSwitchSaysWhatItIncludesAndWhetherItIsOn()": {
+   "duration": "0.32s",
+   "result": "Passed",
+   "said": []
+  },
+  "ConsoleSinkTests/aPowerRequestThatInitRefusesIsNoPowerOff()": {
+   "duration": "0.0007s",
+   "result": "Passed",
+   "said": []
+  },
+  "ConsoleSinkTests/completionAndGoingDownAreHandedOnInTheOrderOfTheirLines()": {
+   "duration": "0.0015s",
+   "result": "Passed",
+   "said": []
+  },
+  "ConsoleSinkTests/firstByteIsObservedOncePerBootAndOnlyOnTheBootScreen()": {
+   "duration": "0.00052s",
+   "result": "Passed",
+   "said": []
+  },
+  "ConsoleSinkTests/initsRecordOfAnAcceptedShutdownIsHeardOnceHoweverTheConsoleSplitsIt()": {
+   "duration": "0.0005s",
+   "result": "Passed",
+   "said": []
+  },
+  "ConsoleSinkTests/milestonesArriveInOrderAcrossChunks()": {
+   "duration": "0.0011s",
+   "result": "Passed",
+   "said": []
+  },
+  "ConsoleSinkTests/onlyAndroidBootingIsABootCompletion()": {
+   "duration": "0.00042s",
+   "result": "Passed",
+   "said": []
+  },
+  "ConsoleSinkTests/theMilestonesAroundAGoingDownAreHandedOnWithTheLinesTheyCameWith()": {
+   "duration": "0.00036s",
+   "result": "Passed",
+   "said": []
+  },
+  "DefaultGuestTests/theDefaultRangeIsTheRulesRange()": {
+   "duration": "0.00023s",
+   "result": "Passed",
+   "said": []
+  },
+  "DefaultGuestTests/theFixturesAreTheLoadersBoundsAndTheCoreLimitIsEightAtMost()": {
+   "duration": "0.037s",
+   "result": "Failed",
+   "said": [
+    "Expectation failed: (1...8).map { policy.maximumMiB(vCPUs: $0) } == bounds\n(1...8).map { policy.maximumMiB(vCPUs: $0) } \u2192 [7168, 7168, 7168, 7168, 7168, 7168, 7168, 7168]\nbounds \u2192 [7616, 7616, 7552, 7552, 7488, 7488, 7488, 7488]: limit 8192 MiB"
+   ]
+  },
+  "DisplayOptionsStoreTests/optionsSurviveTheStore()": {
+   "duration": "0.0044s",
+   "result": "Passed",
+   "said": []
+  },
+  "DisplayOptionsStoreTests/theMemoryLimitIsReadOrNone()": {
+   "duration": "0.00037s",
+   "result": "Passed",
+   "said": []
+  },
+  "DisplaySheetTests/aDisplayWithAHousingListsThreeChoicesAndDimsTheWholeScreenWithoutTheHelper()": {
+   "duration": "3s",
+   "result": "Passed",
+   "said": []
+  },
+  "DisplaySheetTests/aDisplayWithNoScreenAreaHasNoSuchGroup()": {
+   "duration": "3s",
+   "result": "Passed",
+   "said": []
+  },
+  "DisplaySheetTests/aDisplayWithoutAHousingListsTwoChoicesAndNeverDimsTheWholeScreen()": {
+   "duration": "10s",
+   "result": "Passed",
+   "said": []
+  },
+  "DisplaySheetTests/aNarrowDisplayDoesNotListTheDensitiesThatLeaveAndroidNoRoom()": {
+   "duration": "1s",
+   "result": "Passed",
+   "said": []
+  },
+  "DisplaySheetTests/aPickSurvivesTheDisplayChangingWhileTheSheetIsOpen()": {
+   "duration": "6s",
+   "result": "Passed",
+   "said": []
+  },
+  "DisplaySheetTests/aPickThatReturnsToTheTickTheDisplayShowedWhenPickingBeganSavesNothing()": {
+   "duration": "7s",
+   "result": "Passed",
+   "said": []
+  },
+  "DisplaySheetTests/aPickTheDisplayDoesNotListShowsTheRowThatStandsForIt()": {
+   "duration": "8s",
+   "result": "Passed",
+   "said": []
+  },
+  "DisplaySheetTests/aPickedResolutionSurvivesTheScreensChoicesChanging()": {
+   "duration": "5s",
+   "result": "Passed",
+   "said": []
+  },
+  "DisplaySheetTests/aRateIsADraftThatSaveKeepsAndCancelDrops(_:_:)": {
+   "duration": "16s",
+   "result": "Passed",
+   "said": []
+  },
+  "DisplaySheetTests/aSaveWithNoRowLeavesTheStoredSetting(_:)": {
+   "duration": "9s",
+   "result": "Passed",
+   "said": []
+  },
+  "DisplaySheetTests/aScreenWithOneResolutionShowsItsRowTicked()": {
+   "duration": "1s",
+   "result": "Passed",
+   "said": []
+  },
+  "DisplaySheetTests/aSwipeDownDropsNoPick()": {
+   "duration": "8s",
+   "result": "Passed",
+   "said": []
+  },
+  "DisplaySheetTests/aTapOnTheRowTickedForTheDisplayNowShownIsNoPick()": {
+   "duration": "6s",
+   "result": "Passed",
+   "said": []
+  },
+  "DisplaySheetTests/aWholeScreenTheReleaseCannotTellIsNotRewrittenByOpeningTheSheet()": {
+   "duration": "1s",
+   "result": "Passed",
+   "said": []
+  },
+  "DisplaySheetTests/changeAlwaysHasTheRatesToOpen()": {
+   "duration": "5s",
+   "result": "Passed",
+   "said": []
+  },
+  "DisplaySheetTests/changeOpensTheSheet()": {
+   "duration": "1s",
+   "result": "Passed",
+   "said": []
+  },
+  "DisplaySheetTests/nativeIsKeptAsTheSymbol()": {
+   "duration": "3s",
+   "result": "Passed",
+   "said": []
+  },
+  "DisplaySheetTests/oneSaveKeepsBothAndCancelKeepsNeither()": {
+   "duration": "15s",
+   "result": "Passed",
+   "said": []
+  },
+  "DisplaySheetTests/oneSaveKeepsTheResolutionAndTheRateAndEitherAloneLeavesTheOther()": {
+   "duration": "29s",
+   "result": "Passed",
+   "said": []
+  },
+  "DisplaySheetTests/saveKeepsOnlyWhatWasChanged()": {
+   "duration": "7s",
+   "result": "Passed",
+   "said": []
+  },
+  "DisplaySheetTests/savingKeepsThePickedAreaAndNothingWhereTheTickDidNotChange()": {
+   "duration": "12s",
+   "result": "Passed",
+   "said": []
+  },
+  "DisplaySheetTests/theDensityAndTheOrientationAreDraftsThatSaveKeepsAndCancelDrops()": {
+   "duration": "16s",
+   "result": "Passed",
+   "said": []
+  },
+  "DisplaySheetTests/theListedPixelsFollowTheAreaBeingPicked()": {
+   "duration": "15s",
+   "result": "Passed",
+   "said": []
+  },
+  "DisplaySheetTests/theRatesAreAboveTheResolutionsWithHundredAndTwentyOnlyWhereOffered()": {
+   "duration": "4s",
+   "result": "Passed",
+   "said": []
+  },
+  "DisplaySheetTests/theReasonAnAreaCannotBePickedIsNotDimmed()": {
+   "duration": "3s",
+   "result": "Passed",
+   "said": []
+  },
+  "DisplaySheetTests/theRowFollowsTheResolutionTickedAndNotTheOneSaved()": {
+   "duration": "14s",
+   "result": "Passed",
+   "said": []
+  },
+  "DisplaySheetTests/theRowNamesAScreenAreaOnADisplayThatFolds(_:)": {
+   "duration": "4s",
+   "result": "Passed",
+   "said": []
+  },
+  "DisplaySheetTests/theRowNamesAScreenAreaOnEveryOfferedDeviceOnAnyRelease()": {
+   "duration": "14s",
+   "result": "Passed",
+   "said": []
+  },
+  "DisplaySheetTests/theRowNamesTheChoiceTheDisplayWillGetAndChangeIsAButton()": {
+   "duration": "15s",
+   "result": "Passed",
+   "said": []
+  },
+  "DisplaySheetTests/theRowSaysTheRefreshRateOfTheNextStart()": {
+   "duration": "7s",
+   "result": "Passed",
+   "said": []
+  },
+  "DisplaySheetTests/theRowStandsBeforeStorageAndNeedsAMachine(_:)": {
+   "duration": "2s",
+   "result": "Passed",
+   "said": []
+  },
+  "DisplaySheetTests/theRowStatesThePixelsTheGuestWillGet()": {
+   "duration": "10s",
+   "result": "Passed",
+   "said": []
+  },
+  "DisplaySheetTests/theRowsLineIsThePixelsTheScreenAreaAndTheRate()": {
+   "duration": "0.19s",
+   "result": "Passed",
+   "said": []
+  },
+  "DisplaySheetTests/theSheetListsEveryResolutionSharpestFirstWithItsDensity()": {
+   "duration": "1s",
+   "result": "Passed",
+   "said": []
+  },
+  "DisplaySheetTests/theSheetReadsAreaThenRateThenResolutionThenTheFooter()": {
+   "duration": "1s",
+   "result": "Passed",
+   "said": []
+  },
+  "DisplaySheetTests/theSheetTicksTheLowerDefaultOnADeviceHeldToFourGiBOrLess()": {
+   "duration": "1s",
+   "result": "Passed",
+   "said": []
+  },
+  "DisplaySheetTests/theSizeForAnAreaIsHomesWhereThePickChangesNothing()": {
+   "duration": "0.1s",
+   "result": "Passed",
+   "said": []
+  },
+  "DisplaySheetTests/voiceControlFindsChangeAndTheAreaRowsByWhatIsDrawn()": {
+   "duration": "4s",
+   "result": "Passed",
+   "said": []
+  },
+  "FoldSessionHostingTests/aCardInASheetsOwnFrameIsNotPaddedAwayByTheWindowsHalves(_:)": {
+   "duration": "0.81s",
+   "result": "Passed",
+   "said": []
+  },
+  "FoldSessionHostingTests/aCardTallerThanItsPlaceIsCentredOnItExceptOnABentHalf(_:)": {
+   "duration": "0.83s",
+   "result": "Passed",
+   "said": []
+  },
+  "FoldSessionHostingTests/aDisplayThatDoesNotFoldHasNoPoseAndKeepsItsLayout()": {
+   "duration": "0.051s",
+   "result": "Passed",
+   "said": []
+  },
+  "FoldSessionHostingTests/aFoldThatReversesBeforeTheDeckHasSettledLeavesTheWayBackNamingTheEdge(_:)": {
+   "duration": "2s",
+   "result": "Passed",
+   "said": []
+  },
+  "FoldSessionHostingTests/aHingeThatReportsLateWithAnUnsettledReadingStillBootsToldTheSettledShape()": {
+   "duration": "1s",
+   "result": "Passed",
+   "said": []
+  },
+  "FoldSessionHostingTests/aNoticeIsInTheHudOfEveryPose(_:)": {
+   "duration": "0.24s",
+   "result": "Passed",
+   "said": []
+  },
+  "FoldSessionHostingTests/aPlaceLeftHighOnTheInnerDisplayIsKeptToTheCoversRangeWhenThePhoneFolds()": {
+   "duration": "3s",
+   "result": "Passed",
+   "said": []
+  },
+  "FoldSessionHostingTests/aSceneThatDoesNotFillItsScreenKeepsTheGuestAboveTheStrip(_:_:)": {
+   "duration": "0.52s",
+   "result": "Passed",
+   "said": []
+  },
+  "FoldSessionHostingTests/aSheetRisesToTheFoldOnlyWhileTheDeviceStandsBent(_:)": {
+   "duration": "0.87s",
+   "result": "Passed",
+   "said": []
+  },
+  "FoldSessionHostingTests/aStartAtLaunchOnTheTurnedInnerDisplayWaitsForTheHingeAndBootsToldItsShape()": {
+   "duration": "1s",
+   "result": "Passed",
+   "said": []
+  },
+  "FoldSessionHostingTests/aStartAtLaunchWhoseHingeNeverReportsStartsAsBeforeWhenTheBoundPasses()": {
+   "duration": "1s",
+   "result": "Passed",
+   "said": []
+  },
+  "FoldSessionHostingTests/everyPopupIsTheIPadsWhenFlatAndKeepsToAHalfWhenBent(_:_:)": {
+   "duration": "2s",
+   "result": "Passed",
+   "said": []
+  },
+  "FoldSessionHostingTests/flatTheStatisticsHangCentredFromTheTopOfTheDisplayAsOnAnIPad(_:)": {
+   "duration": "1s",
+   "result": "Passed",
+   "said": []
+  },
+  "FoldSessionHostingTests/homeIsTheIPadsListWhenFlatAndTwoPagesWhenBent(_:)": {
+   "duration": "1s",
+   "result": "Passed",
+   "said": []
+  },
+  "FoldSessionHostingTests/homesResolutionFollowsTheScreenArea(_:_:)": {
+   "duration": "1s",
+   "result": "Passed",
+   "said": []
+  },
+  "FoldSessionHostingTests/importIsARoundToolbarButtonOnTheCoverAndLabelledInTheBarElsewhere(_:)": {
+   "duration": "2s",
+   "result": "Passed",
+   "said": []
+  },
+  "FoldSessionHostingTests/nothingOfAndariumsIsOnTheFoldWhenTheGuestSpansItWhileBent(_:)": {
+   "duration": "2s",
+   "result": "Passed",
+   "said": []
+  },
+  "FoldSessionHostingTests/onTheCoverUnderWholeScreenTheKeysAreTheClosedOnesFromTheStart()": {
+   "duration": "11s",
+   "result": "Passed",
+   "said": []
+  },
+  "FoldSessionHostingTests/recoveryKeepsTheGuestAboveTheStrip(_:_:)": {
+   "duration": "0.29s",
+   "result": "Passed",
+   "said": []
+  },
+  "FoldSessionHostingTests/standingTheLowerHalfHoldsTheKeysAndTheFoldHoldsNothing()": {
+   "duration": "1s",
+   "result": "Passed",
+   "said": []
+  },
+  "FoldSessionHostingTests/theGuestIsNeverReplacedAndIsResizedOnlyWhereItsShapeChanges(_:)": {
+   "duration": "2s",
+   "result": "Passed",
+   "said": []
+  },
+  "FoldSessionHostingTests/theGuestIsWhereThePlanPutsItInEveryPose(_:_:)": {
+   "duration": "0.42s",
+   "result": "Passed",
+   "said": []
+  },
+  "FoldSessionHostingTests/theInnerDisplayTurnsTheGuestAsAnIPadDoesAndTheCoverAsAnIPhoneDoes(_:)": {
+   "duration": "0.6s",
+   "result": "Passed",
+   "said": []
+  },
+  "FoldSessionHostingTests/theKeysTheStatisticsAndTheNoticesKeepToTheSafeAreaWhateverTheGuestTakes(_:_:)": {
+   "duration": "3s",
+   "result": "Passed",
+   "said": []
+  },
+  "FoldSessionHostingTests/theReadingsAndTheWayBackFollowTheKeysFromTheEdgeToTheDeckAndBack()": {
+   "duration": "4s",
+   "result": "Passed",
+   "said": []
+  },
+  "FoldSessionHostingTests/theStatisticsAreReadBeforeTheKeys(_:)": {
+   "duration": "1s",
+   "result": "Passed",
+   "said": []
+  },
+  "FoldSessionHostingTests/theSwitchChangedDuringARunResizesTheGuestOnce(_:_:)": {
+   "duration": "2s",
+   "result": "Passed",
+   "said": []
+  },
+  "FoldSessionHostingTests/theTipAtAnUnfoldLetsATouchOnTheKeysThrough(_:)": {
+   "duration": "0.64s",
+   "result": "Passed",
+   "said": []
+  },
+  "FoldSessionHostingTests/turningTheDisplayWithASheetOpenKeepsItsContent(_:)": {
+   "duration": "2s",
+   "result": "Passed",
+   "said": []
+  },
+  "FoldSessionHostingTests/welcomeIsInAScrollViewOnlyWhileBent(_:)": {
+   "duration": "1s",
+   "result": "Passed",
+   "said": []
+  },
+  "FoldSessionHostingTests/welcomeIsTheIPadsWhenFlatAndOnAHalfWhenBent(_:)": {
+   "duration": "1s",
+   "result": "Passed",
+   "said": []
+  },
+  "FoldSessionHostingTests/welcomeWithProfilesIsInAScrollViewInEveryPose(_:)": {
+   "duration": "0.96s",
+   "result": "Passed",
+   "said": []
+  },
+  "FoldSessionHostingTests/withTheHelperTheGuestTakesTheStripOnceAndroidHasAnswered(_:)": {
+   "duration": "1s",
+   "result": "Passed",
+   "said": []
+  },
+  "HighRefreshTests/aLaunchStatesTheSettingWithOneOrZero()": {
+   "duration": "0.00024s",
+   "result": "Passed",
+   "said": []
+  },
+  "HighRefreshTests/aLaunchThatDecidedTheSettingLeavesTheStoredChoice()": {
+   "duration": "0.0067s",
+   "result": "Passed",
+   "said": []
+  },
+  "HighRefreshTests/aLaunchThatStatesTheSettingIsAHarnessLaunch()": {
+   "duration": "0.00026s",
+   "result": "Passed",
+   "said": []
+  },
+  "HighRefreshTests/aMoveToAnotherScreenChangesTheOfferAndAnyReadingOfItsRate()": {
+   "duration": "0.0015s",
+   "result": "Passed",
+   "said": []
+  },
+  "HighRefreshTests/aStartAsksForTheDisplayOnlyWhenTheSettingIsOnAndTheScreenCanShowIt()": {
+   "duration": "0.0012s",
+   "result": "Passed",
+   "said": []
+  },
+  "HighRefreshTests/aStatedScreenWinsOverTheReadOne()": {
+   "duration": "0.002s",
+   "result": "Passed",
+   "said": []
+  },
+  "HighRefreshTests/theBootRequestCarriesTheBitOnlyWhenAsked()": {
+   "duration": "0.00097s",
+   "result": "Passed",
+   "said": []
+  },
+  "HighRefreshTests/theChoiceIsWrittenWhenMadeAndASecondSessionReadsIt()": {
+   "duration": "0.0077s",
+   "result": "Passed",
+   "said": []
+  },
+  "HighRefreshTests/theLowPowerMonitorReadsNowOnAChangeAndOnRefreshAndSaysNoneWhenItStops()": {
+   "duration": "0.00078s",
+   "result": "Passed",
+   "said": []
+  },
+  "HighRefreshTests/theRunHasWhatTheRuntimeGrantedNotWhatTheStartAsked()": {
+   "duration": "0.0017s",
+   "result": "Passed",
+   "said": []
+  },
+  "HighRefreshTests/theSettingDoesNotChangeTheDisplayOfARunThatIsGoing()": {
+   "duration": "0.0014s",
+   "result": "Passed",
+   "said": []
+  },
+  "HighRefreshTests/theSettingIsNotOfferedOnAMac()": {
+   "duration": "0.00089s",
+   "result": "Passed",
+   "said": []
+  },
+  "HighRefreshTests/theSettingIsNotOfferedToAnIPadAppOnAVisionProOrAMac()": {
+   "duration": "0.0023s",
+   "result": "Passed",
+   "said": []
+  },
+  "HighRefreshTests/theSettingIsNotOfferedWhileTheDisplaySizeCannotStateIt()": {
+   "duration": "0.0014s",
+   "result": "Passed",
+   "said": []
+  },
+  "HighRefreshTests/theSettingIsOffAndNotOfferedUntilTheScreenSaysItShowsAtLeastOneHundred()": {
+   "duration": "0.044s",
+   "result": "Passed",
+   "said": []
+  },
+  "HomeMenuTests/eachItemDoesWhatItsEntranceDid()": {
+   "duration": "0.00068s",
+   "result": "Passed",
+   "said": []
+  },
+  "HomeMenuTests/eachItemIsThereWhereItsFeatureIsAvailable()": {
+   "duration": "0.0018s",
+   "result": "Passed",
+   "said": []
+  },
+  "HomeMenuTests/infoHoldsNoSendFeedbackSection()": {
+   "duration": "0.49s",
+   "result": "Passed",
+   "said": []
+  },
+  "HomeMenuTests/sendFeedbackOpensOverHomeFromTheMenu()": {
+   "duration": "2s",
+   "result": "Passed",
+   "said": []
+  },
+  "HomeMenuTests/theMenuSaysItsItemsInEachLanguage(language:)": {
+   "duration": "0.0039s",
+   "result": "Passed",
+   "said": []
+  },
+  "HomeMenuTests/theOpenMenuOffersEachItemToVoiceOver()": {
+   "duration": "1s",
+   "result": "Passed",
+   "said": []
+  },
+  "HomeMenuTests/theToolbarHoldsOneMenuInPlaceOfTheInfoButton(onHome:)": {
+   "duration": "0.68s",
+   "result": "Passed",
+   "said": []
+  },
+  "HomeMenuTests/voiceOverFindsTheMenuAsTheInfoButton()": {
+   "duration": "0.79s",
+   "result": "Passed",
+   "said": []
+  },
+  "HomeMenuTests/withNothingConfiguredInfoIsThePlainButtonAgain()": {
+   "duration": "1s",
+   "result": "Passed",
+   "said": []
+  },
+  "HomePerformanceTests/aStatusWithAStepIsOneLinkAndOneWithoutIsPlainText()": {
+   "duration": "0.087s",
+   "result": "Passed",
+   "said": []
+  },
+  "HomePerformanceTests/jitHasNoSwitchAndTheSectionHasNoSwitchOfAnyOtherRow()": {
+   "duration": "0.055s",
+   "result": "Passed",
+   "said": []
+  },
+  "HomePerformanceTests/theControlIsNotInTheRowWhileAGuestRuns()": {
+   "duration": "0.074s",
+   "result": "Passed",
+   "said": []
+  },
+  "HomePerformanceTests/theHundredAndTwentyHertzRowIsNotInVirtualMachineAnyMore()": {
+   "duration": "0.079s",
+   "result": "Passed",
+   "said": []
+  },
+  "HomePerformanceTests/theNoteIsBeneathTheJitGroupInEveryStateOfTheStatus()": {
+   "duration": "0.22s",
+   "result": "Passed",
+   "said": []
+  },
+  "HomePerformanceTests/theNoteIsTheChosenSentence()": {
+   "duration": "0.043s",
+   "result": "Passed",
+   "said": []
+  },
+  "HomePerformanceTests/theSectionHoldsJitAloneOnAScreenThatShowsSixtyAndOnOneThatShowsMore()": {
+   "duration": "0.086s",
+   "result": "Passed",
+   "said": []
+  },
+  "HomePerformanceTests/theSectionIsOneHeadingWithJitsStatusAndItsNoteLast()": {
+   "duration": "0.16s",
+   "result": "Passed",
+   "said": []
+  },
+  "HomePerformanceTests/theSectionIsTheSameWhetherOrNotTheBuildCarriesTheTranslatedLibraries()": {
+   "duration": "0.11s",
+   "result": "Passed",
+   "said": []
+  },
+  "HomePerformanceTests/whereStikDebugCanBeOpenedTheRowOffersTurnOnJitAndShowsTheWaitAndTheTimeout()": {
+   "duration": "0.064s",
+   "result": "Passed",
+   "said": []
+  },
+  "HomePerformanceTests/withNoGuestThereIsNoSection()": {
+   "duration": "1s",
+   "result": "Passed",
+   "said": []
+  },
+  "HomePerformanceTests/withNoRowThereIsNoSection()": {
+   "duration": "2s",
+   "result": "Passed",
+   "said": []
+  },
+  "HostDeviceTests/theHostReadsThisDevice()": {
+   "duration": "0.0039s",
+   "result": "Passed",
+   "said": []
+  },
+  "LaunchEnvironmentTests/aHarnessLaunchThatStatesZeroKeepsTheLibrariesOutAndOneChangesNothing()": {
+   "duration": "0.0011s",
+   "result": "Passed",
+   "said": []
+  },
+  "LaunchEnvironmentTests/aLaunchThatOnlySilencesHapticsIsStillThePersonsLaunch()": {
+   "duration": "0.0013s",
+   "result": "Passed",
+   "said": []
+  },
+  "LaunchEnvironmentTests/aLaunchThatOnlyStatesBluetoothLEIsStillThePersonsLaunch()": {
+   "duration": "0.00018s",
+   "result": "Passed",
+   "said": []
+  },
+  "LaunchEnvironmentTests/aLaunchThatOnlyStatesTheBackgroundModesIsStillThePersonsLaunch()": {
+   "duration": "0.00055s",
+   "result": "Passed",
+   "said": []
+  },
+  "LaunchEnvironmentTests/aLaunchThatOnlyStatesTheBluetoothReportIsStillThePersonsLaunch()": {
+   "duration": "0.00029s",
+   "result": "Passed",
+   "said": []
+  },
+  "LaunchEnvironmentTests/aLaunchThatStatesTheScreenAreaStartsWithItAndKeepsNothing()": {
+   "duration": "0.022s",
+   "result": "Passed",
+   "said": []
+  },
+  "LaunchEnvironmentTests/aLaunchThatStatesTheThermalStateIsAHarnesss()": {
+   "duration": "0.00027s",
+   "result": "Passed",
+   "said": []
+  },
+  "LaunchEnvironmentTests/aPersonsLaunchRemovesTheStoredJitSwitchAndAHarnessLaunchLeavesIt()": {
+   "duration": "0.17s",
+   "result": "Passed",
+   "said": []
+  },
+  "LaunchEnvironmentTests/anInputProbeLaunchAppliesTheSilentPhoneToo()": {
+   "duration": "0.043s",
+   "result": "Passed",
+   "said": []
+  },
+  "LaunchEnvironmentTests/bluetoothLEIsAvailableOnlyWhenTheLaunchSaysOn()": {
+   "duration": "0.00028s",
+   "result": "Passed",
+   "said": []
+  },
+  "LaunchEnvironmentTests/everyHarnessLaunchStartsTheSideKeysOpaqueAndKeepsNothing()": {
+   "duration": "0.0074s",
+   "result": "Passed",
+   "said": []
+  },
+  "LaunchEnvironmentTests/everyLaunchKeepsTheLibrariesInUnlessItStatesZero()": {
+   "duration": "0.21s",
+   "result": "Passed",
+   "said": []
+  },
+  "LaunchEnvironmentTests/everySettingHasItsOwnName()": {
+   "duration": "0.04s",
+   "result": "Passed",
+   "said": []
+  },
+  "LaunchEnvironmentTests/isolatedGuestsHaveSeparateStorage()": {
+   "duration": "0.001s",
+   "result": "Passed",
+   "said": []
+  },
+  "LaunchEnvironmentTests/kernariumsBootModeAsksForARecoveryStartOnly()": {
+   "duration": "0.0059s",
+   "result": "Passed",
+   "said": []
+  },
+  "LaunchEnvironmentTests/readsTheNamesOfKernariumAndAndarium()": {
+   "duration": "0.0005s",
+   "result": "Passed",
+   "said": []
+  },
+  "LaunchEnvironmentTests/theBackgroundModesAreOfferedUnlessTheLaunchSaysOff()": {
+   "duration": "0.00053s",
+   "result": "Passed",
+   "said": []
+  },
+  "LaunchEnvironmentTests/theBluetoothReportPeriodIsWholeSecondsFromFiveToSixHundredAndAnythingElseIsNoSetting()": {
+   "duration": "0.0092s",
+   "result": "Passed",
+   "said": []
+  },
+  "LaunchEnvironmentTests/theDisplayScaleIsStatedByNameOrByTheEarlierRetinaName()": {
+   "duration": "0.00012s",
+   "result": "Passed",
+   "said": []
+  },
+  "LaunchEnvironmentTests/theEngineSelectionAloneLeavesTheLaunchThePersons()": {
+   "duration": "0.011s",
+   "result": "Passed",
+   "said": []
+  },
+  "LaunchEnvironmentTests/theHapticsSettingSilencesALaunchOnlyWhenItIsZero()": {
+   "duration": "0.00051s",
+   "result": "Passed",
+   "said": []
+  },
+  "LaunchEnvironmentTests/theInputProbeModelNeitherInheritsNorWritesTheScreenAreaChoice()": {
+   "duration": "0.018s",
+   "result": "Passed",
+   "said": []
+  },
+  "LaunchEnvironmentTests/theInputProbeModelStartsWithTheScreenAreaALaunchStates()": {
+   "duration": "0.014s",
+   "result": "Passed",
+   "said": []
+  },
+  "LaunchEnvironmentTests/theModelOfAHarnessLaunchDoesNotInheritTheScreenAreaChoice()": {
+   "duration": "0.045s",
+   "result": "Passed",
+   "said": []
+  },
+  "LaunchEnvironmentTests/theModelOfAHarnessLaunchHasOpaqueSideKeysAndKeepsNothing()": {
+   "duration": "0.051s",
+   "result": "Passed",
+   "said": []
+  },
+  "LaunchEnvironmentTests/theModelOfAJitOnlyLaunchDoesNotInheritOrKeepTheScreenAreaChoice()": {
+   "duration": "0.032s",
+   "result": "Passed",
+   "said": []
+  },
+  "LaunchEnvironmentTests/theModelOfALaunchHasTheEnginePolicyItsEnvironmentStates()": {
+   "duration": "0.087s",
+   "result": "Passed",
+   "said": []
+  },
+  "LaunchEnvironmentTests/theModelOfALaunchOffersBluetoothLEOnlyWhenTheLaunchStatesIt()": {
+   "duration": "0.11s",
+   "result": "Passed",
+   "said": []
+  },
+  "LaunchEnvironmentTests/theModelOfALaunchOffersTheModesUnlessTheLaunchTurnsThemOff()": {
+   "duration": "0.1s",
+   "result": "Passed",
+   "said": []
+  },
+  "LaunchEnvironmentTests/theModelOfALaunchThatStatesZeroKeepsTheLibrariesOutOfItsStarts()": {
+   "duration": "0.033s",
+   "result": "Passed",
+   "said": []
+  },
+  "LaunchEnvironmentTests/theModelOfAPersonsLaunchCarriesTheEarlierSwitchOver()": {
+   "duration": "0.057s",
+   "result": "Passed",
+   "said": []
+  },
+  "LaunchEnvironmentTests/theModelOfAPersonsLaunchReadsTheKeptSideKeysOpacity()": {
+   "duration": "0.035s",
+   "result": "Passed",
+   "said": []
+  },
+  "LaunchEnvironmentTests/theModelOfASilencedLaunchPlaysNoHapticsAndKeepsTheChoice()": {
+   "duration": "0.045s",
+   "result": "Passed",
+   "said": []
+  },
+  "LaunchEnvironmentTests/theRemovalGuardIsNarrowerThanTheReleaseNotes()": {
+   "duration": "0.039s",
+   "result": "Passed",
+   "said": []
+  },
+  "LaunchEnvironmentTests/theThermalStateIsStatedByNameAndAnythingElseIsNoSetting()": {
+   "duration": "0.0028s",
+   "result": "Passed",
+   "said": []
+  },
+  "LocalizationTests/aCountIsPluralInEnglishAndSpanishAndInOneFormInTheOthers()": {
+   "duration": "0.029s",
+   "result": "Passed",
+   "said": []
+  },
+  "LocalizationTests/aPortIsWrittenWithoutGrouping()": {
+   "duration": "0.00044s",
+   "result": "Passed",
+   "said": []
+  },
+  "LocalizationTests/aScreenIsTranslated(language:)": {
+   "duration": "0.048s",
+   "result": "Passed",
+   "said": []
+  },
+  "LocalizationTests/aScreenReaderThatDidNotStartIsToldInTheLanguage(language:)": {
+   "duration": "0.0013s",
+   "result": "Passed",
+   "said": []
+  },
+  "LocalizationTests/everyNoteOfTheReleasesIsTranslated(language:)": {
+   "duration": "0.034s",
+   "result": "Passed",
+   "said": []
+  },
+  "LocalizationTests/theApplicationShipsEveryLanguage()": {
+   "duration": "0.00038s",
+   "result": "Passed",
+   "said": []
+  },
+  "LocalizationTests/theBluetoothKeyIsThereOnlyWhereTheRadioIsCompiledIn()": {
+   "duration": "0.0015s",
+   "result": "Passed",
+   "said": []
+  },
+  "LocalizationTests/theBluetoothPromptTextInSpanishNamesTheRow()": {
+   "duration": "0.00018s",
+   "result": "Passed",
+   "said": []
+  },
+  "LocalizationTests/theBluetoothPromptTextIsTheApprovedOne(language:)": {
+   "duration": "0.031s",
+   "result": "Passed",
+   "said": []
+  },
+  "LocalizationTests/theBluetoothWordsAreSaidInSpanish()": {
+   "duration": "0.0031s",
+   "result": "Passed",
+   "said": []
+  },
+  "LocalizationTests/theBluetoothWordsAreTheApprovedOnes(language:)": {
+   "duration": "0.025s",
+   "result": "Passed",
+   "said": []
+  },
+  "LocalizationTests/theCameraWordsAreTranslated(language:)": {
+   "duration": "0.003s",
+   "result": "Passed",
+   "said": []
+  },
+  "LocalizationTests/theJitNoteIsTranslatedAndKeepsTheName(language:)": {
+   "duration": "0.004s",
+   "result": "Passed",
+   "said": []
+  },
+  "LocalizationTests/thePermissionTextsAreTranslated(language:)": {
+   "duration": "0.0075s",
+   "result": "Passed",
+   "said": []
+  },
+  "LocalizationTests/theReviewedWordsAreSaid()": {
+   "duration": "0.0045s",
+   "result": "Passed",
+   "said": []
+  },
+  "LocalizationTests/theScreenReadersFailureIsJoinedAsTheLanguageJoinsSentences(language:)": {
+   "duration": "0.0053s",
+   "result": "Passed",
+   "said": []
+  },
+  "LocalizationTests/theTestsRunInEnglish()": {
+   "duration": "0.0013s",
+   "result": "Passed",
+   "said": []
+  },
+  "LocalizationTests/theWordsTheRowSaysAreThoseOfTheApprovedTable()": {
+   "duration": "0.00039s",
+   "result": "Passed",
+   "said": []
+  },
+  "PerformanceReportsTests/aMeasurementClosesSettingsAndComesBackWithItsReport()": {
+   "duration": "1s",
+   "result": "Passed",
+   "said": []
+  },
+  "PerformanceReportsTests/aMeasurementCutShortSaysSoAndMakesNoReport()": {
+   "duration": "0.22s",
+   "result": "Passed",
+   "said": []
+  },
+  "PerformanceReportsTests/nothingIsMeasuredOnHome()": {
+   "duration": "0.0031s",
+   "result": "Passed",
+   "said": []
+  },
+  "PerformanceReportsTests/thePageHasTheButtonAndSaysThatSettingsCloses()": {
+   "duration": "0.19s",
+   "result": "Passed",
+   "said": []
+  },
+  "PerformanceReportsTests/theReportSaysItsFiguresInWords()": {
+   "duration": "0.012s",
+   "result": "Passed",
+   "said": []
+  },
+  "PreferenceKeeperTests/aChoiceMadeAfterTheMigrationSurvivesASaveAndAReload()": {
+   "duration": "0.019s",
+   "result": "Passed",
+   "said": []
+  },
+  "PreferenceKeeperTests/aChoiceOfResolutionIsWrittenWhenMade()": {
+   "duration": "0.019s",
+   "result": "Passed",
+   "said": []
+  },
+  "PreferenceKeeperTests/aFreshModelKeepsTheStatisticsOffAndTheDisplayWithoutAChoice()": {
+   "duration": "0.062s",
+   "result": "Passed",
+   "said": []
+  },
+  "PreferenceKeeperTests/aLaunchThatDecidedTheHeatLimitLeavesTheStoredChoice()": {
+   "duration": "0.0093s",
+   "result": "Passed",
+   "said": []
+  },
+  "PreferenceKeeperTests/aLaunchThatDecidedThePointerLeavesTheStoredChoice()": {
+   "duration": "0.0083s",
+   "result": "Passed",
+   "said": []
+  },
+  "PreferenceKeeperTests/aLaunchThatDecidedTheScreenAreaLeavesTheStoredChoice()": {
+   "duration": "0.0075s",
+   "result": "Passed",
+   "said": []
+  },
+  "PreferenceKeeperTests/aLaunchThatDecidedTheSideKeysOpacityLeavesTheStoredChoice()": {
+   "duration": "0.0081s",
+   "result": "Passed",
+   "said": []
+  },
+  "PreferenceKeeperTests/aLaunchThatDecidedTheStatisticsWritesNone()": {
+   "duration": "0.0073s",
+   "result": "Passed",
+   "said": []
+  },
+  "PreferenceKeeperTests/aLaunchThatStatedTheResolutionLeavesTheStoredChoice()": {
+   "duration": "0.015s",
+   "result": "Passed",
+   "said": []
+  },
+  "PreferenceKeeperTests/aStoredRetinaModeIsNoChoiceWhenTheOptionsAreRead()": {
+   "duration": "0.015s",
+   "result": "Passed",
+   "said": []
+  },
+  "PreferenceKeeperTests/aValueTheLaunchDecidedIsNotKept()": {
+   "duration": "0.0011s",
+   "result": "Passed",
+   "said": []
+  },
+  "PreferenceKeeperTests/anUnrelatedChangeWritesNoValueOfTheScreenArea()": {
+   "duration": "0.0058s",
+   "result": "Passed",
+   "said": []
+  },
+  "PreferenceKeeperTests/theHeatLimitChoiceIsWrittenWhenMadeAndASecondSessionReadsIt()": {
+   "duration": "0.012s",
+   "result": "Passed",
+   "said": []
+  },
+  "PreferenceKeeperTests/theKeeperLeavesWhatTheRetiredAotSwitchStoredAlone()": {
+   "duration": "0.017s",
+   "result": "Passed",
+   "said": []
+  },
+  "PreferenceKeeperTests/thePointerChoiceIsWrittenWhenMade()": {
+   "duration": "0.01s",
+   "result": "Passed",
+   "said": []
+  },
+  "PreferenceKeeperTests/theScreenAreaChoiceIsWrittenWhenMadeAndASecondSessionReadsIt()": {
+   "duration": "0.018s",
+   "result": "Passed",
+   "said": []
+  },
+  "PreferenceKeeperTests/theSideKeysOpacityIsWrittenWhenChosenAndAFreshModelWritesNone()": {
+   "duration": "0.015s",
+   "result": "Passed",
+   "said": []
+  },
+  "PreferenceKeeperTests/theStatisticsToggleIsWrittenWhenItChanges()": {
+   "duration": "0.015s",
+   "result": "Passed",
+   "said": []
+  },
+  "PresetSectionTests/aNewMachineIsBalancedAndAProfileAppliesEverySettingOfItsOwn()": {
+   "duration": "0.0015s",
+   "result": "Passed",
+   "said": []
+  },
+  "PresetSectionTests/aSettingChangedByHandLeavesNoProfileInForceUntilItIsBack()": {
+   "duration": "0.00057s",
+   "result": "Passed",
+   "said": []
+  },
+  "PresetSectionTests/aStartTellsHundredAndTwentyOnlyWithTheDisplayThatHasIt()": {
+   "duration": "0.0013s",
+   "result": "Passed",
+   "said": []
+  },
+  "PresetSectionTests/homeSaysWhichSettingsToCheck()": {
+   "duration": "0.00083s",
+   "result": "Passed",
+   "said": []
+  },
+  "PresetSectionTests/theDensityTheOrientationAndMyProfileAreWrittenAndNotForAHarness()": {
+   "duration": "0.012s",
+   "result": "Passed",
+   "said": []
+  },
+  "PresetSectionTests/theFourthRowSavesTheSettingsAndThenAppliesThem()": {
+   "duration": "0.73s",
+   "result": "Passed",
+   "said": []
+  },
+  "PresetSectionTests/theRateAndTheProfileAreWrittenWhenChosenAndNotForAHarness()": {
+   "duration": "0.0094s",
+   "result": "Passed",
+   "said": []
+  },
+  "PresetSectionTests/theSectionListsTheThreeProfilesWithTheirValues()": {
+   "duration": "0.14s",
+   "result": "Passed",
+   "said": []
+  },
+  "PresetSectionTests/theSettingsSavedAsMyProfileComeBackWithOneTap()": {
+   "duration": "0.0018s",
+   "result": "Passed",
+   "said": []
+  },
+  "PresetSectionTests/thereIsNoSectionWithoutAMachine()": {
+   "duration": "0.47s",
+   "result": "Passed",
+   "said": []
+  },
+  "PresetSectionTests/whereMyProfileIsOneOfTheThreeTheOnePickedIsTicked()": {
+   "duration": "0.00069s",
+   "result": "Passed",
+   "said": []
+  },
+  "PresetSectionTests/whereTwoProfilesHaveTheSameValuesTheOnePickedIsInForce()": {
+   "duration": "0.00066s",
+   "result": "Passed",
+   "said": []
+  },
+  "RecoveryDisplayTests/recoveryRendersAndItsMenuPowersOff()": {
+   "duration": "",
+   "result": "Skipped",
+   "said": []
+  },
+  "ResolutionModelTests/aChoiceOnHomeIsKeptWhateverItIs()": {
+   "duration": "0.0017s",
+   "result": "Passed",
+   "said": []
+  },
+  "ResolutionModelTests/aKeptChoiceBeatsTheDefaultOnTheNextLaunch()": {
+   "duration": "0.0031s",
+   "result": "Passed",
+   "said": []
+  },
+  "ResolutionModelTests/aNumberThatIsNoChoiceOfThisScreenGoesToTheNearestChoice()": {
+   "duration": "0.0017s",
+   "result": "Passed",
+   "said": []
+  },
+  "ResolutionModelTests/aPersonWhoNeverChoseGetsTheDeviceDefault()": {
+   "duration": "0.0043s",
+   "result": "Passed",
+   "said": []
+  },
+  "ResolutionModelTests/aScreenWithOneChoiceStatesItAlone()": {
+   "duration": "0.0016s",
+   "result": "Passed",
+   "said": []
+  },
+  "ResolutionModelTests/homeStatesTheResolutionTheGuestWillGet()": {
+   "duration": "0.0021s",
+   "result": "Passed",
+   "said": []
+  },
+  "ResolutionModelTests/nothingIsKeptUntilThePersonChooses()": {
+   "duration": "0.036s",
+   "result": "Passed",
+   "said": []
+  },
+  "ResolutionModelTests/theDefaultStatesTheDensityItIsNamedFor()": {
+   "duration": "0.0055s",
+   "result": "Passed",
+   "said": []
+  },
+  "ResolutionModelTests/theLaunchStatesTheResolutionWithoutKeepingIt()": {
+   "duration": "0.00091s",
+   "result": "Passed",
+   "said": []
+  },
+  "ResolutionModelTests/thePreviewStatesAScreenAndADisplayTheWindowDoesNotOverride()": {
+   "duration": "0.0017s",
+   "result": "Passed",
+   "said": []
+  },
+  "ResolutionModelTests/theStatedResolutionFollowsTheWindowAsItResizes()": {
+   "duration": "0.0013s",
+   "result": "Passed",
+   "said": []
+  },
+  "RuntimeDisplayLifetimeTests/homeDoesNotRetainALayoutFromTheRetiredDisplay()": {
+   "duration": "0.017s",
+   "result": "Passed",
+   "said": []
+  },
+  "RuntimeMemoryRuleTests/aStoredSizeNoLongerAdmittedComesDownToOneThatIs()": {
+   "duration": "0.001s",
+   "result": "Passed",
+   "said": []
+  },
+  "RuntimeMemoryRuleTests/theRestatedRangeIsTheLoadersRule()": {
+   "duration": "0.0062s",
+   "result": "Passed",
+   "said": []
+  },
+  "RuntimeMemoryRuleTests/theRuntimeStartsEverySizeThePickerOffersAtEveryCount()": {
+   "duration": "0.002s",
+   "result": "Passed",
+   "said": []
+  },
+  "SettingsOrderTests/copyingOneCommandShowsCopiedOnThatRowOnly()": {
+   "duration": "4s",
+   "result": "Passed",
+   "said": []
+  },
+  "SettingsOrderTests/installApkAndTheFileBrowserComeFirstInThatOrder()": {
+   "duration": "1s",
+   "result": "Passed",
+   "said": []
+  },
+  "SettingsOrderTests/recoveryOffersNoneOfThem()": {
+   "duration": "1s",
+   "result": "Passed",
+   "said": []
+  },
+  "SettingsOrderTests/settingsHasNoHundredAndTwentyHertzRowOnAnyScreen()": {
+   "duration": "3s",
+   "result": "Passed",
+   "said": []
+  },
+  "SettingsOrderTests/settingsHasNoLocationRowEvenWhileAndroidAsksForTheLocation()": {
+   "duration": "1s",
+   "result": "Passed",
+   "said": []
+  },
+  "SettingsOrderTests/theCommandForAnAppOnTheDeviceShowsWheneverTheSwitchIsOn()": {
+   "duration": "5s",
+   "result": "Passed",
+   "said": []
+  },
+  "SettingsOrderTests/theFootnoteSaysWhatTheLimitDoesAndWarnsWhileItIsOff()": {
+   "duration": "3s",
+   "result": "Passed",
+   "said": []
+  },
+  "SettingsOrderTests/thePortForwardingEntryStandsBelowAdbOverNetworkWhereTheRuntimeCarriesIt()": {
+   "duration": "4s",
+   "result": "Passed",
+   "said": []
+  },
+  "SettingsOrderTests/theRowReadsItsNameAndItsValueAndFollowsTheChoice()": {
+   "duration": "3s",
+   "result": "Passed",
+   "said": []
+  },
+  "SettingsOrderTests/theSideKeysRowIsOneStopThatCarriesItsTitleAndValue()": {
+   "duration": "3s",
+   "result": "Passed",
+   "said": []
+  },
+  "SettingsOrderTests/theViewStartsWithWhatIsOfferedWhenASectionIsNot()": {
+   "duration": "6s",
+   "result": "Passed",
+   "said": []
+  },
+  "SettingsOrderTests/whileTheDeviceIsHeldHotTheFootnoteSaysWhatTheFrameRateIs()": {
+   "duration": "3s",
+   "result": "Passed",
+   "said": []
+  },
+  "SnapshotRuntimeTests/aCancelledListingDuringAnEraseAnswersAtOnce()": {
+   "duration": "0.27s",
+   "result": "Passed",
+   "said": []
+  },
+  "SnapshotRuntimeTests/aListingIsNeverOlderThanTheLastFinishedOperation()": {
+   "duration": "0.29s",
+   "result": "Passed",
+   "said": []
+  },
+  "SnapshotRuntimeTests/aModelWithNoDriverRefusesEveryOperation()": {
+   "duration": "0.0032s",
+   "result": "Passed",
+   "said": []
+  },
+  "SnapshotRuntimeTests/aRestoreIsAdoptedByTheModelAndItsPlanIsRead()": {
+   "duration": "0.11s",
+   "result": "Passed",
+   "said": []
+  },
+  "SnapshotRuntimeTests/aRestoreThatCannotFinishIsRefusedAsSuchAndTheListingSaysWhichAndWhy()": {
+   "duration": "0.17s",
+   "result": "Passed",
+   "said": []
+  },
+  "SnapshotRuntimeTests/aRunThatIsPendingKeepsOperationsOutOnHome()": {
+   "duration": "0.097s",
+   "result": "Passed",
+   "said": []
+  },
+  "SnapshotRuntimeTests/aStartGoesAheadWhileARenameIsUnderWay()": {
+   "duration": "0.0037s",
+   "result": "Passed",
+   "said": []
+  },
+  "SnapshotRuntimeTests/aStartIsIgnoredWhileASnapshotOperationIsUnderWayAndWorksAfter()": {
+   "duration": "0.0022s",
+   "result": "Passed",
+   "said": []
+  },
+  "SnapshotRuntimeTests/aStartsFilesAreReadAfterTheRestoreAndFromWhatItPutBack()": {
+   "duration": "0.11s",
+   "result": "Passed",
+   "said": []
+  },
+  "SnapshotRuntimeTests/anUnmeasuredListingNeedsNoMeasuringAndTheDataReleaseIsNamed()": {
+   "duration": "0.094s",
+   "result": "Passed",
+   "said": []
+  },
+  "SnapshotRuntimeTests/creatingAGuestWaitsForAnOperationUnderWayAndIsThenRefusedOverTheGuestsFiles()": {
+   "duration": "0.071s",
+   "result": "Passed",
+   "said": []
+  },
+  "SnapshotRuntimeTests/dataChangingOperationsAreRefusedUnlessTheGuestIsStopped()": {
+   "duration": "0.5s",
+   "result": "Passed",
+   "said": []
+  },
+  "SnapshotRuntimeTests/eraseWaitsForAnOperationUnderWayAndRemovesWhatItMade()": {
+   "duration": "0.11s",
+   "result": "Passed",
+   "said": []
+  },
+  "SnapshotRuntimeTests/oneOperationRunsAtATime()": {
+   "duration": "0.098s",
+   "result": "Passed",
+   "said": []
+  },
+  "SnapshotRuntimeTests/theModelFollowsWhatTheDriverIsDoingAndAViewCanObserveIt()": {
+   "duration": "0.064s",
+   "result": "Passed",
+   "said": []
+  },
+  "SnapshotRuntimeTests/theUpdatesRestoreWaitsBehindAnOperationAndNeverRefusesAsASnapshot()": {
+   "duration": "0.084s",
+   "result": "Passed",
+   "said": []
+  },
+  "StartHandoverTests/aGuestWhoseFirstBootDidNotCompleteStartsWithTheLongerTime()": {
+   "duration": "0.035s",
+   "result": "Passed",
+   "said": []
+  },
+  "StartHandoverTests/aLaunchThatAsksForTheJitWhereTheBuildHasNoneStatesTheGadgetsAndAsksNoDebugger()": {
+   "duration": "8s",
+   "result": "Failed",
+   "said": [
+    "Expectation failed: await until { run.hasBegun }: the run never began",
+    "Expectation failed: rig.runtime.statedEngine == .gadgets\nrig.runtime.statedEngine \u2192 nil"
+   ]
+  },
+  "StartHandoverTests/aLaunchThatKeepsTheGadgetsStatesThemToTheRuntimeBeforeItRuns()": {
+   "duration": "8s",
+   "result": "Failed",
+   "said": [
+    "Expectation failed: await until { run.hasBegun }: the run never began",
+    "Expectation failed: rig.runtime.statedEngine == .gadgets\nrig.runtime.statedEngine \u2192 nil"
+   ]
+  },
+  "StartHandoverTests/aLaunchThatLeavesTheEngineOpenStatesTheGadgetsWhenNothingIsPrepared()": {
+   "duration": "8s",
+   "result": "Failed",
+   "said": [
+    "Expectation failed: await until { run.hasBegun }: the run never began",
+    "Expectation failed: rig.runtime.statedEngine == .gadgets\nrig.runtime.statedEngine \u2192 nil",
+    "Expectation failed: rig.runtime.statedEngine?.statement == 2\nrig.runtime.statedEngine?.statement \u2192 nil"
+   ]
+  },
+  "StartHandoverTests/aRestartBeginningEndsTheOwnershipOfWorkQueuedForTheOldGuest()": {
+   "duration": "0.065s",
+   "result": "Passed",
+   "said": []
+  },
+  "StartHandoverTests/aRestartBeginsTheConsolesNextBootWithoutABanner()": {
+   "duration": "0.015s",
+   "result": "Passed",
+   "said": []
+  },
+  "StartHandoverTests/aStartAfterAFailedOneBegins()": {
+   "duration": "0.057s",
+   "result": "Passed",
+   "said": []
+  },
+  "StartHandoverTests/aStartAskedForWhileARestoreWaitsDoesNotOvertakeIt()": {
+   "duration": "0.5s",
+   "result": "Passed",
+   "said": []
+  },
+  "StartHandoverTests/aStartThatReachesTheRuntimeBehindTheScreenBootsAtTheReturn()": {
+   "duration": "8s",
+   "result": "Failed",
+   "said": [
+    "Expectation failed: await until { run.hasBegun }: the return never let the boot go"
+   ]
+  },
+  "StartHandoverTests/aStartThatWaitedOnAnEraseBeginsWhenTheEraseEnds()": {
+   "duration": "0.14s",
+   "result": "Passed",
+   "said": []
+  },
+  "StartHandoverTests/aStartThatWaitsBehindTheScreenEndsAtItsStop()": {
+   "duration": "0.87s",
+   "result": "Passed",
+   "said": []
+  },
+  "StartHandoverTests/aStopAsksTheGuestToWriteBackOnceBeforeTheHostStops()": {
+   "duration": "0.26s",
+   "result": "Passed",
+   "said": []
+  },
+  "StartHandoverTests/aStopBeforeTheRuntimeRunsAsksNoGuest()": {
+   "duration": "0.31s",
+   "result": "Passed",
+   "said": []
+  },
+  "StartHandoverTests/aStopDuringPreparationKeepsTheNextStartBehindIt()": {
+   "duration": "0.47s",
+   "result": "Passed",
+   "said": []
+  },
+  "StartHandoverTests/aStopIsMadeOffTheMainActorAndAgainUntilTheRunEnds()": {
+   "duration": "0.84s",
+   "result": "Passed",
+   "said": []
+  },
+  "StartHandoverTests/aStopWithNoGuestYetAsksAgainUntilOneIsReached()": {
+   "duration": "0.42s",
+   "result": "Passed",
+   "said": []
+  },
+  "StartHandoverTests/anOldBootsRecoveryLineNeverMarksTheNextBoot()": {
+   "duration": "0.25s",
+   "result": "Passed",
+   "said": []
+  },
+  "StartHandoverTests/theHostStopWaitsForTheWriteBackAndFollowsIt()": {
+   "duration": "0.32s",
+   "result": "Passed",
+   "said": []
+  },
+  "StartHandoverTests/theStartClockStandsStillWhileTheApplicationIsAway()": {
+   "duration": "0.98s",
+   "result": "Passed",
+   "said": []
+  },
+  "StartHandoverTests/theWriteBackBeforeAStopCostsNothingWithNoGuest()": {
+   "duration": "0.0013s",
+   "result": "Passed",
+   "said": []
+  },
+  "StartHandoverTests/theWriteBackOfARunThatEndedAsksNoRuntime()": {
+   "duration": "0.00028s",
+   "result": "Passed",
+   "said": []
+  },
+  "StartHandoverTests/whatChangesTheFilesWaitsForAPreparationThatWasStopped()": {
+   "duration": "0.57s",
+   "result": "Passed",
+   "said": []
+  },
+  "StartHandoverTests/whereTheJitIsNotOfferedARequiredJitStatesTheGadgetsAndSaysWhy()": {
+   "duration": "8s",
+   "result": "Failed",
+   "said": [
+    "Expectation failed: await until { run.hasBegun }: the run never began",
+    "Expectation failed: rig.runtime.statedEngine == .gadgets\nrig.runtime.statedEngine \u2192 nil"
+   ]
+  },
+  "SystemFolderTests/aFileThatIsMissingIsNamed()": {
+   "duration": "0.026s",
+   "result": "Passed",
+   "said": []
+  },
+  "SystemFolderTests/aSystemDiskOfAnotherSizeIsRefused()": {
+   "duration": "0.041s",
+   "result": "Passed",
+   "said": []
+  },
+  "SystemFolderTests/theReleaseIsTheDirectoryWithItsSystemDisk()": {
+   "duration": "0.0063s",
+   "result": "Passed",
+   "said": []
+  },
+  "TheRealDisplay/theSceneReadsAsTheExpectedPoseAndTheGuestFollowsThePlan()": {
+   "duration": "0.034s",
+   "result": "Passed",
+   "said": []
+  },
+  "TranslatedLibrariesStartTests/aFreshModelKeepsNothingOutAndCarriesNoFramework()": {
+   "duration": "0.0028s",
+   "result": "Passed",
+   "said": []
+  },
+  "TranslatedLibrariesStartTests/aStartStatesTheReleaseUnlessAnAutomationLaunchKeepsTheLibrariesOutInABuildThatCarriesThem()": {
+   "duration": "0.00091s",
+   "result": "Passed",
+   "said": []
+  },
+  "TranslatedLibrariesStartTests/aStartThatCouldNotUseTheJitLeavesTheLibrariesAlone()": {
+   "duration": "0.057s",
+   "result": "Passed",
+   "said": []
+  },
+  "TranslatedLibrariesStartTests/homeHasNoControlForTheLibrariesInABuildThatCarriesThem()": {
+   "duration": "1s",
+   "result": "Passed",
+   "said": []
+  },
+  "TranslatedLibrariesStartTests/theBootRequestKeepsTheReleaseOutOnlyForALaunchThatKeepsTheLibrariesOutInABuildThatCarriesThem()": {
+   "duration": "0.048s",
+   "result": "Passed",
+   "said": []
+  },
+  "TranslatedLibrariesStartTests/thePersonsSwitchKeepsTheLibrariesOutOfTheNextStart()": {
+   "duration": "0.00056s",
+   "result": "Passed",
+   "said": []
+  },
+  "TranslatedLibrariesStartTests/theSwitchIsAtHomeOnlyInABuildThatCarriesTheLibraries()": {
+   "duration": "0.9s",
+   "result": "Passed",
+   "said": []
+  },
+  "UpdateFlowTests/aBlockedGuestIsNotStartedAndNothingIsSaid()": {
+   "duration": "0.0015s",
+   "result": "Passed",
+   "said": []
+  },
+  "UpdateFlowTests/aChoiceMadeJustBeforeEraseIsNotSavedBack()": {
+   "duration": "0.52s",
+   "result": "Passed",
+   "said": []
+  },
+  "UpdateFlowTests/aFailedEraseKeepsTheGuestAndSaysSo()": {
+   "duration": "0.012s",
+   "result": "Passed",
+   "said": []
+  },
+  "UpdateFlowTests/aRestoreThatFailsSaysSoAndStaysAtHome()": {
+   "duration": "0.021s",
+   "result": "Passed",
+   "said": []
+  },
+  "UpdateFlowTests/anAndroidThatCannotRetryWaitsForRestoreOrEraseWithoutAMessage()": {
+   "duration": "0.0029s",
+   "result": "Passed",
+   "said": []
+  },
+  "UpdateFlowTests/anUpdateStartsAsAnUpgradeAndRemembersWhereFrom()": {
+   "duration": "0.0056s",
+   "result": "Passed",
+   "said": []
+  },
+  "UpdateFlowTests/cleanShutdownReturnsHomeAndStartsANewSession()": {
+   "duration": "0.0013s",
+   "result": "Passed",
+   "said": []
+  },
+  "UpdateFlowTests/eraseDeletesTheGuestAndReturnsToTheFirstLaunchScreen()": {
+   "duration": "0.019s",
+   "result": "Passed",
+   "said": []
+  },
+  "UpdateFlowTests/lowSpaceStillAsksBeforeAStart()": {
+   "duration": "0.0025s",
+   "result": "Passed",
+   "said": []
+  },
+  "UpdateFlowTests/recoveryWaitsForTheUpdateToFinishWithoutAMessage()": {
+   "duration": "0.004s",
+   "result": "Passed",
+   "said": []
+  },
+  "UpdateFlowTests/restoreOnlyPutsTheDataBackAndHomeShowsThePendingUpdate()": {
+   "duration": "0.0013s",
+   "result": "Passed",
+   "said": []
+  },
+  "UpdateFlowTests/startOnAnUnfinishedUpdateTriesItAgain()": {
+   "duration": "0.0012s",
+   "result": "Passed",
+   "said": []
+  },
+  "UpdateFlowTests/theEndOfARunMeasuresTheStorageAgain()": {
+   "duration": "0.0017s",
+   "result": "Passed",
+   "said": []
+  },
+  "UpdateFlowTests/theEndOfARunReadsThePlanAgain()": {
+   "duration": "0.0015s",
+   "result": "Passed",
+   "said": []
+  },
+  "UpdateFlowTests/theFirstStartLastsUntilTheRunHasCreatedTheDataDisk()": {
+   "duration": "0.0011s",
+   "result": "Passed",
+   "said": []
+  },
+  "UpdateFlowTests/uncleanShutdownCannotStartAgainInThisProcess()": {
+   "duration": "0.0013s",
+   "result": "Passed",
+   "said": []
+  },
+  "WhatsNewSheetTests/aSheetOpenedBeforeTheSceneReadsTheScreenShowsScreenAreaWhenItComes()": {
+   "duration": "0.38s",
+   "result": "Passed",
+   "said": []
+  },
+  "WhatsNewSheetTests/theHistoryPageDrawsNoEntryAboutAFeatureTheBuildLacks()": {
+   "duration": "0.41s",
+   "result": "Passed",
+   "said": []
+  },
+  "WhatsNewSheetTests/theSheetsListFollowsTheDeviceAndSurvivesTheRibbonGoingAway()": {
+   "duration": "0.0052s",
+   "result": "Passed",
+   "said": []
+  },
+  "WhatsNewTests/aBuildBeforeNineteenDoesNotAnnounceBuildNineteensNotes()": {
+   "duration": "0.0047s",
+   "result": "Passed",
+   "said": []
+  },
+  "WhatsNewTests/aBuildWithoutANumberAnnouncesNothingAndKeepsNothing()": {
+   "duration": "0.0026s",
+   "result": "Passed",
+   "said": []
+  },
+  "WhatsNewTests/aBuildWithoutTheJitAndTheUpdateNoticeListsNeitherInInfoNorInTheRibbon()": {
+   "duration": "0.039s",
+   "result": "Passed",
+   "said": []
+  },
+  "WhatsNewTests/aDeviceThatOffersNoMoreThanFourGiBIsNotToldAboutMoreMemory()": {
+   "duration": "0.0038s",
+   "result": "Passed",
+   "said": []
+  },
+  "WhatsNewTests/aDeviceThatShowsAddToHomeScreenIsToldEveryEntry()": {
+   "duration": "0.0092s",
+   "result": "Passed",
+   "said": []
+  },
+  "WhatsNewTests/aHostThatRunsTheIPadAppOnAVisionProHasNoCamera()": {
+   "duration": "0.0011s",
+   "result": "Passed",
+   "said": []
+  },
+  "WhatsNewTests/aLaunchThatFindsNoUpdateSourceLeavesTheUpdateNoticeOutOfTheNotes()": {
+   "duration": "0.0042s",
+   "result": "Passed",
+   "said": []
+  },
+  "WhatsNewTests/aLaunchThatIsNotThePersonsListsTheNotesWithoutARibbon()": {
+   "duration": "0.0023s",
+   "result": "Passed",
+   "said": []
+  },
+  "WhatsNewTests/aLaunchThatIsNotThePersonsShowsNoRibbonAndKeepsNoRecord()": {
+   "duration": "0.0068s",
+   "result": "Passed",
+   "said": []
+  },
+  "WhatsNewTests/aNewInstallAnnouncesNothingAndRecordsThisBuild()": {
+   "duration": "0.0042s",
+   "result": "Passed",
+   "said": []
+  },
+  "WhatsNewTests/aReleaseWhoseEntriesAreAllHiddenShowsNoRibbon()": {
+   "duration": "0.001s",
+   "result": "Passed",
+   "said": []
+  },
+  "WhatsNewTests/aReleaseWithoutTheSpeechEngineHasNoEntryAboutIt()": {
+   "duration": "0.022s",
+   "result": "Passed",
+   "said": []
+  },
+  "WhatsNewTests/aSystemBeforeIOS27IsNotToldAboutAddToHomeScreen()": {
+   "duration": "0.0047s",
+   "result": "Passed",
+   "said": []
+  },
+  "WhatsNewTests/anInstallWithAGuestAndNoRecordIsAnUpdateFromBuildFive()": {
+   "duration": "0.0039s",
+   "result": "Passed",
+   "said": []
+  },
+  "WhatsNewTests/anUpdateFromBuildElevenAnnouncesBuildsTwelveAndSixteen()": {
+   "duration": "0.0051s",
+   "result": "Passed",
+   "said": []
+  },
+  "WhatsNewTests/anUpdateFromBuildFiveAnnouncesTheNotesAndKeepsTheRecord()": {
+   "duration": "0.0054s",
+   "result": "Passed",
+   "said": []
+  },
+  "WhatsNewTests/anUpdateFromBuildNineAnnouncesBuildsElevenTwelveAndSixteen()": {
+   "duration": "0.0055s",
+   "result": "Passed",
+   "said": []
+  },
+  "WhatsNewTests/anUpdateFromBuildTwelveAnnouncesOnlyBuildSixteensNotes()": {
+   "duration": "0.0057s",
+   "result": "Passed",
+   "said": []
+  },
+  "WhatsNewTests/buildEightAnnouncesNothingThenEachBuildItsOwnAfterTheLastWasRead()": {
+   "duration": "0.015s",
+   "result": "Passed",
+   "said": []
+  },
+  "WhatsNewTests/buildFiveAndEarlierAnnounceNothing()": {
+   "duration": "0.0049s",
+   "result": "Passed",
+   "said": []
+  },
+  "WhatsNewTests/eachKindOfDeviceIsToldItsOwnEntries()": {
+   "duration": "0.034s",
+   "result": "Passed",
+   "said": []
+  },
+  "WhatsNewTests/everyEntryHasWordsASymbolAndARequirementTheCodeKnows()": {
+   "duration": "0.15s",
+   "result": "Passed",
+   "said": []
+  },
+  "WhatsNewTests/noNotesShowNothingAndKeepNoRecord()": {
+   "duration": "0.0092s",
+   "result": "Passed",
+   "said": []
+  },
+  "WhatsNewTests/onlyALaunchWithNoSettingAndOutsideATestAnnounces()": {
+   "duration": "0.00037s",
+   "result": "Passed",
+   "said": []
+  },
+  "WhatsNewTests/readingTheNotesAndPuttingTheRibbonAwayAreKept()": {
+   "duration": "0.0075s",
+   "result": "Passed",
+   "said": []
+  },
+  "WhatsNewTests/the120HzEntryIsToldWhateverTheScreenShows()": {
+   "duration": "0.024s",
+   "result": "Passed",
+   "said": []
+  },
+  "WhatsNewTests/theBundledNotesDecodeAndStartWithBuildTwenty()": {
+   "duration": "0.082s",
+   "result": "Passed",
+   "said": []
+  },
+  "WhatsNewTests/theEntryAboutAddToHomeScreenIsShownExactlyWhereSettingsOffersIt()": {
+   "duration": "0.12s",
+   "result": "Passed",
+   "said": []
+  },
+  "WhatsNewTests/theEntryAboutScreenAreaComesInWhenTheSceneReadsTheScreen()": {
+   "duration": "0.005s",
+   "result": "Passed",
+   "said": []
+  },
+  "WhatsNewTests/theEntryAboutScreenAreaIsShownExactlyWhereHomeOffersTheChoice()": {
+   "duration": "0.033s",
+   "result": "Passed",
+   "said": []
+  },
+  "WhatsNewTests/theEntryAboutSendFeedbackIsShownExactlyWhereTheBuildHasIt()": {
+   "duration": "0.009s",
+   "result": "Passed",
+   "said": []
+  },
+  "WhatsNewTests/theHostReportsItsKindAndWhetherItHasHaptics()": {
+   "duration": "0.0016s",
+   "result": "Passed",
+   "said": []
+  },
+  "WhatsNewTests/theIPadAppOnAMacOrAVisionProIsNotToldAboutAddToHomeScreen()": {
+   "duration": "0.0092s",
+   "result": "Passed",
+   "said": []
+  },
+  "WhatsNewTests/theNotesAreReadFromTheBundleGiven()": {
+   "duration": "0.0051s",
+   "result": "Passed",
+   "said": []
+  },
+  "WhatsNewTests/theNotesAskTheFeaturesRuleEachTimeTheyAreDrawn()": {
+   "duration": "0.0059s",
+   "result": "Passed",
+   "said": []
+  },
+  "WhatsNewTests/theRibbonCountsAndNamesOnlyTheEntriesTheDeviceShows()": {
+   "duration": "0.03s",
+   "result": "Passed",
+   "said": []
+  },
+  "WhatsNewTests/theRibbonNamesTheBundledEntriesAndCountsTheRest()": {
+   "duration": "0.0032s",
+   "result": "Passed",
+   "said": []
+  },
+  "WhatsNewTests/theRibbonNamesWhatAnIPhoneAndAnIPadAreTold()": {
+   "duration": "0.029s",
+   "result": "Passed",
+   "said": []
+  },
+  "WhatsNewTests/theSeparatorIsNoBreakWhereALanguageBreaksAtSpaces()": {
+   "duration": "0.00031s",
+   "result": "Passed",
+   "said": []
+  },
+  "WhatsNewTests/theTestRunsOwnLaunchIsAHarnessLaunch()": {
+   "duration": "0.00026s",
+   "result": "Passed",
+   "said": []
+  },
+  "WhatsNewTests/theUpdateFromBuildNineteenAnnouncesBuildTwenty()": {
+   "duration": "0.014s",
+   "result": "Passed",
+   "said": []
+  }
+ },
+ "left out": [],
+ "missing": [
+  "HomePlainInfoTests/infoIsAPlainButtonAndNoMenuIsThere"
+ ]
+}

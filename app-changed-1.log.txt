@@ -1,0 +1,66 @@
+IOSurfaceClientSetSurfaceNotify failed e00002c7
+2026-12-24 20:45:05.589913+0000 Andarium[62670:161215] fopen failed for data file: errno = 2 (No such file or directory)
+2026-12-24 20:45:06.475694+0000 Andarium[62670:161215] fopen failed for data file: errno = 2 (No such file or directory)
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.008) seconds
+✘ Test theFixturesAreTheLoadersBoundsAndTheCoreLimitIsEightAtMost() recorded an issue at LiveTests.swift:422:13: Expectation failed: (1...8).map { policy.maximumMiB(vCPUs: $0) } == bounds
+✘ Test theFixturesAreTheLoadersBoundsAndTheCoreLimitIsEightAtMost() failed after 0.037 seconds with 1 issue.
+✘ Suite DefaultGuestTests failed after 0.037 seconds with 1 issue.
+✘ Test aStartThatReachesTheRuntimeBehindTheScreenBootsAtTheReturn() recorded an issue at StartHandoverTests.swift:148:9: Expectation failed: await until { run.hasBegun }
+✘ Test aStartThatReachesTheRuntimeBehindTheScreenBootsAtTheReturn() failed after 8.895 seconds with 1 issue.
+✘ Test aLaunchThatKeepsTheGadgetsStatesThemToTheRuntimeBeforeItRuns() recorded an issue at StartHandoverTests.swift:198:9: Expectation failed: await until { run.hasBegun }
+✘ Test aLaunchThatKeepsTheGadgetsStatesThemToTheRuntimeBeforeItRuns() recorded an issue at StartHandoverTests.swift:199:9: Expectation failed: rig.runtime.statedEngine == .gadgets
+✘ Test aLaunchThatKeepsTheGadgetsStatesThemToTheRuntimeBeforeItRuns() failed after 8.092 seconds with 2 issues.
+✘ Test aLaunchThatLeavesTheEngineOpenStatesTheGadgetsWhenNothingIsPrepared() recorded an issue at StartHandoverTests.swift:222:9: Expectation failed: await until { run.hasBegun }
+✘ Test aLaunchThatLeavesTheEngineOpenStatesTheGadgetsWhenNothingIsPrepared() recorded an issue at StartHandoverTests.swift:223:9: Expectation failed: rig.runtime.statedEngine == .gadgets
+✘ Test aLaunchThatLeavesTheEngineOpenStatesTheGadgetsWhenNothingIsPrepared() recorded an issue at StartHandoverTests.swift:224:9: Expectation failed: rig.runtime.statedEngine?.statement == 2
+✘ Test aLaunchThatLeavesTheEngineOpenStatesTheGadgetsWhenNothingIsPrepared() failed after 8.090 seconds with 3 issues.
+✘ Test whereTheJitIsNotOfferedARequiredJitStatesTheGadgetsAndSaysWhy() recorded an issue at StartHandoverTests.swift:248:9: Expectation failed: await until { run.hasBegun }
+✘ Test whereTheJitIsNotOfferedARequiredJitStatesTheGadgetsAndSaysWhy() recorded an issue at StartHandoverTests.swift:249:9: Expectation failed: rig.runtime.statedEngine == .gadgets
+✘ Test whereTheJitIsNotOfferedARequiredJitStatesTheGadgetsAndSaysWhy() failed after 8.042 seconds with 2 issues.
+✘ Test aLaunchThatAsksForTheJitWhereTheBuildHasNoneStatesTheGadgetsAndAsksNoDebugger() recorded an issue at StartHandoverTests.swift:283:9: Expectation failed: await until { run.hasBegun }
+✘ Test aLaunchThatAsksForTheJitWhereTheBuildHasNoneStatesTheGadgetsAndAsksNoDebugger() recorded an issue at StartHandoverTests.swift:284:9: Expectation failed: rig.runtime.statedEngine == .gadgets
+✘ Test aLaunchThatAsksForTheJitWhereTheBuildHasNoneStatesTheGadgetsAndAsksNoDebugger() failed after 8.041 seconds with 2 issues.
+✘ Suite StartHandoverTests failed after 47.278 seconds with 10 issues.
+✘ Test run with 359 tests in 30 suites failed after 849.667 seconds with 11 issues.
+...
+◇ Test buildEightAnnouncesNothingThenEachBuildItsOwnAfterTheLastWasRead() started.
+✔ Test buildEightAnnouncesNothingThenEachBuildItsOwnAfterTheLastWasRead() passed after 0.015 seconds.
+◇ Test aBuildWithoutANumberAnnouncesNothingAndKeepsNothing() started.
+✔ Test aBuildWithoutANumberAnnouncesNothingAndKeepsNothing() passed after 0.002 seconds.
+◇ Test readingTheNotesAndPuttingTheRibbonAwayAreKept() started.
+✔ Test readingTheNotesAndPuttingTheRibbonAwayAreKept() passed after 0.007 seconds.
+◇ Test aLaunchThatIsNotThePersonsShowsNoRibbonAndKeepsNoRecord() started.
+✔ Test aLaunchThatIsNotThePersonsShowsNoRibbonAndKeepsNoRecord() passed after 0.006 seconds.
+◇ Test onlyALaunchWithNoSettingAndOutsideATestAnnounces() started.
+✔ Test onlyALaunchWithNoSettingAndOutsideATestAnnounces() passed after 0.001 seconds.
+◇ Test theTestRunsOwnLaunchIsAHarnessLaunch() started.
+✔ Test theTestRunsOwnLaunchIsAHarnessLaunch() passed after 0.001 seconds.
+✔ Suite WhatsNewTests passed after 0.731 seconds.
+✘ Test run with 359 tests in 30 suites failed after 849.667 seconds with 11 issues.
+2026-12-24 20:59:23.873 xcodebuild[62153:159807] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.2 (24B91016s), error = invalidDigitCount(91016).
+2026-12-24 20:59:23.876 xcodebuild[62153:159807] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.2 (24B91016s), error = invalidDigitCount(91016).
+2026-12-24 20:59:23.905 xcodebuild[62153:159807] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.2 (24B91016s), error = invalidDigitCount(91016).
+2026-12-24 20:59:53.440 xcodebuild[62153:159807] [MT] IDETestOperationsObserverDebug: 918.628 elapsed -- Testing started completed.
+2026-12-24 20:59:53.441 xcodebuild[62153:159807] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-24 20:59:53.441 xcodebuild[62153:159807] [MT] IDETestOperationsObserverDebug: 918.628 sec, +918.628 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/oneUI-for-IOS/oneUI-for-IOS/out/changed-1.xcresult
+
+Failing tests:
+	DefaultGuestTests.theFixturesAreTheLoadersBoundsAndTheCoreLimitIsEightAtMost()
+	StartHandoverTests.aStartThatReachesTheRuntimeBehindTheScreenBootsAtTheReturn()
+	StartHandoverTests.aLaunchThatKeepsTheGadgetsStatesThemToTheRuntimeBeforeItRuns()
+	StartHandoverTests.aLaunchThatKeepsTheGadgetsStatesThemToTheRuntimeBeforeItRuns()
+	StartHandoverTests.aLaunchThatLeavesTheEngineOpenStatesTheGadgetsWhenNothingIsPrepared()
+	StartHandoverTests.aLaunchThatLeavesTheEngineOpenStatesTheGadgetsWhenNothingIsPrepared()
+	StartHandoverTests.aLaunchThatLeavesTheEngineOpenStatesTheGadgetsWhenNothingIsPrepared()
+	StartHandoverTests.whereTheJitIsNotOfferedARequiredJitStatesTheGadgetsAndSaysWhy()
+	StartHandoverTests.whereTheJitIsNotOfferedARequiredJitStatesTheGadgetsAndSaysWhy()
+	StartHandoverTests.aLaunchThatAsksForTheJitWhereTheBuildHasNoneStatesTheGadgetsAndAsksNoDebugger()
+	StartHandoverTests.aLaunchThatAsksForTheJitWhereTheBuildHasNoneStatesTheGadgetsAndAsksNoDebugger()
+
+** TEST EXECUTE FAILED **
+
+Testing started

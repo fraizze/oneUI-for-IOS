@@ -1,0 +1,66 @@
+# The application's own tests in the Simulator: rest
+
+rest: 2401 tests of 2401: 2323 passed, 60 failed, 18 skipped.
+
+No result for 1: SlowStartScreenTests/aBuildWithoutSendFeedbackHasStopAlone.
+
+- AudioHardeningRuntimeTests/aBootThatCompletesWhileTheGuestIsHeldAsksAtTheResume(): failed. Expectation failed: await until { run.hasBegun }: the run never began
+- AudioHardeningRuntimeTests/aFrameworkRestartWithoutANewKernelAsksAgainAtTheCompletionThatFollowsIt(): failed. Expectation failed: await until { run.hasBegun }: the run never began
+- AudioHardeningRuntimeTests/aGuestThatRefusedTheCommandIsAskedAgainWithinTheBoot(): failed. Expectation failed: await until { run.hasBegun }: the run never began
+- AudioHardeningRuntimeTests/aGuestTheHostHoldsStillIsAskedAtItsResumeAndNotBefore(): failed. Expectation failed: await until { run.hasBegun }: the run never began
+- AudioHardeningRuntimeTests/aNormalRunAsksOnceAtEachBootThatCompletesAndAgainAfterEachRestartOfTheGuest(): failed. Expectation failed: await until { run.hasBegun }: the run never began
+- AudioHardeningRuntimeTests/aRecoveryStartAsksNothingUntilItsRebootBootsAndroidInTheSameRun(): failed. Expectation failed: await until { run.hasBegun }: the run never began
+- AudioHardeningRuntimeTests/aRunThatEndsStopsTheAttemptsAndTheNextRunStartsClean(): failed. Expectation failed: await until { run.hasBegun }: the run never began
+- AudioHardeningRuntimeTests/anExceptionOnStderrIsNotSuccessWhateverTheStatus(): failed. Expectation failed: await until { run.hasBegun }: the run never began
+- AudioHardeningRuntimeTests/everyBackgroundSettingAsksAtTheBootThatCompletes(): failed. Expectation failed: await until { run.hasBegun }: the run never began
+- AudioHardeningRuntimeTests/theCommandDoesNotWaitForTheMainActorAtTheBootsCompletion(): failed. Expectation failed: await until { run.hasBegun }: the run never began
+- BluetoothReportConsoleTests/aLaunchThatStatesNoPeriodRunsWithoutALoopOrALine(): failed. Expectation failed: await until { run.hasBegun }: the run never began
+- BluetoothReportConsoleTests/aRecoveryRunHasNoLoopAndPrintsNothingAtItsEnd(): failed. Expectation failed: await until { run.hasBegun }: the run never began
+- BluetoothReportConsoleTests/aRunThatStatesThePeriodPrintsWhileItGoesOnAndOnceMoreAtItsEnd(): failed. Expectation failed: await until { run.hasBegun }: the run never began
+- CameraFlowTests/theRuntimePlansTheReserveOfThisHostsCameras(): failed. Expectation failed: plan.exact plan → CameraReservePlan(policy: AndariumCore.MemoryPolicy(maximums: [4096], defaults: [2048], safes: [2048], graphics: [[534, 534, 534, 534, 534, 534, 534, 534, 534, 534, 534, 534, 534, 534, 534, 534, 534, 534, 534, 534, 534, 534, 534, 534, 534, 534, 534, 534, 534, 534, 534, 534, 534, 534, 534, 534, 534, 534, 534, 534, 534, 534, 534, 534, 534, 534, 534, 534, 534, 534, 534, 534, 534, 534, 534, 534, 534]], defaultHoldsGraphics: [], cameraReserves: [[197, 197, 197, 197, 197, 197, 197, 197, 197, 197, 197, 197, 197, 197, 197, 197, 197, 197, 197, 197, 197, 197, 197, 197, 197, 197, 197, 197, 197, 197, 197, 197, 197, 197, 197, 197, 197, 197, 197, 197, 197, 197, 197, 1
+- ClipboardRunTests/aCopyOnTheDeviceAfterARestartOfTheGuestSurvivesAnOlderAndroidClip(): failed. Expectation failed: await until { run.hasBegun }: the run never began
+- ClipboardRunTests/aCopyOnTheDeviceAfterTheStartOfTheGuestSurvivesAnOlderAndroidClip(): failed. Expectation failed: await until { run.hasBegun }: the run never began
+- ClipboardRunTests/aRefusedPasteAndAConfirmedTapEachShowOneNoticeAndTheEndOfTheRunShowsNone(): failed. Expectation failed: await until { run.hasBegun }: the run never began
+- ClipboardRunTests/aReleaseThatDoesNotOfferTheClipboardGivesTheRunNoneEvenWithTheSwitchStored(): failed. Expectation failed: await until { run.hasBegun }: the run never began
+- ClipboardRunTests/aRunWithTheCapabilityHasABridgeAndAPasteControlAndNoGateInFrontOfTheKeys(): failed. Expectation failed: await until { run.hasBegun }: the run never began
+- ClipboardRunTests/aSwitchChangedDuringARunChangesNothingUntilTheNextStart(first:): failed. Expectation failed: await until { run.hasBegun }: the run never began / Expectation failed: await until { run.hasBegun }: the run never began
+- ClipboardRunTests/anAndroidClipFromBeforeTheFirstConnectionIsWrittenWhenTheDeviceHasNotCopiedSinceTheStart(): failed. Expectation failed: await until { run.hasBegun }: the run never began
+- ClipboardRunTests/anAndroidClipFromBeforeTheFirstConnectionOfARestartedGuestIsWrittenToo(): failed. Expectation failed: await until { run.hasBegun }: the run never began
+- ClipboardRunTests/theApplicationsEdgesReachTheBridge(): failed. Expectation failed: await until { run.hasBegun }: the run never began
+- ClipboardRunTests/theCardSendsTheDevicesTextWhateverTheSwitchAndAndroidsCopyArrivesOnlyWhereTheRunTakesIt(syncOffered:on:): failed. Expectation failed: await until { run.hasBegun }: the run never began / Expectation failed: await until { run.hasBegun }: the run never began / Expectation failed: await until { run.hasBegun }: the run never began / Expectation failed: await until { run.hasBegun }: the run never began
+- ClipboardRunTests/theKeysReachAndroidThroughTheKeyboardAndNeverThroughTheBridge(): failed. Expectation failed: await until { run.hasBegun }: the run never began
+- ClipboardRunTests/theResignationNotificationSettlesTheClipboardBeforeTheKeyboardLetsGo(): failed. Expectation failed: await until { run.hasBegun }: the run never began
+- ClipboardRunTests/theRuntimesPauseControllerReachesTheBridgeAtEveryChangeOfWhetherTheGuestCanBeAsked(): failed. Expectation failed: await until { run.hasBegun }: the run never began
+- ClipboardRunTests/theSessionStartsWithTheGuestConnectsAfterBootAndStartsAgainAtARestart(): failed. Expectation failed: await until { run.hasBegun }: the run never began
+- EdgesBootStartTests/aCrashedToldBootThenARecoveryFromHomeLeavesTheMarkForTheNextNormalStart(): failed. Expectation failed: await eventually(15) { rig.gate.hasBegun }: the guest's run never began
+- EdgesBootStartTests/aDisplayRotationThatAndroidsPowerOffOvertakesRaisesNoAlertAndIsNotAskedAgain(): failed. Expectation failed: await eventually(15) { rig.gate.hasBegun }: the guest's run never began
+- EdgesBootStartTests/aFailureBeforeAndroidsPowerOffKeepsItsNoticeInTheHostedRuntimeToo(): failed. Expectation failed: await eventually(15) { rig.gate.hasBegun }: the guest's run never began
+- EdgesBootStartTests/aLaunchWhoseDisplayIsNotTheLayoutsTellsNothingAndSaysSoAndArmsNothing(): failed. Expectation failed: await eventually(15) { rig.gate.hasBegun }: the guest's run never began
+- EdgesBootStartTests/aPowerRequestThatInitRefusesLeavesTheLiveSessionAsking(): failed. Expectation failed: await eventually(15) { rig.gate.hasBegun }: the guest's run never began
+- EdgesBootStartTests/aRestartInPlaceThatAndroidsPowerOffOvertookAnExchangeOfIsStillToldTheShapeItHeld(): failed. Expectation failed: await eventually(15) { rig.gate.hasBegun }: the guest's run never began
+- EdgesBootStartTests/aRestartInPlaceThatTellsAShapeArmsTheMarkAgainAndOneThatTellsNoneDoesNot(): failed. Expectation failed: await eventually(15) { rig.gate.hasBegun }: the guest's run never began
+- EdgesBootStartTests/aRestartIntoRecoveryCarriesNoShapeAndTheGuestStandsInTheSafeArea(): failed. Expectation failed: await eventually(15) { rig.gate.hasBegun }: the guest's run never began
+- EdgesBootStartTests/aSizeAResizePassesThroughIsNotHandedOnAndTheSizeItEndsAtIs(): failed. Expectation failed: await eventually(15) { rig.gate.hasBegun }: the guest's run never began
+- EdgesBootStartTests/aToldBootThatEndsInACrashLeavesTheMarkAndTheNextProcessTellsNoneOnce(): failed. Expectation failed: await eventually(15) { rig.gate.hasBegun }: the guest's run never began
+- EdgesBootStartTests/aToldBootThatNeverCompletesAndIsRescuedIntoRecoveryLeavesTheMark(): failed. Expectation failed: await eventually(15) { rig.gate.hasBegun }: the guest's run never began
+- EdgesBootStartTests/aToldBootThatPowersOffBeforeAndroidIsUpLeavesTheMark(): failed. Expectation failed: await eventually(15) { rig.gate.hasBegun }: the guest's run never began
+- EdgesBootStartTests/anExchangeThatAndroidsPowerOffOvertakesRaisesNoNoticeAndShrinksNothing(): failed. Expectation failed: await eventually(15) { rig.gate.hasBegun }: the guest's run never began
+- EdgesBootStartTests/anUntoldBootThatCompletesLeavesWhatAnEarlierBootOwes(): failed. Expectation failed: await eventually(15) { rig.gate.hasBegun }: the guest's run never began
+- EdgesBootStartTests/theMarkIsThereWhileTheBootRunsAndAndroidsCompletionClearsIt(): failed. Expectation failed: await eventually(15) { rig.gate.hasBegun }: the guest's run never began
+- EdgesBootStartTests/theNextBootsValueFollowsTheDisplaysSizeAsWellAsTheShapeAndIsMadeOnlyForAReleaseThatTakesIt(): failed. Expectation failed: await eventually(15) { rig.gate.hasBegun }: the guest's run never began
+- JitRunMarkTests/theRealStartKeepsTheEngineItStatedToTheRuntimeUntilTheRunEnds(): failed. Expectation failed: began: the run never began
+- JitStartQuestionTests/aLaunchThatNeverSawADebuggerIsNeverAsked(): failed. Expectation failed: await until { run.hasBegun }
+- JitStartQuestionTests/aLaunchThatStatesItsEngineIsNeverAsked(): failed. Expectation failed: await until { run.hasBegun }
+- JitStartQuestionTests/aProcessThatEndsWhileTheQuestionShowsLeavesTheCardTheStartAnswered(_:): failed. Expectation failed: await until { run.hasBegun } / Expectation failed: await until { run.hasBegun } / Expectation failed: await until { run.hasBegun } / Expectation failed: await until { run.hasBegun }
+- JitStartQuestionTests/aStartByAPersonWhoTurnedJitOnAsksBeforeTheFilesAreTouchedAndRecordsTheAnswer(): failed. Expectation failed: await until { run.hasBegun }: the run never began / Expectation failed: rig.runtime.statedEngine == .gadgets rig.runtime.statedEngine → nil / Expectation failed: StartRecord.read(at: rig.directory.appendingPathComponent(BugReportAttachments.startRecord)) rig.directory.appendingPathComponent(BugReportAttachments.startRecord) → file:///Users/runner/Library/Developer/CoreSimulator/Devices/76F23A9A-4125-41F1-BB30-303F85A79E46/data/Containers/Data/Application/A8A8569A-1542-45B9-A294-39EC21071E2D/tmp/A7173E78-1F6A-4CB0-A40B-089072667023/start.txt
+- JitStartQuestionTests/aStartStoppedBeforeItsDecisionShowsNoQuestion(): failed. Expectation failed: await until { run.hasBegun }
+- JitStartQuestionTests/stopAtTheQuestionReleasesTheStartSoThatTheNextOneReachesTheRuntime(): failed. Expectation failed: await until { run.hasBegun }: the second start never reached the runtime
+- JitStartQuestionTests/theAnswerHoldsForTheNextStartOfTheLaunch(): failed. Expectation failed: await until { run.hasBegun }
+- JitStartQuestionTests/theGuestDoesNotBootWhileARequestOfTheDebuggerIsInFlight(): failed. Expectation failed: await until { run.hasBegun }: the guest never booted after the request was answered / Expectation failed: rig.runtime.statedEngine == .gadgets rig.runtime.statedEngine → nil: a start that chose to go without JIT booted on it
+- LiveMediaGateTests/withTheModesOffAnActiveRunWithAStoredPictureInPictureChoiceWantsNoWindow(): failed. Expectation failed: await until { rig.runtime.runActive }: the run never started
+- LivePortForwardingTests/noOrderingOfFourOperationsLeavesTheRuntimeAndTheSavedForwardsApart(): failed. Expectation failed: result.failures.isEmpty result.failures → ["[toggle, heldCheck, heldCheck, delete]: 1 requests did not complete"] isEmpty → false: [toggle, heldCheck, heldCheck, delete]: 1 requests did not complete
+- LivePortForwardingTests/noOrderingOfThreeHappeningsLeavesTheRuntimeAndTheSavedForwardsApart(): failed. Expectation failed: result.failures.isEmpty result.failures → ["[heldCheck, delete, swapHolder]: 1 requests did not complete"] isEmpty → false: [heldCheck, delete, swapHolder]: 1 requests did not complete
+- LivePortForwardingTests/theLoadersCallsReachTheRealRuntimeAndSaveWhatTheyAreGiven(): failed. Expectation failed: kernarium_runtime_loader_select(1) == 0 kernarium_runtime_loader_select(1) → -1: the hosted process loads the Android runtime
+- PackagedKernelHostTests/thisBuildNamesTheKernelOfItsOwnRuntime(): failed. Expectation failed: PackagedKernel.release(inFrameworks: Bundle.main.privateFrameworksURL) Bundle.main.privateFrameworksURL → Frameworks/ -- file:///Users/runner/Library/Developer/CoreSimulator/Devices/76F23A9A-4125-41F1-BB30-303F85A79E46/data/Containers/Bundle/Application/57D5FB1F-87E2-4940-B653-4B356A9BC908/Andarium.app/: the banner of the embedded runtime framework could not be read
+- SpaceRecoveryWindowTests/aGuestThatCouldNotPauseHasItsWindowAgainWhenTheSpaceIsThere(): failed. Expectation failed: await until { runtime.runActive && window.currentController != nil }: the window was never armed
+- SpeechBridgeTests/runtimeOffersSpeechOnlyForCapableReleaseAndFollowsRestartAndPause(offered:): failed. Expectation failed: condition() / Expectation failed: condition()
